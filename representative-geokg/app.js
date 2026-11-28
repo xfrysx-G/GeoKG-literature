@@ -11,6 +11,7 @@
   };
   const $ = id => document.getElementById(id);
   let currentKind = 'all';
+  let activePreview;
 
   function element(tag, className, text) {
     const result = document.createElement(tag);
@@ -50,6 +51,71 @@
     return list;
   }
 
+  function quickFacts(resource, article) {
+    const facts = element('dl', 'quick-facts-list');
+    const fields = resource.fields;
+    const scale = ['nodes', 'relations', 'triples'].flatMap(key => {
+      const value = fields[key];
+      return value && !/^not applicable/i.test(value) ? [labels[key] + ': ' + value] : [];
+    });
+    const entries = [
+      ['Spatial coverage', fields.spatial],
+      ['Graph scale', scale.join(' · ')],
+      ['Entity types', fields.entityTypes],
+      ['Data sources', fields.provenance],
+      ['Temporal coverage', fields.temporal]
+    ];
+    for (const [label, value] of entries.filter(([, value]) => value).slice(0, 4)) {
+      const row = element('div');
+      row.append(element('dt', '', label), element('dd', '', value));
+      facts.append(row);
+    }
+
+    const panel = element('div', 'quick-facts');
+    panel.id = 'quick-facts-' + resource.id;
+    panel.hidden = true;
+    panel.append(element('p', 'quick-facts-title', resource.name + ' · Quick facts'), facts);
+
+    const toggle = element('button', 'quick-facts-toggle', 'Quick facts');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Quick facts: ' + resource.name);
+
+    let pinned = false;
+    const hide = () => {
+      pinned = false;
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (activePreview === hide) activePreview = undefined;
+    };
+    const show = () => {
+      if (activePreview && activePreview !== hide) activePreview();
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      const bounds = article.getBoundingClientRect();
+      const spaceBelow = innerHeight - bounds.bottom;
+      const spaceAbove = bounds.top;
+      panel.classList.toggle('above', spaceBelow < panel.offsetHeight && spaceAbove > spaceBelow);
+      activePreview = hide;
+    };
+
+    article.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show();
+    });
+    article.addEventListener('pointerleave', () => {
+      if (!pinned) hide();
+    });
+    toggle.addEventListener('click', () => {
+      if (pinned) hide();
+      else {
+        pinned = true;
+        show();
+      }
+    });
+    return { toggle, panel };
+  }
+
   function card(resource) {
     const article = element('article', 'resource');
     article.id = 'card-' + resource.id;
@@ -59,13 +125,15 @@
     open.setAttribute('aria-label', 'View profile: ' + resource.name);
     const metadata = element('p', 'domains', resource.domains.join(' · '));
     const links = element('div', 'card-links');
-    links.append(open, external('Source', resource.research.url));
+    const preview = quickFacts(resource, article);
+    links.append(preview.toggle, open, external('Source', resource.research.url));
     article.append(tags(resource, false), title, element('p', 'team', resource.team),
-      element('p', 'description', resource.summary), metadata, links);
+      element('p', 'description', resource.summary), metadata, links, preview.panel);
     return article;
   }
 
   function render() {
+    if (activePreview) activePreview();
     const data = new FormData($('filters'));
     const selectedDomains = data.getAll('domains');
     const selectedModes = data.getAll('availability');
@@ -166,6 +234,7 @@
       return;
     }
     profile(resource);
+    if (activePreview) activePreview();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -201,6 +270,9 @@
     button.addEventListener('click', () => setKind(button.dataset.kind));
   }
   window.addEventListener('hashchange', openFromHash);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && activePreview) activePreview();
+  });
   render();
   openFromHash();
 })();
