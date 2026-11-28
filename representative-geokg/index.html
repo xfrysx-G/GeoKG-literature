@@ -1,27 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Geospatial Knowledge Graphs</title>
-  <meta name="description" content="Explore 30 geospatial knowledge graphs, research works, data products and platforms across six domains.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore geographic knowledge graphs by domain, knowledge organization and access.">
+  <title>GeoKG Resource Atlas</title>
   <link rel="stylesheet" href="resources.css">
-  <script src="data.js" defer></script><script src="app.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Skip to catalogue</a>
-  <header><a class="brand" href="./">GeoKG <span>/ Resource Atlas</span></a><nav><a href="../">Literature catalogue</a><a href="catalogue.csv" download>Download catalogue ↓</a></nav></header>
+  <header class="site-header">
+    <a class="brand" href="./">GeoKG <span>Resource Atlas</span></a>
+    <nav aria-label="Related resources">
+      <a href="../">Literature catalogue</a>
+      <a href="catalogue.csv" download>Download CSV ↓</a>
+    </nav>
+  </header>
   <main>
-    <section class="intro"><p class="eyebrow">GEOGRAPHIC KNOWLEDGE IN CONNECTED FORM</p><h1>Geospatial<br>knowledge graphs</h1><p class="lead">Explore geographic knowledge, from global place networks to urban scenes and evolving environmental processes.</p><div class="stats"><span><b>30</b>GeoKG resources</span><span><b>14</b>Research works</span><span><b>16</b>Data products & platforms</span></div></section>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">GeoKG Resource Atlas</h1>
+      <p>Geospatial knowledge graphs, research prototypes and data services.</p>
+      <div class="stats" id="stats"></div>
+    </section>
     <div class="workspace">
-      <aside><h2>EXPLORE BY DOMAIN</h2><div id="domains"></div><a class="reference-jump" href="#references">Chapter 2 references ↗</a></aside>
-      <section id="catalogue" aria-label="GeoKG catalogue">
-        <div class="tabs" role="group" aria-label="Resource type"><button data-kind="all" class="active" aria-pressed="true">All GeoKGs</button><button data-kind="Research works" aria-pressed="false">Research works</button><button data-kind="Data products & platforms" aria-pressed="false">Data products & platforms</button></div>
-        <form id="filters"><label class="search"><span>Search resources</span><input id="query" type="search" placeholder="Graph, team, domain or topic..."></label><label><span>Knowledge focus</span><select id="focus"><option value="all">All focuses</option><option>Fact-oriented</option><option>Scene-oriented</option><option>Process-oriented</option></select></label><button id="reset" type="button">Reset</button></form>
-        <div class="results-heading"><h2 id="heading">All GeoKGs</h2><span id="count" aria-live="polite"></span></div>
+      <aside>
+        <form id="filters">
+          <div class="field">
+            <label for="query">Search</label>
+            <input id="query" type="search" placeholder="Name, institution or topic">
+          </div>
+          <fieldset>
+            <legend>Knowledge organization</legend>
+            <select aria-label="Knowledge organization" id="focus">
+              <option value="">All types</option>
+              <option value="Fact-oriented">Fact-oriented GeoKGs</option>
+              <option value="Scene-oriented">Scene-oriented GeoKGs</option>
+              <option value="Process-oriented">Process-oriented GeoKGs</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Application domains</legend>
+            <div id="domains"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Resource availability</legend>
+            <div id="availability"></div>
+          </fieldset>
+          <button type="reset">Clear filters</button>
+        </form>
+        <a class="reference-jump" href="#references">Chapter 2 references ↓</a>
+      </aside>
+      <section id="catalogue" aria-labelledby="catalogue-title">
+        <div class="catalogue-heading">
+          <h2 id="catalogue-title">Browse resources</h2>
+          <p id="count" aria-live="polite"></p>
+        </div>
+        <div class="tabs" role="group" aria-label="Resource type">
+          <button type="button" data-kind="all" aria-pressed="true">All resources</button>
+          <button type="button" data-kind="Research works" aria-pressed="false">Research works</button>
+          <button type="button" data-kind="Data products &amp; platforms" aria-pressed="false">Data products &amp; platforms</button>
+        </div>
         <div id="results"></div>
       </section>
     </div>
-    <section id="references"><p class="eyebrow">FURTHER READING</p><h2>Chapter 2 references</h2><details><summary>Browse references <span id="reference-count"></span></summary><div id="reference-list"></div></details></section>
+    <section id="references" aria-labelledby="references-title">
+      <h2 id="references-title">Chapter 2 references</h2>
+      <details>
+        <summary>Browse references <span id="reference-count"></span></summary>
+        <div id="reference-list"></div>
+      </details>
+    </section>
   </main>
-  <footer><span>GeoKG / Resource Atlas</span><a href="#">Back to top ↑</a></footer>
-</body></html>
+  <footer><a href="#page-title">Back to top ↑</a></footer>
+  <noscript>Enable JavaScript to browse the atlas, or <a href="catalogue.csv">download the catalogue</a>.</noscript>
+</body>
+</html>
