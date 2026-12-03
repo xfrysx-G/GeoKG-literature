@@ -91,6 +91,7 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 .fields div { border-bottom: 1px solid var(--line); padding: .65rem .65rem .65rem 0; min-width: 0; }
 .fields dt { font-weight: 700; font-size: .74rem; }
 .fields dd { margin: .25rem 0 0; font-size: .83rem; overflow-wrap: anywhere; }
+.fields .field-unverified { color: var(--muted); }
 .diagram {
   margin: 0;
   padding: clamp(.8rem, 3vw, 1.35rem);
@@ -137,8 +138,6 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 .figure-link[hidden] { display: none; }
 .figure-link img { display: block; width: 100%; height: auto; }
 .figure-credit { margin: .55rem .75rem .65rem; font-size: .74rem; color: var(--muted); }
-.unreported { margin-top: .8rem; color: var(--muted); font-size: .78rem; }
-.unreported p { margin: .35rem 0 0; }
 figcaption, .citation, .access-links { font-size: .79rem; }
 .access-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
 @media (max-width: 980px) {

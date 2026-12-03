@@ -3,12 +3,12 @@
   const { resources, references, domains, availability } = window.GEOKG;
   const kinds = ['Research works', 'Data products & platforms'];
   const labels = {
-    scope: 'Evidence scope', nodes: 'Entities / nodes', relations: 'Relation instances / edges',
-    triples: 'Triples', relationCounts: 'Relation and property counts', studyData: 'Study data and examples',
-    entityTypes: 'Entity types', relationTypes: 'Relation types', spatial: 'Spatial coverage',
-    temporal: 'Temporal coverage', provenance: 'Data sources and provenance',
-    frequency: 'Update frequency', version: 'Version', license: 'License',
-    verified: 'Source checked'
+    scope: 'Evidence scope', nodes: 'Entities / Nodes', relations: 'Relations / Edges',
+    triples: 'Triples (RDF)', entityTypes: 'Entity Types', relationTypes: 'Relation Types',
+    relationCounts: 'Type and property counts', studyData: 'Study data and examples',
+    spatial: 'Spatial Coverage', temporal: 'Temporal Coverage', provenance: 'Data Sources and Provenance',
+    frequency: 'Update Frequency or Snapshot', version: 'Version', license: 'License',
+    verified: 'Last verified'
   };
   const $ = id => document.getElementById(id);
   let currentKind = 'all';
@@ -258,15 +258,12 @@
   function profile(resource) {
     const content = $('profile-content');
     const details = element('dl', 'fields');
-    const unreported = [];
     for (const [key, label] of Object.entries(labels)) {
       const value = resource.fields[key];
-      if (!value) {
-        if (key !== 'relationCounts' && key !== 'studyData') unreported.push(label);
-        continue;
-      }
+      if (!value && (key === 'relationCounts' || key === 'studyData')) continue;
       const wrapper = element('div');
-      wrapper.append(element('dt', '', label), element('dd', '', value));
+      wrapper.append(element('dt', '', label), element('dd', value ? '' : 'field-unverified',
+        value || 'No verified value'));
       details.append(wrapper);
     }
     const sources = element('div', 'access-links');
@@ -292,12 +289,6 @@
         unavailable: 'Diagram availability'}[resource.graph.kind]),
       diagram(resource.graph, resource.evidence),
       element('h3', '', 'Resource profile'), details);
-    if (unreported.length) {
-      const gaps = element('details', 'unreported');
-      gaps.append(element('summary', '', 'Fields without a verified value'),
-        element('p', '', unreported.join(' · ')));
-      content.append(gaps);
-    }
     content.append(element('h3', '', 'Citation'), citation,
       element('h3', '', 'Sources and access'), sources);
     content.querySelector('h2').id = 'profile-title';
