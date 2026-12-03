@@ -100,7 +100,9 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 }
 .diagram-topic { margin: 0 0 .95rem; font: 1.2rem/1.25 Georgia, serif; }
 .diagram-image { display: grid; place-items: center; background: #fff; border: 1px solid #d9e5dc; border-radius: 7px; }
+.diagram-image[hidden] { display: none; }
 .diagram-image img { display: block; width: 100%; max-height: 32rem; object-fit: contain; }
+.diagram-error { margin: .5rem 0; color: var(--muted); font-size: .8rem; }
 .diagram-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .8rem; margin-top: .6rem; font-size: .75rem; }
 .diagram-legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; list-style: none; margin: 0; padding: 0; }
 .diagram-legend li { display: inline-flex; align-items: center; gap: .35rem; }
@@ -111,7 +113,16 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 .diagram-legend .legend-instance::before { border-color: #806234; background: #f8e8bf; }
 .diagram-legend .legend-attribute::before { border-top: 2px dashed #697480; }
 .diagram-legend .legend-subclass::before { content: "▷"; width: 1rem; border: 0; color: #3f5e69; text-align: center; }
-.diagram-fullsize { display: inline-block; padding: .32rem 0; font-weight: 700; }
+.diagram-fullsize { padding: .32rem .62rem; font-size: .75rem; font-weight: 700; }
+.figure-dialog { width: min(86rem, calc(100% - 1rem)); max-height: 94dvh; padding: clamp(.6rem, 2vw, 1.25rem); border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--white); }
+.figure-dialog::backdrop { background: rgb(19 41 34 / 66%); }
+.figure-dialog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .65rem; }
+.figure-dialog-header h2 { margin: 0; font-size: clamp(1rem, 3vw, 1.45rem); }
+.figure-dialog-options { display: flex; flex-wrap: wrap; gap: .45rem; }
+.figure-dialog-options button { padding: .32rem .6rem; font-size: .8rem; }
+.figure-viewport { overflow: auto; max-height: 76dvh; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.figure-viewport img { display: block; max-width: 100%; max-height: 75dvh; width: auto; height: auto; margin: auto; }
+.figure-viewport.actual-size img { max-width: none; max-height: none; margin: 0; }
 .diagram-text { margin-top: .45rem; font-size: .75rem; }
 .diagram-text ul { margin: .42rem 0; padding-left: 1.2rem; }
 .diagram-text li { margin-bottom: .3rem; overflow-wrap: anywhere; }
@@ -122,7 +133,8 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 .diagram-source { margin-top: .22rem; }
 .original-figure { margin-top: .85rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
 .original-figure summary { padding: .62rem .75rem; font-size: .78rem; font-weight: 700; }
-.figure-link { display: block; margin: 0 .75rem; }
+.figure-link { display: block; width: calc(100% - 1.5rem); padding: 0; margin: 0 .75rem; overflow: hidden; background: #fff; }
+.figure-link[hidden] { display: none; }
 .figure-link img { display: block; width: 100%; height: auto; }
 .figure-credit { margin: .55rem .75rem .65rem; font-size: .74rem; color: var(--muted); }
 .unreported { margin-top: .8rem; color: var(--muted); font-size: .78rem; }

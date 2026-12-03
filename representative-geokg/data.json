@@ -698,90 +698,99 @@
       }
     },
     {
-      "id": "yago2",
-      "name": "YAGO2",
-      "kind": "Data products & platforms",
+      "id": "strakg",
+      "name": "Stratigraphic Knowledge Graph (StraKG)",
+      "kind": "Research works",
       "focus": "Fact-oriented",
-      "team": "Max Planck Institute for Informatics; Hoffart, Suchanek, Berberich and Weikum",
-      "summary": "A general knowledge graph with explicit temporal and spatial information; provides the foundation extended by YAGO2geo.",
+      "team": "China University of Geosciences and University of Idaho; Wenjia Li and colleagues",
+      "summary": "Connects Chinese lithostratigraphic units with rock types, geologic time and provincial distribution to support stratigraphic correlation.",
       "research": {
-        "title": "YAGO2: A Spatially and Temporally Enhanced Knowledge Base from Wikipedia (2013)",
-        "url": "https://doi.org/10.1016/j.artint.2012.06.001"
+        "title": "A hybrid knowledge graph for efficient exploration of lithostratigraphic information in open text data (2024)",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2590197424000119"
       },
       "chapter2": false,
       "extra_papers": [],
-      "project": "https://yago-knowledge.org/",
+      "project": "https://github.com/IGCCP/StraKG",
       "domains": [
-        "General Geographic Knowledge",
-        "Socioeconomic and Geopolitical"
+        "Hydrology and Geoscience"
       ],
-      "source": "https://yago-knowledge.org/downloads",
+      "source": "https://github.com/IGCCP/StraKG",
       "access": [
         {
           "type": "Downloadable",
-          "url": "https://yago-knowledge.org/downloads",
-          "label": "Archived YAGO versions"
+          "url": "https://github.com/IGCCP/StraKG/blob/main/Instances.csv",
+          "label": "Stratigraphic instance data (CSV)"
+        },
+        {
+          "type": "Downloadable",
+          "url": "https://github.com/IGCCP/StraKG/blob/main/instance.ttl",
+          "label": "Stratigraphic instance records (Turtle)"
+        },
+        {
+          "type": "Downloadable",
+          "url": "https://zenodo.org/records/7570272",
+          "label": "Archived StraKG research files (Zenodo)"
         }
       ],
+      "fields": {
+        "scope": "Domain-specific research graph with a geological schema layer and lithostratigraphic instances.",
+        "nodes": "",
+        "relations": "",
+        "triples": "",
+        "relationCounts": "",
+        "studyData": "The paper evaluates stratigraphic correlation, the distribution of ophiolite in China, and the spatiotemporal coverage of the source data.",
+        "entityTypes": "Lithostratigraphic units (including formations, groups and members), rock types, geologic time and provinces.",
+        "relationTypes": "contain connects strata to rocks, hasGeotime connects strata to a geologic-time node, and islocated connects strata to a province.",
+        "spatial": "China. The published implementation links strata to provincial administrative units.",
+        "temporal": "Units are linked to geologic time through the authors’ geotime codes.",
+        "provenance": "Geological dictionaries for community terminology and Chinese Baidu Encyclopedia text for instances.",
+        "frequency": "",
+        "version": "2024 journal study; research files archived at Zenodo (10.5281/zenodo.7570272).",
+        "license": "The authors’ GitHub repository displays the MIT license.",
+        "citation": "Li, W., Ma, X., Wang, X., Wu, L., Salati, S., & Xie, Z. (2024). A hybrid knowledge graph for efficient exploration of lithostratigraphic information in open text data. Applied Computing and Geosciences, 22, 100164. doi:10.1016/j.acags.2024.100164.",
+        "verified": "3 December 2026"
+      },
       "graph": {
         "kind": "schema",
-        "topic": "Fact statements and their spatial and temporal qualifiers",
+        "topic": "Lithostratigraphic units, rock types, geologic time and location",
         "edges": [
           [
-            "Fact",
-            "subject",
-            "Entity"
+            "Strata",
+            "contain",
+            "Rock"
           ],
           [
-            "Fact",
-            "predicate",
-            "Relation"
+            "Strata",
+            "hasGeotime",
+            "Geotime"
           ],
           [
-            "Fact",
-            "object",
-            "Entity"
+            "Strata",
+            "islocated",
+            "Province"
           ],
           [
-            "Fact",
-            "object",
-            "@Literal value"
+            "Strata",
+            "cn",
+            "@Chinese name"
           ],
           [
-            "Fact",
-            "spatial context",
-            "Location"
+            "Strata",
+            "yn",
+            "@English name"
           ],
           [
-            "Fact",
-            "temporal context",
-            "@Time interval"
+            "Strata",
+            "code",
+            "@Unit code"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/yago2.png"
-      },
-      "fields": {
-        "scope": "Historical YAGO2 release; the full extension includes GeoNames.",
-        "nodes": "About 9.8 million entities in the full extension; 2,648,387 in the core.",
-        "relations": "",
-        "triples": "447,470,256 facts in the full extension; 124,333,521 core facts (paper terminology).",
-        "relationCounts": "114 relations in the full extension; 104 in the core.",
-        "studyData": "",
-        "entityTypes": "People, groups, artifacts, events, locations and contextualized facts.",
-        "relationTypes": "Ontology relations and spatial or temporal qualifiers for facts.",
-        "spatial": "Global, with geographic coordinate information from Wikipedia and GeoNames.",
-        "temporal": "Start and end information is extracted where available; dates vary by fact.",
-        "provenance": "Wikipedia, the WordNet taxonomy and GeoNames.",
-        "frequency": "",
-        "version": "YAGO2; 2013 paper, Table 5.",
-        "license": "",
-        "citation": "Max Planck Institute for Informatics; Hoffart, Suchanek, Berberich and Weikum. YAGO2: A Spatially and Temporally Enhanced Knowledge Base from Wikipedia (2013).",
-        "verified": "2 December 2026"
+        "note": "Selected property-graph node labels, relationship types and attributes from the authors’ published implementation.",
+        "file": "figures/overview/strakg.png"
       },
       "evidence": {
-        "locator": "Hoffart et al. (2013), §5, Fig. 1 and Table 5",
-        "url": "https://suchanek.name/work/publications/aaaij.pdf#page=21"
+        "locator": "Li et al. (2024); authors’ StraKG implementation, main.py lines 100–137",
+        "url": "https://github.com/IGCCP/StraKG/blob/main/main.py#L100-L137"
       }
     },
     {

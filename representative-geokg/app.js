@@ -45,7 +45,7 @@
 
   function tags(resource, includeDomains) {
     const list = element('ul', 'tags');
-    const modes = resource.access.map(item => item.type);
+    const modes = [...new Set(resource.access.map(item => item.type))];
     const items = [resource.focus, ...(includeDomains ? resource.domains : []),
       ...(modes.length ? modes : ['Availability unconfirmed'])];
     list.append(...items.map(value => element('li', 'tag', value)));
@@ -171,10 +171,11 @@
     figure.append(element('p', 'diagram-topic', graph.topic));
     if (graph.file) {
       const image = element('img');
-      image.src = graph.file;
       image.alt = graph.topic + '. Open Diagram as text for the labeled relationships.';
-      const large = external('Open full-size diagram', graph.file);
-      large.className = 'diagram-fullsize';
+      const large = element('button', 'diagram-fullsize', 'Open full-size diagram');
+      large.type = 'button';
+      large.disabled = true;
+      large.addEventListener('click', () => showFullSize(image, graph.topic));
       const legend = element('ul', 'diagram-legend');
       const notation = [
         [graph.kind === 'schema' ? 'type' : 'instance', graph.kind === 'schema' ? 'Entity type' : 'Published instance'],
@@ -191,6 +192,9 @@
       }
       const viewer = element('div', 'diagram-image');
       viewer.append(image);
+      const notice = element('p', 'diagram-error', 'Image unavailable. The relationships are listed below.');
+      notice.hidden = true;
+      notice.setAttribute('role', 'status');
       const toolbar = element('div', 'diagram-toolbar');
       toolbar.append(legend, large);
       const text = element('details', 'diagram-text');
@@ -199,7 +203,22 @@
         rows.append(element('li', '', subject + ' → ' + relation + ' → ' + object.replace(/^@/, '')));
       }
       text.append(element('summary', '', 'Diagram as text'), rows);
-      figure.append(viewer, toolbar, text);
+      image.addEventListener('load', () => { large.disabled = false; });
+      const inline = window.GEOKG_DIAGRAMS?.[graph.file];
+      let triedFile = !inline;
+      image.addEventListener('error', () => {
+        if (!triedFile) {
+          triedFile = true;
+          image.src = graph.file;
+          return;
+        }
+        viewer.hidden = true;
+        notice.hidden = false;
+        large.disabled = true;
+        text.open = true;
+      });
+      image.src = inline || graph.file;
+      figure.append(viewer, notice, toolbar, text);
     }
     const caption = element('figcaption');
     if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
@@ -214,16 +233,23 @@
       image.src = original.file;
       image.alt = original.title;
       image.loading = 'lazy';
-      const fullSize = element('a', 'figure-link');
-      fullSize.href = original.file;
-      fullSize.target = '_blank';
-      fullSize.rel = 'noopener';
+      const fullSize = element('button', 'figure-link');
+      fullSize.type = 'button';
+      fullSize.disabled = true;
       fullSize.setAttribute('aria-label', 'Open full-size figure: ' + original.title);
       fullSize.append(image);
+      fullSize.addEventListener('click', () => showFullSize(image, original.title));
       const attribution = element('p', 'figure-credit', original.credit + ' Cropped to the figure. ');
       attribution.append(external('Publication', original.publication),
         document.createTextNode(' · '), external(original.license, original.licenseUrl));
-      disclosure.append(element('summary', '', 'Original figure · ' + original.title), fullSize, attribution);
+      const notice = element('p', 'figure-credit', 'Original figure unavailable here. See the publication below.');
+      notice.hidden = true;
+      image.addEventListener('load', () => { fullSize.disabled = false; });
+      image.addEventListener('error', () => {
+        fullSize.hidden = true;
+        notice.hidden = false;
+      });
+      disclosure.append(element('summary', '', 'Original figure · ' + original.title), fullSize, notice, attribution);
       figure.append(disclosure);
     }
     return figure;
@@ -291,7 +317,48 @@
     location.hash = 'catalogue';
   });
 
+  const fullSizeDialog = element('dialog', 'figure-dialog');
+  fullSizeDialog.setAttribute('aria-labelledby', 'figure-dialog-title');
+  const fullSizeTitle = element('h2');
+  fullSizeTitle.id = 'figure-dialog-title';
+  const sizeToggle = element('button', '', 'Actual size');
+  sizeToggle.type = 'button';
+  const closeFullSize = element('button', '', 'Back to profile');
+  closeFullSize.type = 'button';
+  const fullSizeImage = element('img');
+  const figureViewport = element('div', 'figure-viewport');
+  figureViewport.tabIndex = 0;
+  figureViewport.setAttribute('aria-label', 'Diagram image');
+  figureViewport.append(fullSizeImage);
+  const fullSizeOptions = element('div', 'figure-dialog-options');
+  fullSizeOptions.append(sizeToggle, closeFullSize);
+  const fullSizeHeader = element('div', 'figure-dialog-header');
+  fullSizeHeader.append(fullSizeTitle, fullSizeOptions);
+  fullSizeDialog.append(fullSizeHeader, figureViewport);
+  document.body.append(fullSizeDialog);
+  closeFullSize.addEventListener('click', () => fullSizeDialog.close());
+  sizeToggle.addEventListener('click', () => {
+    setActualSize(sizeToggle.getAttribute('aria-pressed') !== 'true');
+  });
+
+  function setActualSize(actual) {
+    figureViewport.classList.toggle('actual-size', actual);
+    sizeToggle.setAttribute('aria-pressed', String(actual));
+    sizeToggle.textContent = actual ? 'Fit to window' : 'Actual size';
+    figureViewport.scrollTop = 0;
+    figureViewport.scrollLeft = 0;
+  }
+
+  function showFullSize(image, title) {
+    fullSizeTitle.textContent = title;
+    fullSizeImage.alt = title;
+    fullSizeImage.src = image.currentSrc || image.src;
+    setActualSize(false);
+    if (!fullSizeDialog.open) fullSizeDialog.showModal();
+  }
+
   function openFromHash() {
+    if (fullSizeDialog.open) fullSizeDialog.close();
     const id = location.hash.slice(1).replace(/^resource-/, '');
     const resource = resources.find(item => item.id === id);
     if (!resource) {
