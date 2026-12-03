@@ -3,11 +3,12 @@
   const { resources, references, domains, availability } = window.GEOKG;
   const kinds = ['Research works', 'Data products & platforms'];
   const labels = {
-    nodes: 'Entities / nodes', relations: 'Relations / edges', triples: 'Triples',
+    scope: 'Evidence scope', nodes: 'Entities / nodes', relations: 'Relation instances / edges',
+    triples: 'Triples', relationCounts: 'Relation and property counts', studyData: 'Study data and examples',
     entityTypes: 'Entity types', relationTypes: 'Relation types', spatial: 'Spatial coverage',
     temporal: 'Temporal coverage', provenance: 'Data sources and provenance',
     frequency: 'Update frequency', version: 'Version', license: 'License',
-    verified: 'Last verified'
+    verified: 'Source checked'
   };
   const $ = id => document.getElementById(id);
   let currentKind = 'all';
@@ -120,13 +121,13 @@
     const article = element('article', 'resource');
     article.id = 'card-' + resource.id;
     const title = element('h3', '', resource.name);
-    const open = element('a', 'profile-link', 'View profile →');
+    const open = element('a', 'profile-link', 'Profile and diagram →');
     open.href = '#resource-' + resource.id;
     open.setAttribute('aria-label', 'View profile: ' + resource.name);
     const metadata = element('p', 'domains', resource.domains.join(' · '));
     const links = element('div', 'card-links');
     const preview = quickFacts(resource, article);
-    links.append(preview.toggle, open, external('Source', resource.research.url));
+    links.append(preview.toggle, open, external('Reference', resource.research.url));
     article.append(tags(resource, false), title, element('p', 'team', resource.team),
       element('p', 'description', resource.summary), metadata, links, preview.panel);
     return article;
@@ -141,7 +142,8 @@
     const focus = $('focus').value;
     const matches = resources.filter(resource => {
       const searchable = [resource.name, resource.team, resource.summary,
-        resource.research.title, ...resource.domains, ...Object.values(resource.fields)].join(' ').toLowerCase();
+        resource.research.title, resource.graph.topic, resource.evidence.locator,
+        ...resource.domains, ...Object.values(resource.fields)].join(' ').toLowerCase();
       return (currentKind === 'all' || resource.kind === currentKind)
         && (!focus || resource.focus === focus)
         && (!selectedDomains.length || selectedDomains.some(domain => resource.domains.includes(domain)))
@@ -164,33 +166,82 @@
     }
   }
 
-  function diagram(graph) {
-    const figure = element('figure', 'diagram');
-    const rows = element('ul', 'edges');
-    for (const [from, relationship, to] of graph.edges) {
-      const row = element('li', 'edge');
-      const arrow = element('span', 'relationship', relationship);
-      const arrowLine = element('span', 'arrow');
-      arrowLine.setAttribute('aria-hidden', 'true');
-      arrow.append(arrowLine);
-      const target = element('span', to.startsWith('@') ? 'value' : 'graph-node', to.replace(/^@/, ''));
-      row.append(element('span', 'graph-node', from), arrow, target);
-      rows.append(row);
+  function diagram(graph, evidence) {
+    const figure = element('figure', 'diagram diagram-' + graph.kind);
+    figure.append(element('p', 'diagram-topic', graph.topic));
+    if (graph.kind === 'structure') {
+      const clusters = new Map();
+      for (const [from, relation, to] of graph.edges) {
+        if (!clusters.has(from)) clusters.set(from, []);
+        clusters.get(from).push([relation, to]);
+      }
+      const graphPanel = element('div', 'graph-clusters');
+      for (const [from, edges] of clusters) {
+        const cluster = element('section', 'graph-cluster');
+        const outgoing = element('ul', 'graph-outgoing');
+        for (const [relation, to] of edges) {
+          const row = element('li', 'graph-branch');
+          const connector = element('span', 'relationship', relation);
+          const arrow = element('span', 'arrow');
+          arrow.setAttribute('aria-hidden', 'true');
+          connector.append(arrow);
+          const literal = to.startsWith('@');
+          row.append(connector, element('span', literal ? 'value' : 'graph-node', literal ? to.slice(1) : to));
+          outgoing.append(row);
+        }
+        cluster.append(element('h4', 'graph-node graph-subject', from), outgoing);
+        graphPanel.append(cluster);
+      }
+      figure.append(graphPanel);
+    } else {
+      const stages = element('ol', 'abstract-stages');
+      for (const [label, description] of graph.stages) {
+        const stage = element('li', 'abstract-stage');
+        stage.append(element('h4', '', label), element('p', '', description));
+        stages.append(stage);
+      }
+      figure.append(stages);
     }
-    const caption = element('figcaption', '', 'Selected entities, relationships and attributes. ');
-    caption.append(external(graph.title === 'Schema Overview' ? 'Schema source' : 'Source for this graph abstract', graph.source));
-    figure.append(rows, caption);
+    const caption = element('figcaption');
+    if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
+    const locator = element('p', 'diagram-source', evidence.locator + ' · ');
+    locator.append(external('View source', evidence.url));
+    caption.append(locator);
+    figure.append(caption);
+    if (graph.originalFigure) {
+      const original = graph.originalFigure;
+      const disclosure = element('details', 'original-figure');
+      const image = element('img');
+      image.src = original.file;
+      image.alt = original.title;
+      image.loading = 'lazy';
+      const fullSize = element('a', 'figure-link');
+      fullSize.href = original.file;
+      fullSize.target = '_blank';
+      fullSize.rel = 'noopener';
+      fullSize.setAttribute('aria-label', 'Open full-size figure: ' + original.title);
+      fullSize.append(image);
+      const attribution = element('p', 'figure-credit', original.credit + ' Cropped to the figure. ');
+      attribution.append(external('Publication', original.publication),
+        document.createTextNode(' · '), external(original.license, original.licenseUrl));
+      disclosure.append(element('summary', '', 'Original figure · ' + original.title), fullSize, attribution);
+      figure.append(disclosure);
+    }
     return figure;
   }
 
   function profile(resource) {
     const content = $('profile-content');
     const details = element('dl', 'fields');
+    const unreported = [];
     for (const [key, label] of Object.entries(labels)) {
-      const wrapper = element('div');
-      const missing = key === 'verified' ? 'Verification pending' : 'Not reported';
       const value = resource.fields[key];
-      wrapper.append(element('dt', '', label), element('dd', value ? '' : 'missing', value || missing));
+      if (!value) {
+        if (key !== 'relationCounts' && key !== 'studyData') unreported.push(label);
+        continue;
+      }
+      const wrapper = element('div');
+      wrapper.append(element('dt', '', label), element('dd', '', value));
       details.append(wrapper);
     }
     const sources = element('div', 'access-links');
@@ -200,14 +251,28 @@
     if (resource.project && !resource.access.some(item => item.url === resource.project)) {
       sources.append(external('Project', resource.project));
     }
-    for (const reference of resource.extra_papers) sources.append(external(reference.title, reference.url));
-    sources.append(external('Profile source', resource.source));
+    for (const reference of resource.extra_papers) {
+      if (!resource.access.some(item => item.url === reference.url)) {
+        sources.append(external(reference.title, reference.url));
+      }
+    }
+    if (resource.source && !resource.access.some(item => item.url === resource.source)) {
+      sources.append(external('Resource source', resource.source));
+    }
     const citation = element('p', 'citation', resource.fields.citation);
-    citation.append(document.createTextNode(' '), external(resource.research.title, resource.research.url));
+    citation.append(document.createTextNode(' '), external('Reference page', resource.research.url));
     content.replaceChildren(tags(resource, true), element('h2', 'profile-title', resource.name),
       element('p', 'team', resource.team), element('p', 'profile-summary', resource.summary),
-      element('h3', '', 'Resource Profile'), details, element('h3', '', resource.graph.title),
-      diagram(resource.graph), element('h3', '', 'Citation'), citation,
+      element('h3', '', resource.graph.kind === 'structure' ? 'Graph structure' : 'Graphical abstract'),
+      diagram(resource.graph, resource.evidence),
+      element('h3', '', 'Resource profile'), details);
+    if (unreported.length) {
+      const gaps = element('details', 'unreported');
+      gaps.append(element('summary', '', 'Fields without a verified value'),
+        element('p', '', unreported.join(' · ')));
+      content.append(gaps);
+    }
+    content.append(element('h3', '', 'Citation'), citation,
       element('h3', '', 'Sources and access'), sources);
     content.querySelector('h2').id = 'profile-title';
   }

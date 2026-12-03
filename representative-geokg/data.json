@@ -16,6 +16,14 @@
         {
           "title": "Know, Know Where, KnowWhereGraph (2022)",
           "url": "https://doi.org/10.1002/aaai.12043"
+        },
+        {
+          "title": "Overview paper PDF",
+          "url": "https://arxiv.org/pdf/2502.13874"
+        },
+        {
+          "title": "Ontology paper PDF",
+          "url": "https://arxiv.org/pdf/2410.13948"
         }
       ],
       "project": "https://knowwheregraph.org/",
@@ -34,40 +42,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://arxiv.org/abs/2410.13948",
+        "kind": "structure",
+        "topic": "A spatial reference kernel linked to observations",
         "edges": [
           [
-            "Observation",
-            "has feature of interest",
-            "Geographic feature"
-          ],
-          [
-            "Geographic feature",
-            "spatially related to",
-            "Grid cell"
+            "Geospatial feature",
+            "spatial relation",
+            "Region or grid cell"
           ],
           [
             "Observation",
-            "has result",
-            "@Observed value"
+            "sosa:hasFeatureOfInterest",
+            "Geospatial feature"
+          ],
+          [
+            "Observation",
+            "sosa:observedProperty",
+            "Observable property"
+          ],
+          [
+            "Observation",
+            "sosa:hasResult",
+            "Observation result"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Cross-domain RDF knowledge graph and reusable ontology kernel.",
         "nodes": "",
         "relations": "",
-        "triples": "About 13 billion (spring 2023 snapshot)",
-        "entityTypes": "Observation, Geographic feature, Grid cell",
-        "relationTypes": "has feature of interest, spatially related to",
-        "spatial": "Coverage varies by layer, with extensive U.S. coverage",
+        "triples": "Over 28 billion in the ontology preprint snapshot; older releases report different totals.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Geospatial feature, region, spatial reference cell, observation, observable property, result.",
+        "relationTypes": "Topological spatial relations; SOSA observation, property and result relations.",
+        "spatial": "Layer-specific coverage; includes U.S. environmental and societal datasets.",
         "temporal": "",
-        "provenance": "30+ layers in the spring 2023 overview, including hazard, climate, soils, crop and health data.",
+        "provenance": "Hazards, weather, soils, land use and other layers aligned to a shared spatial framework.",
         "frequency": "",
-        "version": "",
-        "license": "CC0 for graph integration contributions. Check the original provider for each data layer.",
-        "citation": "Janowicz et al. (2022). Know, Know Where, KnowWhereGraph. AI Magazine, 43(1), 30–39.",
-        "verified": "2026-11-28"
+        "version": "Ontology described in arXiv:2410.13948v1.",
+        "license": "",
+        "citation": "Zhu et al. (2026). The KnowWhereGraph: A Large-Scale Geo-Knowledge Graph for Interdisciplinary Knowledge Discovery and Geo-Enrichment. Transactions in GIS.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Shimizu et al., The KnowWhereGraph Ontology, §4, Fig. 2; abstract",
+        "url": "https://arxiv.org/pdf/2410.13948#page=6"
       }
     },
     {
@@ -78,7 +99,7 @@
       "team": "IUGS Deep-time Digital Earth programme",
       "summary": "Organises geoscience concepts and disciplinary knowledge within the Deep-time Digital Earth programme.",
       "research": {
-        "title": "DDE geoscience knowledge systems and graph research",
+        "title": "Methodology, progress and challenges of geoscience knowledge graph in International Big Science Program of Deep-Time Digital Earth",
         "url": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547"
       },
       "chapter2": false,
@@ -91,40 +112,58 @@
       "source": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547",
       "access": [],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547",
+        "kind": "structure",
+        "topic": "Concepts, factual instances and three levels of geoscience knowledge",
         "edges": [
           [
-            "Discipline",
-            "organizes",
-            "Geoscience concept"
+            "Concept node",
+            "has modeled attribute",
+            "Attribute node"
           ],
           [
-            "Geoscience instance",
+            "Instance node",
             "instantiates",
-            "Geoscience concept"
+            "Concept node"
           ],
           [
-            "Geoscience concept",
-            "has broader concept",
-            "Geoscience concept"
+            "Instance node",
+            "has property",
+            "Instance property"
+          ],
+          [
+            "Basic ontology",
+            "provides common terms for",
+            "Discipline graph"
+          ],
+          [
+            "Discipline graph",
+            "supports",
+            "Application graph"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Basic ontology, discipline knowledge graphs and application knowledge graphs.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Discipline, Geoscience concept, Geoscience instance",
-        "relationTypes": "organizes, instantiates, has broader concept",
-        "spatial": "Varies by discipline and collection",
-        "temporal": "",
-        "provenance": "Expert knowledge systems, geoscience data and extracted domain knowledge across roughly 20 disciplines.",
+        "relationCounts": "Example only: the spatial basic ontology reports 38 concepts and 51 relationships; 73,382 instances in the paper.",
+        "studyData": "",
+        "entityTypes": "Concept nodes, attribute nodes, instance nodes, instance properties.",
+        "relationTypes": "Concept and instance relations, attribute links and ontology-to-instance links.",
+        "spatial": "Discipline- and application-dependent, e.g. stratigraphic or geological collections.",
+        "temporal": "Deep-time scope; temporal detail depends on the discipline and source.",
+        "provenance": "Expert-built domain knowledge, curated sources and extracted factual knowledge; examples include stratigraphy and applied geology.",
         "frequency": "",
         "version": "",
         "license": "",
-        "citation": "Zhu et al. (2025). Methodology, progress and challenges of geoscience knowledge graph in the DDE program. Journal of Geographical Sciences, 35, 1132–1156.",
-        "verified": "2026-11-28"
+        "citation": "Zhu et al. (2025). Methodology, progress and challenges of geoscience knowledge graph in International Big Science Program of Deep-Time Digital Earth. Journal of Geographical Sciences, 35(5), 1132–1156.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Zhu et al. (2025), Fig. 1 and §§3–4",
+        "url": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547"
       }
     },
     {
@@ -135,11 +174,20 @@
       "team": "University of Cambridge, CARES and collaborators; Markus Kraft et al.",
       "summary": "A dynamic knowledge graph and software-agent ecosystem linking physical assets, observations and computational models in digital twins.",
       "research": {
-        "title": "The World Avatar: A world model for facilitating interoperability (2021)",
+        "title": "Universal Digital Twin: A Dynamic Knowledge Graph (2021)",
         "url": "https://doi.org/10.1017/dce.2021.10"
       },
       "chapter2": false,
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "The World Avatar book chapter, author PDF",
+          "url": "https://como.ceb.cam.ac.uk/media/preprints/c4e-preprint-277.pdf"
+        },
+        {
+          "title": "The World Avatar book chapter, publisher",
+          "url": "https://doi.org/10.1007/978-3-030-86215-2_4"
+        }
+      ],
       "project": "https://github.com/cambridge-cares/TheWorldAvatar",
       "domains": [
         "Urban and Built Environment",
@@ -155,40 +203,61 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://como.ceb.cam.ac.uk/research/twa/",
+        "kind": "structure",
+        "topic": "Agents operate on a dynamic knowledge graph",
         "edges": [
           [
-            "Building",
-            "has",
-            "Ground surface"
+            "Dynamic knowledge graph",
+            "links",
+            "Concepts and instances"
           ],
           [
-            "Emission source",
-            "has emission rate",
-            "@NO₂ emission rate"
+            "Dynamic knowledge graph",
+            "describes",
+            "Software agents"
           ],
           [
-            "Dispersion agent",
-            "uses",
-            "Weather observation"
+            "Software agents",
+            "operate on",
+            "Concepts and instances"
+          ],
+          [
+            "Parallel world",
+            "represents a what-if change to",
+            "Base world"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "originalFigure": {
+          "file": "figures/world-avatar-2021-fig1.png",
+          "title": "Fig. 1 · Dynamic knowledge graph components",
+          "credit": "Akroyd et al. (2021), Data-Centric Engineering.",
+          "publication": "https://doi.org/10.1017/dce.2021.10",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       "fields": {
+        "scope": "Distributed digital-twin architecture; the graph is built by deployment.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Building, Ground surface, Emission source, Dispersion agent, Weather observation",
-        "relationTypes": "has, uses",
-        "spatial": "Deployment specific, including examples in Europe and Singapore",
-        "temporal": "",
-        "provenance": "Domain ontologies, public data, operational sensors and agent-generated model results.",
-        "frequency": "Depends on each deployment and agent.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Ontological concepts, real-world instances, agents and scenario-specific instances.",
+        "relationTypes": "Concept/instance links and agent operations; domain predicates vary.",
+        "spatial": "Demonstrations include urban systems and shipping emissions in Singapore and UK energy infrastructure.",
+        "temporal": "Current-state base world and hypothetical parallel worlds, with time-dependent data where available.",
+        "provenance": "Domain ontologies, operational data and agent-generated model outputs.",
+        "frequency": "Depends on the data source and agent in each deployment.",
         "version": "",
         "license": "",
-        "citation": "Akroyd et al. (2021). The World Avatar: A world model for facilitating interoperability. Data-Centric Engineering, 2, e3.",
-        "verified": "2026-11-28"
+        "citation": "Akroyd, Mosbach, Bhave and Kraft (2021). Universal Digital Twin: A Dynamic Knowledge Graph. Data-Centric Engineering, 2, e14.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Akroyd et al. (2021), §2 and Fig. 1",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FD25CDFF886CD2ED33D1FDFC13F6BEAB/S2632673621000101a.pdf/universal-digital-twin-a-dynamic-knowledge-graph.pdf#page=6"
       }
     },
     {
@@ -223,40 +292,48 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://docs.geoconnex.us/access/overview/",
+        "kind": "structure",
+        "topic": "Hydrologic features and water datasets linked by shared identifiers",
         "edges": [
           [
-            "Monitoring site",
-            "observes",
-            "River reach"
+            "schema:Place",
+            "schema:subjectOf",
+            "schema:Dataset"
           ],
           [
-            "River reach",
-            "belongs to",
-            "Catchment"
+            "schema:Dataset",
+            "schema:about",
+            "schema:Place"
           ],
           [
-            "Provider dataset",
-            "describes",
-            "Hydrologic feature"
+            "Hydrologic feature",
+            "identified by",
+            "Geoconnex reference URI"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Linked metadata graph and reference-feature service.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Monitoring site, River reach, Catchment, Provider dataset, Hydrologic feature",
-        "relationTypes": "observes, belongs to, describes",
-        "spatial": "North America, with reference features concentrated in the United States",
-        "temporal": "",
-        "provenance": "Contributor-published linked metadata and hydrologic reference features harvested into a shared index.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "schema:Place, schema:Dataset, hydrologic reference features and providers.",
+        "relationTypes": "schema:about, schema:subjectOf, plus hydrologic relations where published.",
+        "spatial": "North America; the documented U.S. reference system covers waterways and monitoring features.",
+        "temporal": "Observations and datasets have provider-defined time coverage.",
+        "provenance": "Harvester indexes contributor JSON-LD; stable feature URIs let multiple providers refer to the same feature.",
         "frequency": "",
         "version": "",
-        "license": "Provider terms may vary. The Geoconnex access documentation is CC0.",
+        "license": "Provider-specific terms apply to the underlying data.",
         "citation": "Internet of Water Coalition, USGS and partners. Geoconnex knowledge graph access documentation.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Geoconnex JSON-LD primer, Features and Datasets",
+        "url": "https://docs.geoconnex.us/reference/data-formats/jsonld/primer/dataset/"
       }
     },
     {
@@ -287,40 +364,48 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://book.odis.org/gettingStarted.html",
+        "kind": "structure",
+        "topic": "Ocean resource metadata exchanged across a federation",
         "edges": [
           [
-            "Dataset",
-            "publisher",
-            "Organization"
+            "schema:Dataset",
+            "schema:publisher",
+            "schema:Organization"
           ],
           [
-            "Dataset",
-            "spatialCoverage",
-            "Place"
+            "schema:Dataset",
+            "schema:spatialCoverage",
+            "schema:Place"
           ],
           [
-            "Dataset",
-            "distribution",
-            "Data download"
+            "schema:Dataset",
+            "schema:distribution",
+            "schema:DataDownload"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Federation-wide discovery graph; partner systems retain their records.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Dataset, Organization, Place, Data download",
-        "relationTypes": "publisher, spatialCoverage, distribution",
-        "spatial": "Global federation, with coverage defined by partner catalogues",
-        "temporal": "",
-        "provenance": "JSON-LD metadata published by participating ocean information systems.",
-        "frequency": "Harvesting follows the update frequencies supplied by participating nodes.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Datasets and other ocean resources, organizations, places and distribution links.",
+        "relationTypes": "Metadata links such as schema:publisher, schema:spatialCoverage and schema:distribution.",
+        "spatial": "International federation, with spatial coverage set by each partner record.",
+        "temporal": "Record-specific metadata and data time spans.",
+        "provenance": "Schema.org JSON-LD embedded by partner providers and harvested by ODIS.",
+        "frequency": "Partner-defined publication and harvest schedules.",
         "version": "",
-        "license": "CC BY 4.0 for the architecture documentation. Partner resource terms vary.",
+        "license": "",
         "citation": "UNESCO-IOC International Oceanographic Data and Information Exchange. ODIS architecture and implementation.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "ODIS architecture, Publisher and schema.org patterns",
+        "url": "https://book.odis.org/publishing/publishing.html"
       }
     },
     {
@@ -331,7 +416,7 @@
       "team": "DISIT Lab, University of Florence; Paolo Nesi and collaborators",
       "summary": "An RDF city knowledge model and smart-city platform connecting transport, services, sensors and urban resources.",
       "research": {
-        "title": "Km4City urban knowledge model",
+        "title": "Km4City Ontology Building vs Data Harvesting and Cleaning for Smart-city Services",
         "url": "https://arxiv.org/abs/1508.01086"
       },
       "chapter2": false,
@@ -351,40 +436,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://arxiv.org/abs/1508.01086",
+        "kind": "structure",
+        "topic": "The Km4City street-guide model",
         "edges": [
           [
-            "Road",
-            "has",
-            "Street number"
+            "AdministrativeRoad",
+            "hasRoadElement",
+            "RoadElement"
           ],
           [
-            "Bus stop",
-            "serves",
-            "Transit route"
+            "AdministrativeRoad",
+            "coincideWith",
+            "Road"
           ],
           [
-            "Sensor",
-            "reports",
-            "@Measurement"
+            "RoadElement",
+            "formAdminRoad",
+            "AdministrativeRoad"
+          ],
+          [
+            "RoadElement",
+            "startsAtNode / endsAtNode",
+            "Node"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Km4City ontology and its original municipal RDF integration; Snap4City deployments vary.",
         "nodes": "",
         "relations": "",
-        "triples": "",
-        "entityTypes": "Road, Street number, Bus stop, Transit route, Sensor",
-        "relationTypes": "has, serves",
-        "spatial": "Originally Tuscany and Florence, with additional deployments",
+        "triples": "More than 81 million in the initial repository described in the 2015 paper.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Road, AdministrativeRoad, RoadElement, Node, Junction, public services and sensor observations.",
+        "relationTypes": "hasRoadElement, formAdminRoad, coincideWith, startsAtNode and endsAtNode.",
+        "spatial": "Original deployment in Florence and Tuscany, Italy.",
         "temporal": "",
-        "provenance": "Public administration, transit networks, service catalogues and live sensor feeds.",
-        "frequency": "Source and deployment specific.",
+        "provenance": "Road, administrative, service and transit data plus real-time feeds such as parking and mobility.",
+        "frequency": "Operational sensors update separately from the base municipal graph.",
         "version": "",
         "license": "",
-        "citation": "DISIT Lab, University of Florence; Paolo Nesi and collaborators. Km4City urban knowledge model.",
-        "verified": "2026-11-28"
+        "citation": "Bellini, Benigni, Billero, Nesi and Rauch (2015). Km4City Ontology Building vs Data Harvesting and Cleaning for Smart-city Services. arXiv:1508.01086.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Bellini et al. (2015), §II, Fig. 2; §VI",
+        "url": "https://arxiv.org/pdf/1508.01086#page=4"
       }
     },
     {
@@ -415,40 +513,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://yago2geo.di.uoa.gr/",
+        "kind": "structure",
+        "topic": "Geographic shapes attached to YAGO2 entities",
         "edges": [
           [
-            "Geographic feature",
-            "geo:hasGeometry",
-            "Geometry"
+            "Geographic entity",
+            "rdfs:label",
+            "@Place name"
           ],
           [
-            "Geometry",
-            "geo:asWKT",
-            "@WKT geometry"
+            "Geographic entity",
+            "hasLatitude / hasLongitude",
+            "@Coordinates"
           ],
           [
-            "Administrative area",
-            "spatially contains",
-            "Geographic feature"
+            "Geographic entity",
+            "isLocatedIn",
+            "Administrative unit"
+          ],
+          [
+            "Geographic entity",
+            "has geometry",
+            "Geospatial representation"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Extension of YAGO2 integrating precise geometry with existing geographic entities.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Geographic feature, Geometry, Administrative area",
-        "relationTypes": "geo:hasGeometry, spatially contains",
-        "spatial": "Global administrative areas plus selected country datasets and OSM feature classes",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Administrative units, other geographic features and geometries.",
+        "relationTypes": "Labels, coordinates, containment, geometry and source alignment.",
+        "spatial": "Global administrative geographies with additional national datasets and selected OSM features.",
         "temporal": "",
-        "provenance": "YAGO2, GADM, national boundary datasets and selected OpenStreetMap features.",
+        "provenance": "YAGO2, GADM, Greek, Irish and UK administrative data, and selected OpenStreetMap data.",
         "frequency": "",
-        "version": "",
-        "license": "CC BY 4.0 as stated on the project page. Check source conditions for reuse.",
+        "version": "ISWC 2019 description.",
+        "license": "",
         "citation": "University of Athens; Nikos Karalis, Georgios Mandilaras, Manolis Koubarakis. Extending the YAGO2 knowledge graph with precise geospatial knowledge (2019).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Karalis et al. (2019), Fig. 2 and the Lamia instance, §§4–6",
+        "url": "https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf#page=14"
       }
     },
     {
@@ -479,40 +590,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://zenodo.org/records/4953986",
+        "kind": "structure",
+        "topic": "OSM-derived features classified and linked across knowledge graphs",
         "edges": [
           [
-            "OSM entity",
+            "Spatial object",
             "rdf:type",
-            "WorldKG class"
+            "WorldKG feature class"
           ],
           [
-            "WorldKG class",
-            "subclass of",
-            "Amenity class"
+            "Spatial object",
+            "geo:hasGeometry",
+            "geo:Geometry"
           ],
           [
-            "OSM entity",
-            "has geometry",
-            "Geometry"
+            "Spatial object",
+            "dcterms:source",
+            "OpenStreetMap object"
+          ],
+          [
+            "WorldKG feature class",
+            "class alignment",
+            "Wikidata or DBpedia class"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "About 113 million geographic entities (2021 paper)",
+        "scope": "Global geographic RDF graph generated from an OpenStreetMap snapshot.",
+        "nodes": "113,444,975 entities in WorldKG V1.0.",
         "relations": "",
-        "triples": "About 800 million (2021 paper)",
-        "entityTypes": "OSM entity, WorldKG class, Amenity class, Geometry",
-        "relationTypes": "rdf:type, subclass of, has geometry",
-        "spatial": "More than 188 countries in the archived release",
+        "triples": "828,550,751 triples in WorldKG V1.0.",
+        "relationCounts": "33 top-level classes, 1,143 subclasses and 1,820 unique properties; 40 Wikidata and 21 DBpedia class links.",
+        "studyData": "",
+        "entityTypes": "WorldKG spatial objects, tag-derived feature classes and GeoSPARQL geometries.",
+        "relationTypes": "RDF type and subclass, feature geometry, OSM source and external class alignment.",
+        "spatial": "188 countries in the June 2021 release described in the paper.",
         "temporal": "",
-        "provenance": "OpenStreetMap objects and tags transformed into RDF and enriched through external alignments.",
+        "provenance": "OpenStreetMap entities and tags, with alignments to Wikidata and DBpedia.",
         "frequency": "",
-        "version": "1.0 (Zenodo, 2021)",
-        "license": "ODbL 1.0 for the database, DBCL 1.0 for individual contents.",
+        "version": "WorldKG V1.0, June 2021.",
+        "license": "Check the WorldKG archive license and the OpenStreetMap attribution and database terms.",
         "citation": "Dsouza, Tempelmeier, Yu, Gottschalk and Demidova. WorldKG: A World-Scale Geographic Knowledge Graph (2021).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Dsouza et al. (2021), Figs. 1–2 and Table 3",
+        "url": "https://arxiv.org/pdf/2109.10036#page=4"
       }
     },
     {
@@ -542,40 +666,58 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://yago-knowledge.org/downloads",
+        "kind": "structure",
+        "topic": "The spatial and temporal dimensions of a YAGO2 fact",
         "edges": [
           [
-            "Entity",
-            "rdf:type",
-            "Class"
-          ],
-          [
-            "Entity",
-            "is located in",
-            "Place"
+            "Fact",
+            "subject",
+            "Entity"
           ],
           [
             "Fact",
-            "holds during",
-            "Time interval"
+            "predicate",
+            "Relation"
+          ],
+          [
+            "Fact",
+            "object",
+            "Entity or value"
+          ],
+          [
+            "Fact",
+            "spatial context",
+            "Location"
+          ],
+          [
+            "Fact",
+            "temporal context",
+            "@Time interval"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "",
+        "scope": "Historical YAGO2 release; the full extension includes GeoNames.",
+        "nodes": "About 9.8 million entities in the full extension; 2,648,387 in the core.",
         "relations": "",
-        "triples": "",
-        "entityTypes": "Entity, Class, Place, Fact, Time interval",
-        "relationTypes": "rdf:type, is located in, holds during",
-        "spatial": "Global scope inherited from linked source collections",
-        "temporal": "",
-        "provenance": "Wikipedia, WordNet and GeoNames in the YAGO2 paper.",
+        "triples": "447,470,256 facts in the full extension; 124,333,521 core facts (paper terminology).",
+        "relationCounts": "114 relations in the full extension; 104 in the core.",
+        "studyData": "",
+        "entityTypes": "People, groups, artifacts, events, locations and contextualized facts.",
+        "relationTypes": "Ontology relations and spatial or temporal qualifiers for facts.",
+        "spatial": "Global, with geographic coordinate information from Wikipedia and GeoNames.",
+        "temporal": "Start and end information is extracted where available; dates vary by fact.",
+        "provenance": "Wikipedia, the WordNet taxonomy and GeoNames.",
         "frequency": "",
-        "version": "YAGO 2 (historical release)",
+        "version": "YAGO2; 2013 paper, Table 5.",
         "license": "",
         "citation": "Max Planck Institute for Informatics; Hoffart, Suchanek, Berberich and Weikum. YAGO2: A Spatially and Temporally Enhanced Knowledge Base from Wikipedia (2013).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Hoffart et al. (2013), §5, Fig. 1 and Table 5",
+        "url": "https://suchanek.name/work/publications/aaaij.pdf#page=21"
       }
     },
     {
@@ -606,40 +748,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://doi.org/10.3233/SW-2011-0052",
+        "kind": "structure",
+        "topic": "From OpenStreetMap tags and ways to LinkedGeoData",
         "edges": [
           [
             "OSM feature",
-            "rdf:type",
+            "rdf:type / lgdo:directType",
             "LinkedGeoData class"
           ],
           [
-            "OSM feature",
-            "has geometry",
-            "Geometry"
+            "Open way",
+            "georss:linestring",
+            "@Coordinate sequence"
           ],
           [
-            "OSM feature",
-            "linked to",
+            "Closed way",
+            "georss:polygon",
+            "@Polygon coordinates"
+          ],
+          [
+            "LinkedGeoData resource",
+            "owl:sameAs",
             "DBpedia resource"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Historical RDF conversion of OpenStreetMap and linksets to other RDF resources.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "OSM feature, LinkedGeoData class, Geometry, DBpedia resource",
-        "relationTypes": "rdf:type, has geometry, linked to",
-        "spatial": "Global OpenStreetMap coverage at the conversion snapshot",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "OSM nodes and ways, tag-derived classes and external geographic resources.",
+        "relationTypes": "rdf:type, lgdo:directType, GeoRSS geometry and cross-graph identity links.",
+        "spatial": "Global OpenStreetMap coverage at the snapshot used by the study.",
         "temporal": "",
-        "provenance": "OpenStreetMap features and tags with links to DBpedia and other RDF resources.",
-        "frequency": "Historical releases. Current dataset service status unconfirmed.",
-        "version": "",
+        "provenance": "OpenStreetMap elements, tags and geometry, aligned with sources including DBpedia and GeoNames.",
+        "frequency": "",
+        "version": "2012 paper; service access and release contents vary.",
         "license": "",
         "citation": "Leipzig AKSW; Stadler, Lehmann, Höffner and Auer. LinkedGeoData: A Core for a Web of Spatial Open Data (2012).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Stadler et al. (2012), §§4–6 and Listing 3",
+        "url": "https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf#page=7"
       }
     },
     {
@@ -654,7 +809,12 @@
         "url": "https://doi.org/10.1145/2629489"
       },
       "chapter2": false,
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "Wikidata paper PDF",
+          "url": "https://iccl.inf.tu-dresden.de/w/images/8/89/Wikidata-CACM-2014.pdf"
+        }
+      ],
       "project": "https://query.wikidata.org/",
       "domains": [
         "General Geographic Knowledge",
@@ -675,40 +835,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://www.wikidata.org/wiki/Wikidata:Data_model",
+        "kind": "structure",
+        "topic": "Statements and geographic properties in Wikidata",
         "edges": [
           [
             "Place item",
-            "P131: administrative entity",
+            "P31 · instance of",
+            "Place class"
+          ],
+          [
+            "Place item",
+            "P131 · located in the administrative territorial entity",
             "Administrative area"
           ],
           [
             "Place item",
-            "P625: coordinate location",
+            "P625 · coordinate location",
             "@Coordinates"
           ],
           [
-            "Place item",
-            "P31: instance of",
-            "Place class"
+            "Statement",
+            "has reference",
+            "Source record"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Geographic subset of a general-purpose continuously edited knowledge base.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Place item, Administrative area, Place class",
-        "relationTypes": "P131: administrative entity, P31: instance of",
-        "spatial": "Global",
-        "temporal": "",
-        "provenance": "Community contributions, imports and statements with linked references.",
-        "frequency": "Continuously edited. Dump schedules depend on format.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Place items, administrative-area items, class items, statements, qualifiers and references.",
+        "relationTypes": "P31 (instance of), P131 (located in administrative entity), P625 (coordinate location).",
+        "spatial": "Global, with uneven contributor and import coverage.",
+        "temporal": "Historical and present-day features; values may carry time qualifiers.",
+        "provenance": "Community editing and imports, with statement-level sourcing supported by the model.",
+        "frequency": "Continuously edited; data releases and query service freshness differ.",
         "version": "",
-        "license": "CC0 for structured data.",
+        "license": "CC0 for Wikidata structured data.",
         "citation": "Wikimedia community; Denny Vrandečić and Markus Krötzsch. Wikidata: A Free Collaborative Knowledgebase (2014).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Wikidata Data Model and geographic properties P31, P131 and P625",
+        "url": "https://www.wikidata.org/wiki/Wikidata:Data_model"
       }
     },
     {
@@ -723,7 +896,12 @@
         "url": "https://doi.org/10.3233/SW-140134"
       },
       "chapter2": false,
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "DBpedia paper PDF",
+          "url": "https://journals.sagepub.com/doi/pdf/10.3233/SW-140134"
+        }
+      ],
       "project": "https://www.dbpedia.org/",
       "domains": [
         "General Geographic Knowledge",
@@ -744,40 +922,48 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://dbpedia.org/ontology/Place",
+        "kind": "structure",
+        "topic": "Places in DBpedia's multilingual RDF model",
         "edges": [
           [
-            "Populated place",
+            "dbo:PopulatedPlace",
+            "rdfs:subClassOf",
+            "dbo:Place"
+          ],
+          [
+            "Populated-place resource",
             "dbo:country",
-            "Country"
+            "Country resource"
           ],
           [
-            "Place",
-            "geo:lat",
-            "@Latitude"
-          ],
-          [
-            "Place",
-            "geo:long",
-            "@Longitude"
+            "Place resource",
+            "geo:lat / geo:long",
+            "@Coordinates"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Place-related portion of the general DBpedia graph; size depends on release and language.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Populated place, Country, Place",
-        "relationTypes": "dbo:country",
-        "spatial": "Global and multilingual",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "dbo:Place, dbo:PopulatedPlace, dbo:Country and other mapped geographic classes.",
+        "relationTypes": "Place-type hierarchy, country links and geographic coordinate properties.",
+        "spatial": "Global and multilingual, with coverage inherited from Wikipedia and mappings.",
         "temporal": "",
-        "provenance": "Structured information extracted from Wikipedia, with ontology mappings and links to external sources.",
+        "provenance": "Wikipedia infobox mappings and other structured extraction; linked external RDF resources.",
         "frequency": "",
         "version": "",
-        "license": "Check the release and source attribution for the specific dataset.",
+        "license": "Use the data license stated for the chosen DBpedia release.",
         "citation": "DBpedia community; Lehmann, Auer, Bizer and collaborators. DBpedia: A Large-Scale, Multilingual Knowledge Base Extracted from Wikipedia (2015).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "DBpedia Ontology: Place and Country; Lehmann et al. (2015)",
+        "url": "https://dbpedia.org/ontology/Place"
       }
     },
     {
@@ -813,9 +999,19 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://www.geonames.org/ontology/documentation.html",
+        "kind": "structure",
+        "topic": "Named features, their classification and their hierarchy",
         "edges": [
+          [
+            "gn:Feature",
+            "gn:featureClass",
+            "gn:Class"
+          ],
+          [
+            "gn:Feature",
+            "gn:featureCode",
+            "gn:Code"
+          ],
           [
             "gn:Feature",
             "gn:parentFeature",
@@ -823,30 +1019,33 @@
           ],
           [
             "gn:Feature",
-            "gn:featureCode",
-            "Feature code"
-          ],
-          [
-            "gn:Feature",
-            "wgs84:lat",
-            "@Latitude"
+            "wgs84_pos:lat / wgs84_pos:long",
+            "@Coordinates"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "More than 11 million named features (ontology documentation)",
+        "scope": "Global gazetteer available as linked data, with individual feature records.",
+        "nodes": "More than 11 million geographic names/features are described on the ontology page.",
         "relations": "",
         "triples": "",
-        "entityTypes": "gn:Feature, Feature code",
-        "relationTypes": "gn:parentFeature, gn:featureCode",
-        "spatial": "Worldwide",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "gn:Feature, gn:Class, gn:Code, administrative areas and coordinates.",
+        "relationTypes": "gn:featureClass, gn:featureCode, gn:parentFeature, wgs84_pos:lat and wgs84_pos:long.",
+        "spatial": "Worldwide.",
         "temporal": "",
-        "provenance": "National and international gazetteers, public sources and community contributions.",
-        "frequency": "",
+        "provenance": "Sources integrated by GeoNames with community corrections and extensions.",
+        "frequency": "GeoNames offers a daily worldwide extract.",
         "version": "",
-        "license": "CC BY 4.0 for GeoNames data. See export terms.",
+        "license": "Creative Commons Attribution 4.0 for the GeoNames data export.",
         "citation": "GeoNames project. GeoNames Ontology and Semantic Web documentation.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "GeoNames Ontology, Feature class and object/data properties",
+        "url": "https://www.geonames.org/ontology/documentation.html"
       }
     },
     {
@@ -875,40 +1074,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.sciencedirect.com/science/article/abs/pii/S0306457323001061",
+        "kind": "structure",
+        "topic": "Tourism-KG geographic and functional subgraphs",
         "edges": [
           [
-            "Destination",
-            "offers",
-            "Tourism resource"
+            "Attraction",
+            "is located in",
+            "City"
           ],
           [
-            "Tourism resource",
-            "has",
-            "Functional attribute"
+            "Attraction",
+            "spatial / topological relation",
+            "Attraction"
           ],
           [
-            "Tourist decision",
-            "concerns",
-            "Destination"
+            "Attraction",
+            "travel-network relation",
+            "Attraction"
+          ],
+          [
+            "Attraction",
+            "has functional semantics",
+            "Tourism resource or attribute"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Research graph used to disentangle geographic and functional signals in travel recommendations.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "23 types spanning destination features and tourist decision factors",
-        "relationTypes": "37 types of semantic and geographic relationships",
-        "spatial": "",
+        "relationCounts": "23 entity types and 37 geographic or semantic relation types.",
+        "studyData": "",
+        "entityTypes": "City and attraction are the geographic core; functional entities capture tourism resources and attributes.",
+        "relationTypes": "Spatial, topological and network relations in the geographic subgraph; functional semantic links in the complementary subgraph.",
+        "spatial": "Chinese cities and attractions in the study's tourism corpus.",
         "temporal": "",
-        "provenance": "Tourism and destination data, including travel-related online sources described in the paper.",
+        "provenance": "Multimodal travel data and MaFengWo historical user–attraction ratings.",
         "frequency": "",
-        "version": "",
+        "version": "Research snapshot accompanying the 2023 evaluation.",
         "license": "",
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Christophe Claramunt and Yang Xu. Towards travel recommendation interpretability: Disentangling tourist decision-making process via knowledge graph (2023).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Gao et al. (2023), §§3.2 and 4.1, Fig. 3",
+        "url": "https://doi.org/10.1016/j.ipm.2023.103369"
       }
     },
     {
@@ -937,40 +1149,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://onlinelibrary.wiley.com/doi/abs/10.1111/tgis.13145",
+        "kind": "structure",
+        "topic": "Deriving competition candidates from geographic and behavioral context",
         "edges": [
           [
-            "Destination",
-            "provides",
-            "Tourism attraction"
+            "Attraction",
+            "has spatial context",
+            "Nearby attraction"
           ],
           [
-            "Destination",
-            "competes with",
-            "Destination"
+            "Attraction",
+            "has tourism semantics",
+            "Tourism feature"
           ],
           [
-            "Destination",
-            "has",
-            "@Spatial attribute"
+            "Tourist",
+            "interacts with",
+            "Attraction"
+          ],
+          [
+            "Attraction pair",
+            "is evaluated for",
+            "Competition relation"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Tourism-KG and task-specific contextual subgraphs for identifying attraction competition.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Destination, Tourism attraction",
-        "relationTypes": "provides, competes with",
-        "spatial": "",
-        "temporal": "",
-        "provenance": "Tourism knowledge and spatial features in the study case.",
+        "relationCounts": "",
+        "studyData": "832 Beijing attractions, 496 Shanghai attractions and 16,000 candidate pairs in the evaluation.",
+        "entityTypes": "Attractions, destination geography, functional tourism features and tourist interactions.",
+        "relationTypes": "Geographic context, tourist interaction and competition candidate relations.",
+        "spatial": "Beijing and Shanghai, China.",
+        "temporal": "MaFengWo behavioral data from January 2013 to April 2019.",
+        "provenance": "Tourism attraction information, spatial features and MaFengWo digital footprints.",
         "frequency": "",
-        "version": "",
+        "version": "Transactions in GIS 28(3), 2024.",
         "license": "",
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Shu Wang, Xiaogang Xie and Christophe Claramunt. Knowledge-driven spatial competitive intelligence for tourism (2024).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Gao et al. (2024), Figs. 2–3 and §§3.2, 4.1",
+        "url": "https://doi.org/10.1111/tgis.13145"
       }
     },
     {
@@ -1002,40 +1227,58 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://github.com/usail-hkust/UUKG",
+        "kind": "structure",
+        "topic": "UrbanKG spatial inclusion, category membership and adjacency",
         "edges": [
           [
-            "Borough",
-            "contains",
-            "Point of interest"
+            "POI",
+            "POI Locates at Area",
+            "Area"
           ],
           [
-            "Road segment",
-            "connects to",
-            "Road segment"
+            "POI",
+            "POI Belongs to Borough",
+            "Borough"
           ],
           [
-            "Urban region",
-            "has observation",
-            "Mobility record"
+            "POI",
+            "POI Has POI Category",
+            "POI category"
+          ],
+          [
+            "Road",
+            "Road Locates at Area",
+            "Area"
+          ],
+          [
+            "Area",
+            "Area Nearby Area",
+            "Area"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "236,287 (NYC) and 140,602 (Chicago)",
+        "scope": "Two urban spatial RDF-style triple datasets with associated prediction data.",
+        "nodes": "NYC 236,287; Chicago 140,602.",
         "relations": "",
-        "triples": "930,240 (NYC) and 564,400 (Chicago)",
-        "entityTypes": "8 entity types, including areas, roads and points of interest",
-        "relationTypes": "13 relation types per city graph",
-        "spatial": "New York City and Chicago, USA",
-        "temporal": "",
-        "provenance": "Municipal divisions, points of interest, roads and mobility or event datasets.",
-        "frequency": "Static research release (2023).",
-        "version": "",
+        "triples": "NYC 930,240; Chicago 564,400.",
+        "relationCounts": "13 relation types per city graph (Table 3).",
+        "studyData": "",
+        "entityTypes": "Borough, area, road, junction, POI and their categories.",
+        "relationTypes": "Inclusion, geographic adjacency and semantic belonging; Table 2 supplies named relations.",
+        "spatial": "New York City and Chicago, United States.",
+        "temporal": "Prediction datasets have modality-specific time coverage; the two UrbanKGs are research snapshots.",
+        "provenance": "Municipal boundary and road datasets, junctions and POIs; associated datasets are used for urban forecasting.",
+        "frequency": "Static research release, 2023.",
+        "version": "NeurIPS 2023 Datasets and Benchmarks.",
         "license": "",
         "citation": "HKUST (Guangzhou), HKUST and Alibaba Cloud; Yansong Ning, Hao Liu, Hao Wang, Zhenyu Zeng and Hui Xiong. UUKG: Unified Urban Knowledge Graph Dataset for Urban Spatiotemporal Prediction (2023).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Ning et al. (2023), Fig. 2 and Tables 2–3",
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=4"
       }
     },
     {
@@ -1064,40 +1307,61 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full",
+        "kind": "structure",
+        "topic": "Vessel, trajectory and berth knowledge in the maritime graph",
         "edges": [
           [
             "Vessel",
-            "follows",
-            "Trajectory"
+            "has vessel type",
+            "Ship category"
           ],
           [
-            "Trajectory",
-            "passes through",
-            "Waterway"
+            "Vessel",
+            "is tracked in",
+            "AIS trajectory"
           ],
           [
-            "Port",
-            "contains",
-            "Berth"
+            "AIS trajectory",
+            "supports inference of",
+            "Berthing activity"
+          ],
+          [
+            "Berthing activity",
+            "involves",
+            "Port berth"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "originalFigure": {
+          "file": "figures/maritime-element-2024-fig7.png",
+          "title": "Fig. 7 · Examples of maritime graph instances",
+          "credit": "Li et al. (2024), Frontiers in Marine Science.",
+          "publication": "https://doi.org/10.3389/fmars.2024.1390931",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       "fields": {
+        "scope": "Maritime semantic schemas demonstrated on distinct application-specific graphs.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Vessel, Trajectory, Waterway, Port, Berth",
-        "relationTypes": "follows, passes through, contains",
-        "spatial": "",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Vessels and vessel types, voyages or trajectory records, port areas and berths.",
+        "relationTypes": "Ship activity in port, vessel–berth interactions and vessel descriptors.",
+        "spatial": "Tianjin Port is the reference area for the vessel entry, departure and berth experiments.",
         "temporal": "",
-        "provenance": "AIS and maritime feature sources described by the authors.",
+        "provenance": "AIS trajectories and vessel information, port entry/exit observations and berth statistics.",
         "frequency": "",
-        "version": "",
+        "version": "Frontiers in Marine Science 11, article 1390931.",
         "license": "",
         "citation": "Y. Li, X. Liu, Z. Wang, Q. Mei, W. Xie, Y. Yang and P. Wang. Construction of a large-scale maritime element semantic schema based on knowledge graph models for unmanned automated decision-making (2024).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Li et al. (2024), §§3.2–3.3, Figs. 4–6",
+        "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full"
       }
     },
     {
@@ -1126,40 +1390,45 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.sciencedirect.com/science/article/pii/S0964569123001850",
-        "edges": [
+        "kind": "abstract",
+        "topic": "From accident reports to maritime safety knowledge",
+        "stages": [
           [
-            "Collision case",
-            "involves",
-            "Vessel"
+            "Investigation reports",
+            "Use the published maritime collision reports as the source corpus."
           ],
           [
-            "Collision case",
-            "has contributing factor",
-            "Risk factor"
+            "Knowledge graph",
+            "Represent accident cases and contributing evidence as connected knowledge."
           ],
           [
-            "Collision case",
-            "occurs in",
-            "Maritime area"
+            "Safety analysis",
+            "Inspect collision causes and their relationships."
           ]
-        ]
+        ],
+        "note": "Editorial summary of the published workflow."
       },
       "fields": {
-        "nodes": "910",
-        "relations": "1,920",
+        "scope": "Publisher abstract and preview; the study graph is reported, with the detailed schema unavailable in the reviewed materials.",
+        "nodes": "910 nodes reported for the Ship Collision Accident Knowledge Graph.",
+        "relations": "1,920 relationships reported for the study graph.",
         "triples": "",
-        "entityTypes": "Collision case, Vessel, Risk factor, Maritime area",
-        "relationTypes": "involves, has contributing factor, occurs in",
-        "spatial": "",
-        "temporal": "",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Ship collision cases and accident-causing factors discussed by the study.",
+        "relationTypes": "",
+        "spatial": "Cases reported by the China Maritime Safety Administration.",
+        "temporal": "Accident investigation reports from 2018–2021.",
         "provenance": "241 ship-collision investigation reports.",
         "frequency": "",
         "version": "",
         "license": "",
         "citation": "Langxiong Gan, Beiyan Ye, Zhiqiu Huang, Yi Xu, Qiaohong Chen and Yaqing Shu. Knowledge graph construction based on ship collision accident reports to improve maritime traffic safety (2023).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Gan et al. (2023), publisher abstract and article preview",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0964569123001850"
       }
     },
     {
@@ -1189,40 +1458,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://onlinelibrary.wiley.com/doi/10.1111/tgis.13270",
+        "kind": "structure",
+        "topic": "Geographic scenes and processes as linked evolving states",
         "edges": [
           [
             "Geographic scene",
-            "contains",
-            "Geographic entity"
+            "integrates",
+            "Field and scene element"
+          ],
+          [
+            "State-based process",
+            "connects successive",
+            "Scene states"
           ],
           [
             "Geographic process",
-            "changes",
-            "Entity state"
+            "can be decomposed into",
+            "Sub-process"
           ],
           [
-            "Geographic scene",
-            "has time",
-            "@Time interval"
+            "Geographic event",
+            "is a significant rapid process affecting",
+            "Geographic scene"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Scene-based spatiotemporal representation and a rainstorm disaster case study.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Geographic scene, Geographic entity, Geographic process, Entity state",
-        "relationTypes": "contains, changes",
-        "spatial": "Study-specific geographic scenes",
-        "temporal": "",
-        "provenance": "Geographic entities, scene elements and process knowledge represented in the case study.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Scene, field, scene element, state, geographic process and significant event.",
+        "relationTypes": "Scene composition, state evolution, process segmentation and relationships between scenes.",
+        "spatial": "Beijing, China, with district-level examples including Mentougou.",
+        "temporal": "July 2023 Beijing rainstorm and associated changes in the disaster demonstration.",
+        "provenance": "Ground meteorological stations, scene descriptions and event or impact information used in the case study.",
         "frequency": "",
-        "version": "",
+        "version": "Transactions in GIS 29(1), e13270; online publication in 2024.",
         "license": "",
-        "citation": "He et al. (2025). SceneKG. Transactions in GIS, 29(1), e13270. First published online in 2024.",
-        "verified": "2026-11-28"
+        "citation": "He et al. (2025). SceneKG: A Geo-Scene Based Spatiotemporal Knowledge Representation Framework Considering Geo-Processes. Transactions in GIS, 29(1), e13270.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "He et al. (2025), Figs. 5–7 and §5",
+        "url": "https://doi.org/10.1111/tgis.13270"
       }
     },
     {
@@ -1251,40 +1533,45 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://arxiv.org/abs/2211.06011",
-        "edges": [
+        "kind": "abstract",
+        "topic": "Identifying candidate links between cascading events",
+        "stages": [
           [
-            "Disaster event",
-            "causally linked to",
-            "Cascading event"
+            "Disaster narratives",
+            "Select weather events and episodes related to a named disaster."
           ],
           [
-            "Disaster event",
-            "occurs at",
-            "Place"
+            "Rules",
+            "Constrain candidate matches by theme, time and location."
           ],
           [
-            "Disaster event",
-            "occurs during",
-            "@Time interval"
+            "Linked event pairs",
+            "Inspect possible cascading relations, such as heavy rain followed by flooding."
           ]
-        ]
+        ],
+        "note": "Editorial summary of the published workflow."
       },
       "fields": {
+        "scope": "A rule-based GeoAI method and an illustrative event pair.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Disaster event, Cascading event, Place",
-        "relationTypes": "causally linked to, occurs at",
-        "spatial": "",
-        "temporal": "",
-        "provenance": "Disaster-event metadata and spatial, temporal and thematic rules.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Storm events, narratives, episode identifiers, event times, and locations.",
+        "relationTypes": "Thematic eligibility and spatial or temporal co-occurrence used to identify candidate event links.",
+        "spatial": "U.S. National Weather Service disaster-event reporting.",
+        "temporal": "Time overlap is evaluated within each selected disaster episode.",
+        "provenance": "U.S. storm event narratives and spatiotemporal metadata, with domain rules for event linking.",
         "frequency": "",
-        "version": "",
+        "version": "arXiv:2211.06011v1.",
         "license": "",
         "citation": "Tian, Y., & Li, W. (2022). GeoAI for Knowledge Graph Construction: Identifying Causality Between Cascading Events to Support Environmental Resilience Research. arXiv:2211.06011 (preprint).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Tian and Li (2022), §§2.2–2.4 and Fig. 1",
+        "url": "https://arxiv.org/pdf/2211.06011#page=3"
       }
     },
     {
@@ -1313,40 +1600,45 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.sciencedirect.com/science/article/pii/S0950705125016958",
-        "edges": [
+        "kind": "abstract",
+        "topic": "Knowledge extraction and rule mining for landslide susceptibility",
+        "stages": [
           [
-            "Landslide",
-            "associated with",
-            "Conditioning factor"
+            "Landslide knowledge",
+            "Collect case information and domain variables relevant to susceptibility."
           ],
           [
-            "Susceptibility rule",
-            "uses",
-            "Conditioning factor"
+            "Knowledge and rules",
+            "Extract domain knowledge, then mine rules from the available evidence."
           ],
           [
-            "Area",
-            "has",
-            "@Susceptibility class"
+            "Susceptibility evaluation",
+            "Use the mined knowledge to support the assessment."
           ]
-        ]
+        ],
+        "note": "Editorial summary of the published workflow."
       },
       "fields": {
+        "scope": "Article preview; graph-wide counts and the full schema are unverified.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Landslide, Conditioning factor, Susceptibility rule, Area",
-        "relationTypes": "associated with, uses",
-        "spatial": "",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Disaster-causing factors, disaster-prone environments and attributes of disaster-bearing bodies.",
+        "relationTypes": "",
+        "spatial": "The paper reports evaluation on a Yunnan Province, China, landslide case.",
         "temporal": "",
-        "provenance": "Landslide domain knowledge and study data used to extract knowledge and mine evaluation rules.",
+        "provenance": "Scientific literature and multi-source spatiotemporal data; ERNIE-CasRel supports triple extraction.",
         "frequency": "",
-        "version": "",
+        "version": "Knowledge-Based Systems, article 114656.",
         "license": "",
         "citation": "Xuexi Yang, Qian Xu, Qinghao Liu, Xin Hu and collaborators. Towards Intelligent Landslide Susceptibility Evaluation: Knowledge Extraction and Rule Mining (2025).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Yang et al. (2025), publisher abstract and article preview",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0950705125016958"
       }
     },
     {
@@ -1375,40 +1667,58 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.sciencedirect.com/science/article/pii/S1569843224005764",
+        "kind": "structure",
+        "topic": "Disaster and observation events connected by event logic",
         "edges": [
           [
             "Disaster event",
-            "precedes",
-            "Downstream event"
+            "triggers a potential",
+            "Secondary disaster event"
           ],
           [
             "Observation event",
-            "targets",
+            "responds to",
             "Disaster event"
           ],
           [
             "Observation event",
-            "occurs at",
-            "@Observation time"
+            "observationFOI",
+            "Feature of interest"
+          ],
+          [
+            "Observation event",
+            "observer",
+            "Sensor"
+          ],
+          [
+            "EventLogicRelation",
+            "startNode / endNode",
+            "Event"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "",
+        "scope": "Abstract event logic is instantiated for a disaster at a particular time and location.",
+        "nodes": "One Fangshan snapshot at 00:00 on 30 July 2023: 30 disaster, 125 observation and 27 sensor nodes.",
         "relations": "",
         "triples": "",
-        "entityTypes": "Disaster event, Downstream event, Observation event",
-        "relationTypes": "precedes, targets",
-        "spatial": "",
-        "temporal": "",
-        "provenance": "Observation event logic ontology and instantiated disaster-chain case knowledge.",
-        "frequency": "",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Disaster event, observation event, sensor, feature of interest and event logic relation.",
+        "relationTypes": "Disaster triggers, disaster–response links, event-to-observed-feature links and sensor assignment.",
+        "spatial": "Two Chinese disaster-chain case studies, including Fangshan District, Beijing.",
+        "temporal": "July 2023 Beijing rainstorm and the July 2021 flood-chain experiment; results are snapshot-specific.",
+        "provenance": "Disaster-domain logic, geographic context, observable properties and sensor coverage/capability data.",
+        "frequency": "Experiments instantiate new snapshots as disaster extent and sensor availability change.",
         "version": "",
         "license": "",
         "citation": "Yunbo Zhang, Wenjie Chen, Bingshu Huang and collaborators. An event logic graph for geographic environment observation planning in disaster chain monitoring (2024).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Zhang et al. (2024), §§3.1–3.2, 4.2 and Fig. 2",
+        "url": "https://doi.org/10.1016/j.jag.2024.104220"
       }
     },
     {
@@ -1437,40 +1747,58 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://tim-a.ca/pdf/AlamenciakEtAl_2025b.pdf",
+        "kind": "structure",
+        "topic": "A qualified ecological association with provenance",
         "edges": [
           [
-            "Environmental variable",
-            "affects",
-            "Ecological process"
+            "Association",
+            "subject",
+            "Environmental variable or process"
           ],
           [
-            "Ecological process",
-            "influences",
-            "Environmental variable"
+            "Association",
+            "predicate",
+            "Ecological relationship"
           ],
           [
-            "Relationship",
-            "has direction",
-            "@Effect direction"
+            "Association",
+            "object",
+            "Environmental variable or process"
+          ],
+          [
+            "Association",
+            "qualifiers",
+            "Context or direction of change"
+          ],
+          [
+            "Association",
+            "provenance",
+            "Evidence source"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "LinkML schema named the Ecolink Model (ELM); the paper describes a schema and examples.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Environmental variable, Ecological process, Relationship",
-        "relationTypes": "affects, influences",
-        "spatial": "Schema independent of study location",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Association, subject, object, environmental variable, environmental process, qualifiers and provenance.",
+        "relationTypes": "A predicate in the core triple, qualifiers for the subject/object or whole association, and provenance metadata.",
+        "spatial": "Reusable schema; place and scale are dependent on the evidence source.",
         "temporal": "",
-        "provenance": "Ecological modelling and environmental knowledge synthesis. The paper describes the LinkML schema.",
+        "provenance": "Environmental publications and encoded evidence; the model reuses the Biolink association pattern.",
         "frequency": "",
-        "version": "",
+        "version": "TPDL 2025 chapter.",
         "license": "",
         "citation": "Tim Alamenciak, C. A. Arnillas, H. Caufield and collaborators. EcoLink: Towards a Knowledge Graph Schema for Complex Environmental Systems (2025).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Alamenciak et al. (2025), §4.1 and Figs. 1–2",
+        "url": "https://tim-a.ca/pdf/AlamenciakEtAl_2025b.pdf#page=5"
       }
     },
     {
@@ -1482,7 +1810,7 @@
       "summary": "Constructs dynamic event-actor graphs and combines relational and textual contexts to forecast multiple event types and participants.",
       "research": {
         "title": "Dynamic Knowledge Graph Based Multi-Event Forecasting (2020)",
-        "url": "https://www.kdd.org/kdd2020/accepted-papers/view/dynamic-knowledge-graph-based-multi-event-forecasting.html"
+        "url": "https://yue-ning.github.io/docs/KDD20-glean.pdf"
       },
       "chapter2": true,
       "extra_papers": [
@@ -1507,40 +1835,48 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://github.com/amy-deng/glean",
+        "kind": "structure",
+        "topic": "An event as a directed actor-to-actor relation in a daily graph",
         "edges": [
           [
             "Source actor",
-            "initiates",
-            "Event"
-          ],
-          [
-            "Event",
-            "targets",
+            "coded event type at day t",
             "Target actor"
           ],
           [
-            "Event",
-            "has date",
-            "@Timestamp"
+            "Coded event",
+            "has associated summary",
+            "@Event text"
+          ],
+          [
+            "Daily graph",
+            "contains",
+            "Actor interaction"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Dynamic event graph sequence for multi-event and multi-actor forecasting.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Source actor, Event, Target actor",
-        "relationTypes": "initiates, targets",
-        "spatial": "Depends on the event corpus",
-        "temporal": "",
-        "provenance": "Dated, coded event records, including ICEWS, combined with textual context.",
+        "relationCounts": "",
+        "studyData": "Five ICEWS country datasets. The India split contains 6,298 entities, 234 event types and 479,649 coded events.",
+        "entityTypes": "Source actor, target actor, event type, timestamp and associated event summary.",
+        "relationTypes": "Directed coded actor interactions; text enriches both actors and event types.",
+        "spatial": "India, Russia, Nigeria, Afghanistan and Iran in the evaluation.",
+        "temporal": "Historical event graphs are indexed at daily resolution.",
+        "provenance": "Integrated Conflict Early Warning System coded events and associated text.",
         "frequency": "",
-        "version": "",
+        "version": "KDD 2020 research release.",
         "license": "",
         "citation": "Songgaojun Deng, Huzefa Rangwala and Yue Ning. Dynamic Knowledge Graph Based Multi-Event Forecasting (2020).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Deng et al. (2020), §§3–5 and Table 2",
+        "url": "https://yue-ning.github.io/docs/KDD20-glean.pdf#page=3"
       }
     },
     {
@@ -1568,40 +1904,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://onlinelibrary.wiley.com/doi/10.1111/exsy.70258",
+        "kind": "structure",
+        "topic": "Country–year context linking incidents and external indicators",
         "edges": [
           [
-            "Actor",
-            "participates in",
-            "Geopolitical event"
+            "Country–year record",
+            "has economic indicator",
+            "@GDP"
           ],
           [
-            "Geopolitical event",
-            "has context",
-            "Context record"
+            "Country–year record",
+            "has peace indicator",
+            "@Global Peace Index"
           ],
           [
-            "Geopolitical event",
-            "has date",
-            "@Timestamp"
+            "Country–year record",
+            "has temporal context",
+            "@Year"
+          ],
+          [
+            "Country–year record",
+            "links to",
+            "Geopolitical neighbour"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Knowledge graph used for retrieval in a geopolitical event forecasting framework.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Actor, Geopolitical event, Context record",
-        "relationTypes": "participates in, has context",
-        "spatial": "International geopolitical events",
-        "temporal": "",
-        "provenance": "Geopolitical event corpora and contextual information used in the forecasting framework.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Country–year records, country indicators, geopolitical neighbours and event observations.",
+        "relationTypes": "Temporal context, economic and peace indicators, geographic context and country links.",
+        "spatial": "Country-level geopolitical data; Fig. 2 illustrates the United States.",
+        "temporal": "Country-by-year indexing; 2020 and 2021 appear in the figure example.",
+        "provenance": "GDELT events supplemented with economic and Global Peace Index indicators.",
         "frequency": "",
-        "version": "",
+        "version": "Expert Systems 43(5), e70258.",
         "license": "",
         "citation": "Amira Mouakher, Nuno Morgado and Farah Ftouhi. LLM4Geopolitics: A Framework Leveraging Large Language Models for Predicting Geopolitical Events (2026).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Mouakher et al. (2026), §3 and Fig. 2",
+        "url": "https://doi.org/10.1111/exsy.70258"
       }
     },
     {
@@ -1631,40 +1980,71 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.mdpi.com/2220-9964/8/4/184",
+        "kind": "structure",
+        "topic": "Six elements for representing geographic objects and their evolution",
         "edges": [
           [
             "Geographic object",
-            "has state",
+            "is represented by",
             "State"
           ],
           [
             "State",
-            "has reference time",
-            "@Reference time"
+            "has location",
+            "Location"
+          ],
+          [
+            "State",
+            "has time",
+            "@Time"
+          ],
+          [
+            "State",
+            "has attribute",
+            "Attribute"
           ],
           [
             "Change",
             "connects",
-            "State"
+            "States"
+          ],
+          [
+            "Relation",
+            "links",
+            "Geographic elements"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "originalFigure": {
+          "file": "figures/formal-geokg-2019-fig3.png",
+          "title": "Fig. 3 · Geographic knowledge representation model",
+          "credit": "Wang et al. (2019), ISPRS International Journal of Geo-Information.",
+          "publication": "https://doi.org/10.3390/ijgi8040184",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       "fields": {
+        "scope": "Formal representation model with description-logic semantics and a geographic example.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Geographic object, State, Change",
-        "relationTypes": "has state, connects",
-        "spatial": "General model, with Nanjing as an example",
-        "temporal": "",
-        "provenance": "Formal geographic concepts and examples of changes in geographic entities.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Geographic object, location, time, attribute, state, change and relation.",
+        "relationTypes": "State composition, transitions between states, and spatial, temporal or attribute relations.",
+        "spatial": "Nanjing, China, is the illustrated historical administrative-division case.",
+        "temporal": "The case covers administrative divisions in 1368, 1949 and 2018.",
+        "provenance": "Formal model and case material on Nanjing administrative-division evolution.",
         "frequency": "",
-        "version": "",
+        "version": "ISPRS International Journal of Geo-Information 8(4), article 184.",
         "license": "",
         "citation": "Shu Wang, Xueying Zhang, Peng Ye, Mi Du, Yanxu Lu and Haonan Xue. Geographic Knowledge Graph (GeoKG): A Formalized Geographic Knowledge Representation (2019).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Wang et al. (2019), §3.1 and Figs. 2–3; §4",
+        "url": "https://www.mdpi.com/2220-9964/8/4/184"
       }
     },
     {
@@ -1698,40 +2078,58 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.tandfonline.com/doi/abs/10.1080/13658816.2021.1962527",
+        "kind": "structure",
+        "topic": "A layered graph for geographic spatiotemporal processes",
         "edges": [
           [
-            "Geographic entity",
-            "has state",
-            "Entity state"
+            "Time layer",
+            "contains",
+            "Geo-entity"
+          ],
+          [
+            "Time layer",
+            "contains",
+            "Geo-event"
+          ],
+          [
+            "Geo-entity",
+            "has within-period",
+            "Property"
           ],
           [
             "Geo-event",
-            "changes",
-            "Entity state"
+            "is associated across layers with",
+            "Geo-event"
           ],
           [
-            "Entity state",
-            "valid at",
-            "@Time interval"
+            "Time layer",
+            "is ordered relative to",
+            "Time layer"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "",
-        "relations": "",
+        "scope": "GEKG process representation and a research database instantiated in Neo4j.",
+        "nodes": "More than 60,000 events and 140,000 entities in the reported database.",
+        "relations": "More than 210,000 relations reported; the database also contains more than 160,000 attributes.",
         "triples": "",
-        "entityTypes": "Geographic entity, Entity state, Geo-event",
-        "relationTypes": "has state, changes",
-        "spatial": "Study-specific geographic processes",
-        "temporal": "",
-        "provenance": "Case data on geographic elements and their evolution, linked by the publisher.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Geo-entity, geo-event, property, time layer and inter-layer connection.",
+        "relationTypes": "Associations within a period, event relations and links expressing change across periods.",
+        "spatial": "Examples include monsoon regions of Asia, Africa and Australia and the evolution of the Indian subcontinent.",
+        "temporal": "Variable time layers reflecting different stages of the geographic process.",
+        "provenance": "Extracted and manually corrected geographic process knowledge, with associated research data.",
         "frequency": "",
-        "version": "",
+        "version": "International Journal of Geographical Information Science 36(4), 674–691.",
         "license": "",
         "citation": "Kun Zheng, Ming Hui Xie, Jin Biao Zhang, Juan Xie and Shu Hao Xia. A knowledge representation model based on the geographic spatiotemporal process (2022).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Zheng et al. (2022), §§3.2 and 4.1, Fig. 1",
+        "url": "https://doi.org/10.1080/13658816.2021.1962527"
       }
     },
     {
@@ -1761,40 +2159,58 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://eventkg.l3s.uni-hannover.de/data.html",
+        "kind": "structure",
+        "topic": "EventKG events and temporally qualified relations",
         "edges": [
           [
-            "Event",
+            "sem:Event",
             "sem:hasPlace",
-            "Place"
+            "sem:Place"
           ],
           [
-            "Event",
+            "sem:Core",
             "sem:hasBeginTimeStamp",
-            "@Start date"
+            "@Start time"
           ],
           [
-            "Event",
-            "linked to",
-            "Entity"
+            "sem:Event",
+            "so:hasSubEvent",
+            "sem:Event"
+          ],
+          [
+            "eventKG-s:Relation",
+            "links two instances of",
+            "sem:Core"
+          ],
+          [
+            "eventKG-s:Relation",
+            "records temporal validity",
+            "@Time interval"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "",
-        "relations": "",
+        "scope": "Multilingual event-centric RDF graph extending the Simple Event Model.",
+        "nodes": "690,247 events in V1.1, combining 322,669 KG-derived and 367,578 semi-structured source events.",
+        "relations": "88,473,111 relations in V1.1, of which 2,331,370 have known time (Table 4).",
         "triples": "",
-        "entityTypes": "Event, Place, Entity",
-        "relationTypes": "sem:hasPlace, linked to",
-        "spatial": "Global and multilingual",
-        "temporal": "Historical and contemporary events with source-dependent dates.",
-        "provenance": "Wikidata, DBpedia and Wikipedia-derived event sources.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "sem:Event, sem:Core, place and reified eventKG-s:Relation.",
+        "relationTypes": "Event location, time, sub-events, and temporally qualified entity or event relations.",
+        "spatial": "Global multilingual sources; many event locations are absent in source data.",
+        "temporal": "Historical and contemporary events; date specificity varies by source.",
+        "provenance": "Wikidata, DBpedia, YAGO and Wikipedia-derived event lists and narratives.",
         "frequency": "",
-        "version": "3.2 (download page)",
+        "version": "Statistics refer to V1.1 in the 2018 paper; newer data are available from the project.",
         "license": "",
         "citation": "L3S Research Center; Simon Gottschalk and Elena Demidova. EventKG: A Multilingual Event-Centric Temporal Knowledge Graph (2018).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Gottschalk and Demidova (2018), §4, Fig. 1 and Table 4",
+        "url": "https://arxiv.org/pdf/1804.04526#page=6"
       }
     },
     {
@@ -1825,40 +2241,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://doi.org/10.1080/20964471.2018.1469291",
+        "kind": "structure",
+        "topic": "GeoLink distinguishes agents, their roles and the information resources",
         "edges": [
           [
+            "SponsorRole",
+            "rdfs:subClassOf",
+            "AgentRole"
+          ],
+          [
+            "SponsorRole",
+            "provided by",
+            "Funding award"
+          ],
+          [
+            "SponsorRole",
+            "performed by",
+            "Organization"
+          ],
+          [
             "Cruise",
-            "has sampling activity",
-            "Sampling event"
-          ],
-          [
-            "Sample",
-            "collected during",
-            "Cruise"
-          ],
-          [
-            "Dataset",
-            "has investigator",
-            "Person"
+            "is associated with",
+            "Observations and samples"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "EarthCube federated geoscience RDF graph and GeoLink modular ontology.",
         "nodes": "",
         "relations": "",
-        "triples": "More than 45 million (2018 paper)",
-        "entityTypes": "Cruise, Sampling event, Sample, Dataset, Person",
-        "relationTypes": "has sampling activity, collected during, has investigator",
-        "spatial": "Partner geoscience repositories, including oceanographic cruises",
+        "triples": "More than 45 million RDF triples according to the abstract; approximately 48 million in the 2017 snapshot reported in the text.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Cruise, platform, sample, dataset, publication, person, organization, funding award and agent role.",
+        "relationTypes": "Cruise and sampling relations, resource provenance and reified role relations.",
+        "spatial": "Partner geoscience repositories, including global expedition and marine sample metadata.",
         "temporal": "",
-        "provenance": "Partner metadata on expeditions, samples, publications, projects and investigators.",
+        "provenance": "Contributed repository records from partners such as BCO-DMO and other geoscience data centres.",
         "frequency": "",
-        "version": "",
+        "version": "2018 data article and its cited graph snapshot.",
         "license": "",
         "citation": "EarthCube GeoLink consortium; geoscience repositories and semantic-web researchers. The GeoLink Knowledge Graph (2018).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Cheatham et al. (2018), §§2–3 and Figs. 1–3",
+        "url": "https://www.michellecheatham.com/files/geolink-knowledge-graph.pdf#page=4"
       }
     },
     {
@@ -1887,40 +2316,71 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://www.tandfonline.com/doi/full/10.1080/17538947.2025.2510566",
+        "kind": "structure",
+        "topic": "Dataset records connected to themes, variables, places and uses",
         "edges": [
           [
-            "Dataset",
-            "has spatial coverage",
-            "Coverage area"
+            "Data",
+            "relates_to",
+            "Theme"
           ],
           [
-            "Dataset",
-            "has sensor",
+            "Data",
+            "contains",
+            "Variable"
+          ],
+          [
+            "Data",
+            "has_spatial_coverage",
+            "Spatial coverage"
+          ],
+          [
+            "Data",
+            "applies_to",
+            "Application"
+          ],
+          [
+            "Data",
+            "collected_by",
             "Sensor"
           ],
           [
-            "Dataset",
-            "has thematic variable",
-            "Variable"
+            "Data",
+            "published_by",
+            "Organization"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "originalFigure": {
+          "file": "figures/gdkg-2025-fig3.png",
+          "title": "Fig. 3 · GDKG ontology",
+          "credit": "Li et al. (2025), International Journal of Digital Earth.",
+          "publication": "https://doi.org/10.1080/17538947.2025.2510566",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       "fields": {
-        "nodes": "",
-        "relations": "",
+        "scope": "Geospatial Data Knowledge Graph (GDKG) used for question answering and data retrieval.",
+        "nodes": "14,830 nodes in the reported GDKG snapshot.",
+        "relations": "20,998 relationships in the reported GDKG snapshot.",
         "triples": "",
-        "entityTypes": "Dataset, Coverage area, Sensor, Variable",
-        "relationTypes": "has spatial coverage, has sensor, has thematic variable",
-        "spatial": "",
-        "temporal": "",
-        "provenance": "Earth Science Data Corpus from Science Data Bank and metadata from geospatial data catalogues.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Dataset, theme, variable, spatial coverage and application, among other ontology classes.",
+        "relationTypes": "Semantic links between datasets, themes, variables, geographic coverage and application.",
+        "spatial": "Coverage depends on each dataset's metadata.",
+        "temporal": "Source-text snapshot includes ESSD abstracts available by 31 July 2023.",
+        "provenance": "Structured online dataset metadata and unstructured descriptions, including an Earth Science Data Corpus and Earth System Science Data abstracts.",
         "frequency": "",
-        "version": "",
+        "version": "2025 article, graph stored in Neo4j.",
         "license": "",
         "citation": "Hao Li, Peng Yue, Haoru Wu, Baoxin Teng, Yongkun Zhao and Changfeng Liu. A Question-Answering Framework for Geospatial Data Retrieval Enhanced by a Knowledge Graph and Large Language Models (2025).",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Li et al. (2025), §§3.2.1–3.2.2 and Figs. 3–4",
+        "url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2025.2510566"
       }
     },
     {
@@ -1934,7 +2394,12 @@
         "title": "Getty TGN documentation",
         "url": "https://www.getty.edu/research/tools/vocabularies/tgn/"
       },
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "TGN overview PDF",
+          "url": "https://www.getty.edu/research/tools/vocabularies/vocab_tgn_flier.pdf"
+        }
+      ],
       "chapter2": false,
       "domains": [
         "General Geographic Knowledge",
@@ -1954,40 +2419,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://www.getty.edu/research/tools/vocabularies/Linked_Data_Getty_Vocabularies.pdf",
+        "kind": "structure",
+        "topic": "Places described by names, hierarchical context and place types",
         "edges": [
           [
-            "Place",
-            "has preferred name",
+            "Place record",
+            "preferred or variant name",
             "@Place name"
           ],
           [
-            "Place",
-            "has parent",
-            "Broader place"
+            "Place record",
+            "broader place",
+            "Parent place record"
           ],
           [
-            "Place",
-            "has type",
+            "Place record",
+            "place type",
             "Place type"
+          ],
+          [
+            "Place record",
+            "has coordinates when known",
+            "@Coordinates"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Curated linked thesaurus of current and historical geographic names.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Place, Broader place, Place type",
-        "relationTypes": "has parent, has type",
-        "spatial": "Historical and current places worldwide",
-        "temporal": "",
-        "provenance": "Getty Vocabulary Program editorial work and contributed geographic references.",
-        "frequency": "Full N-Triples downloads refreshed monthly.",
+        "relationCounts": "",
+        "studyData": "The August 2016 leaflet reports 2,517,700 records and 4,063,290 names; counts are historical.",
+        "entityTypes": "Place records, preferred and variant names, parent places, place types and coordinates.",
+        "relationTypes": "Preferred or variant label, hierarchical parent and place type.",
+        "spatial": "Current and historical geographic features worldwide.",
+        "temporal": "Historical contexts and names coexist with current forms.",
+        "provenance": "Getty Vocabulary Program editorial work and institutional contributors.",
+        "frequency": "",
         "version": "",
-        "license": "Open Data Commons Attribution License 1.0",
-        "citation": "Getty Research Institute. Getty TGN documentation.",
-        "verified": "2026-11-28"
+        "license": "Open Data Commons Attribution License for Getty linked open vocabularies.",
+        "citation": "Getty Research Institute (2023). Getty Vocabularies and Linked Open Data.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Getty, TGN leaflet and Getty Vocabularies and Linked Open Data",
+        "url": "https://www.getty.edu/research/tools/vocabularies/Linked_Data_Getty_Vocabularies.pdf"
       }
     },
     {
@@ -2012,45 +2490,53 @@
       "access": [
         {
           "type": "Queryable API / SPARQL",
-          "url": "https://vocab.nerc.ac.uk/scheme/SVX_GAZTR/current/",
-          "label": "NERC Vocabulary Server linked records"
+          "label": "NERC C19 linked vocabulary",
+          "url": "https://vocab.nerc.ac.uk/collection/C19/current/"
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.bodc.ac.uk/resources/vocabularies/seavox/",
+        "kind": "structure",
+        "topic": "A controlled vocabulary of salt and freshwater bodies",
         "edges": [
           [
-            "Water body",
-            "has broader region",
-            "Water body"
+            "C19 collection",
+            "skos:member",
+            "Waterbody concept"
           ],
           [
-            "Water body",
-            "has preferred label",
-            "@Region name"
+            "Waterbody concept",
+            "skos:prefLabel",
+            "@Waterbody name"
           ],
           [
-            "Water body",
-            "has extent",
-            "Geographic extent"
+            "Waterbody concept",
+            "skos:broader",
+            "Broader geographic waterbody concept"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
-        "nodes": "Over 220 named regions in the BODC description",
+        "scope": "Standardized waterbody terms with stable identifiers and hierarchy.",
+        "nodes": "Over 220 named water regions are described in the BODC documentation.",
         "relations": "",
         "triples": "",
-        "entityTypes": "Water body, Geographic extent",
-        "relationTypes": "has broader region, has extent",
-        "spatial": "Named saltwater and freshwater regions worldwide",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "SKOS collection, waterbody concept, label and broader concept.",
+        "relationTypes": "skos:member, skos:prefLabel and skos:broader where provided.",
+        "spatial": "Named saltwater and freshwater water bodies worldwide.",
         "temporal": "",
-        "provenance": "SeaVoX terms and polygons maintained by the British Oceanographic Data Centre.",
+        "provenance": "SeaVoX governance and BODC-maintained vocabulary published through NERC Vocabulary Server.",
         "frequency": "",
-        "version": "",
+        "version": "NVS collection C19, current terms.",
         "license": "",
         "citation": "British Oceanographic Data Centre and SeaVoX. SeaVoX Gazetteer documentation.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "BODC SeaVoX and NERC Vocabulary Server C19 SKOS collection",
+        "url": "https://vocab.nerc.ac.uk/collection/C19/current/"
       }
     },
     {
@@ -2084,45 +2570,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://docs.whgazetteer.org/content/technical/apis.html",
+        "kind": "structure",
+        "topic": "Linked Places attestations describe places through time",
         "edges": [
           [
-            "Place record",
+            "Place attestation",
             "has name",
             "Toponym"
           ],
           [
-            "Place record",
-            "matches",
-            "Place record"
-          ],
-          [
-            "Place record",
+            "Place attestation",
             "has geometry",
             "Geometry"
           ],
           [
-            "Toponym",
-            "used during",
-            "@Time span"
+            "Place attestation",
+            "links to",
+            "External gazetteer record"
+          ],
+          [
+            "Name or geometry",
+            "can be qualified by",
+            "@When object"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Federated historical gazetteer with a documented Linked Places interchange structure.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Place record, Toponym, Geometry",
-        "relationTypes": "has name, matches, has geometry",
-        "spatial": "Worldwide, with coverage dependent on contributed collections",
-        "temporal": "Historical periods vary by collection.",
-        "provenance": "Contributed historical gazetteers and datasets, linked by reconciliation and editorial workflows.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Place attestation, name, type, geometry, temporal extent and source record.",
+        "relationTypes": "Place-name/geometry association, temporal qualifiers, external reconciliation and provenance.",
+        "spatial": "Worldwide, varying by contributing collection.",
+        "temporal": "Individual attestations and their names or geometries can have time ranges.",
+        "provenance": "Contributed datasets and reconciled gazetteer records, retained with source attribution.",
         "frequency": "",
         "version": "",
-        "license": "Each contributed dataset carries its own license.",
+        "license": "See the license of each contributed dataset.",
         "citation": "World History Center, University of Pittsburgh. World Historical Gazetteer documentation.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Grossner and Mostern (2021), Figs. 1–2 and §2",
+        "url": "https://kgeographer.org/pubs/LinkedPlacesInWHG.pdf#page=2"
       }
     },
     {
@@ -2136,7 +2630,12 @@
         "title": "Pleiades data and citation guide",
         "url": "https://pleiades.stoa.org/help/using-pleiades-data"
       },
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "Digital Geography and Classics PDF",
+          "url": "https://dhq-static.digitalhumanities.org/pdf/000031.pdf"
+        }
+      ],
       "chapter2": false,
       "domains": [
         "General Geographic Knowledge",
@@ -2151,40 +2650,53 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://pleiades.stoa.org/downloads",
+        "kind": "structure",
+        "topic": "Place, name and location resources are separately documented",
         "edges": [
           [
             "Place",
-            "has name",
+            "has name resource",
             "Name"
           ],
           [
             "Place",
-            "has location",
+            "has location resource",
             "Location"
           ],
           [
-            "Name",
-            "attested during",
-            "@Historical period"
+            "Name or location",
+            "can be associated with",
+            "Historical period"
+          ],
+          [
+            "Place record",
+            "has supporting reference",
+            "Bibliographic source"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Editorial historical gazetteer with distinct place, name and location records.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Place, Name, Location",
-        "relationTypes": "has name, has location",
-        "spatial": "Ancient world, with extensive coverage of the Mediterranean",
-        "temporal": "Historical periods are recorded with individual entries.",
-        "provenance": "The Barrington Atlas, published scholarship and community editorial contributions.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Place, Name and Location, with references and temporal associations.",
+        "relationTypes": "Place–name and place–location links, period associations and supporting references.",
+        "spatial": "Ancient world, with extensive Mediterranean and Near Eastern coverage.",
+        "temporal": "Historical periods and temporal associations depend on the individual entry.",
+        "provenance": "The Barrington Atlas, published scholarship, and community and editorial contributions.",
         "frequency": "",
         "version": "",
-        "license": "CC BY 3.0 for the data downloads.",
+        "license": "See the CC BY terms associated with the selected Pleiades data release.",
         "citation": "Ancient World Mapping Center and NYU Institute for the Study of the Ancient World. Pleiades data and citation guide.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Pleiades, official data model and Using Pleiades Data",
+        "url": "https://pleiades.stoa.org/help/pleiades-objects"
       }
     },
     {
@@ -2213,40 +2725,45 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf",
-        "edges": [
+        "kind": "abstract",
+        "topic": "Structured places, actors and themes extracted from news",
+        "stages": [
           [
-            "News record",
-            "mentions place",
-            "Geocoded location"
+            "News material",
+            "Monitoring pipeline captures source articles and metadata."
           ],
           [
-            "News record",
-            "mentions actor",
-            "Organization"
+            "Text extraction",
+            "Recognize themes, people, organisations and geocoded place mentions."
           ],
           [
-            "News record",
-            "has topic",
-            "Theme"
+            "GKG 2.1 record",
+            "Publish structured fields and their in-text offsets."
           ]
-        ]
+        ],
+        "note": "Editorial summary of the published workflow."
       },
       "fields": {
+        "scope": "The distributed GKG 2.1 data are tabular news records; the structure shown is an extraction summary.",
         "nodes": "",
         "relations": "",
-        "triples": "Not applicable to the tabular GKG distribution.",
-        "entityTypes": "News record, Geocoded location, Organization, Theme",
-        "relationTypes": "mentions place, mentions actor, has topic",
-        "spatial": "Global, with coverage dependent on monitored media",
-        "temporal": "GKG 2.x begins in February 2015.",
-        "provenance": "Online news and broadcast or print material represented in the GDELT monitoring pipeline.",
-        "frequency": "15-minute updates for the 2.x data feed.",
-        "version": "GKG format 2.1",
+        "triples": "",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Document, theme, person, organisation and geocoded mention in the distributed records.",
+        "relationTypes": "Field-level associations with a news record, including mention offsets in enhanced fields.",
+        "spatial": "Global media monitoring; coverage follows the available source corpus.",
+        "temporal": "GKG 2.x codebook and feed from February 2015 onward.",
+        "provenance": "GDELT media ingestion and automated extraction of names, themes and geographic mentions.",
+        "frequency": "Updates on a 15-minute schedule for the GDELT 2.0 feed.",
+        "version": "Global Knowledge Graph format 2.1.",
         "license": "",
         "citation": "The GDELT Project. GDELT Global Knowledge Graph Codebook v2.1.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "GDELT Global Knowledge Graph Data Format Codebook v2.1",
+        "url": "https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf"
       }
     },
     {
@@ -2275,40 +2792,53 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://pro.europeana.eu/page/edm-documentation",
+        "kind": "structure",
+        "topic": "Cultural heritage proxies link to contextual places",
         "edges": [
           [
-            "Record proxy",
+            "ore:Proxy",
+            "ore:proxyFor",
+            "edm:ProvidedCHO"
+          ],
+          [
+            "ore:Proxy",
             "dcterms:spatial",
             "edm:Place"
           ],
           [
-            "Record proxy",
-            "ore:proxyFor",
-            "Heritage object"
+            "ore:Aggregation",
+            "edm:aggregatedCHO",
+            "edm:ProvidedCHO"
           ],
           [
             "edm:Place",
-            "links to",
-            "GeoNames place"
+            "can link to",
+            "External gazetteer identifier"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "The place-related part of Europeana's RDF metadata model.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Record proxy, edm:Place, Heritage object, GeoNames place",
-        "relationTypes": "dcterms:spatial, ore:proxyFor, links to",
-        "spatial": "European cultural heritage collections with place references worldwide",
-        "temporal": "",
-        "provenance": "Metadata supplied by libraries, museums, archives and other heritage institutions.",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Provided cultural heritage object, aggregation, web resource, proxy, contextual place and time span.",
+        "relationTypes": "ore:proxyFor, contextual dcterms:spatial, and links to external authorities where available.",
+        "spatial": "European heritage contributions can describe locations worldwide.",
+        "temporal": "Object and metadata dates are specific to the institution and record.",
+        "provenance": "Metadata mappings from partner libraries, archives, museums and cultural institutions.",
         "frequency": "",
         "version": "",
-        "license": "CC0 for Europeana metadata. Rights in the underlying cultural objects vary.",
+        "license": "Europeana metadata are made available under CC0; digital-object rights are provided separately.",
         "citation": "Europeana Foundation and cultural heritage institutions. Europeana Data Model specification.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Europeana Data Model Primer, §§4–5",
+        "url": "https://pro.europeana.eu/page/edm-documentation"
       }
     },
     {
@@ -2322,7 +2852,12 @@
         "title": "LinkedEarth Ontology",
         "url": "https://wiki.linked.earth/LinkedEarth_Ontology"
       },
-      "extra_papers": [],
+      "extra_papers": [
+        {
+          "title": "Ontology paper PDF",
+          "url": "https://dgarijo.com/papers/linkedEarth-iswc2017.pdf"
+        }
+      ],
       "chapter2": false,
       "domains": [
         "Hydrology and Geoscience",
@@ -2337,40 +2872,58 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://linked.earth/pylipdTutorials/graph.html",
+        "kind": "structure",
+        "topic": "Linked paleoclimate data organized around datasets and measurements",
         "edges": [
           [
             "LiPD dataset",
-            "has location",
-            "Sampling location"
+            "has paleo / chronological data",
+            "Paleo or chronological data"
+          ],
+          [
+            "Paleo or chronological data",
+            "has measurement table",
+            "Measurement table"
+          ],
+          [
+            "Measurement table",
+            "has variable",
+            "Observed or derived variable"
           ],
           [
             "LiPD dataset",
-            "has paleo data",
-            "Paleo data"
+            "has sampling location",
+            "Geographic location"
           ],
           [
-            "Paleo data",
-            "includes variable",
-            "Proxy variable"
+            "LiPD dataset",
+            "has associated publication",
+            "Publication"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "LinkedEarth ontology and its reuse in the LiPDverse graph.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Data sets, paleoclimate variables and sampling locations. More than 7,000 LiPD data sets are reported.",
-        "relationTypes": "has location, has paleo data, includes variable",
-        "spatial": "Global, dependent on compilation and record location",
-        "temporal": "Paleoclimate timescales vary by record and compilation.",
-        "provenance": "Community-curated paleoclimate records, including international PAGES compilations.",
+        "relationCounts": "",
+        "studyData": "The 2017 LinkedEarth study reported 692 datasets in the early wiki; modern LiPDverse is a later collection.",
+        "entityTypes": "Dataset, archive, paleo/chronology data, measurement table, variable, location and publication.",
+        "relationTypes": "Dataset-to-measurement structure, variable descriptions, sampling geography and provenance.",
+        "spatial": "Global contributed paleoclimate data and site records.",
+        "temporal": "Proxy records span different paleoclimate periods; each series has its own chronology.",
+        "provenance": "Community-curated LiPD records, including PAGES compilations and their research metadata.",
         "frequency": "",
         "version": "",
-        "license": "See the terms accompanying each compilation.",
-        "citation": "LinkedEarth community and NSF-supported collaborators. LinkedEarth Ontology.",
-        "verified": "2026-11-28"
+        "license": "Use the license specified by the corresponding contributing collection.",
+        "citation": "Gil et al. (2017). A Controlled Crowdsourcing Approach for Practical Ontology Extensions and Metadata Annotations. International Semantic Web Conference.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Gil et al. (2017), Fig. 4 and §5; current PyLiPD graph documentation",
+        "url": "https://linked.earth/pylipdTutorials/graph.html"
       }
     },
     {
@@ -2381,8 +2934,8 @@
       "team": "Institut national de l’information géographique et forestière (IGN)",
       "summary": "An RDF representation of French administrative geography with named divisions, codes and parent areas.",
       "research": {
-        "title": "Ontology of IGN administrative units",
-        "url": "https://data.ign.fr/def/geofla/20210218.en.htm"
+        "title": "Ontology of IGN administrative units (2019)",
+        "url": "https://data.ign.fr/def/geofla/20190212.en.htm"
       },
       "extra_papers": [],
       "chapter2": false,
@@ -2395,45 +2948,53 @@
       "access": [
         {
           "type": "Queryable API / SPARQL",
-          "url": "https://data.ign.fr/endpoint.html",
-          "label": "IGN SPARQL endpoint documentation"
+          "label": "IGN linked-data endpoint documentation",
+          "url": "https://data.ign.fr/endpoint.html"
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://data.ign.fr/def/geofla/20210218.en.htm",
+        "kind": "structure",
+        "topic": "French administrative units in a geographic hierarchy",
         "edges": [
           [
-            "Municipality",
-            "geofla:dpt",
-            "Department"
+            "Commune",
+            "is within",
+            "Département"
           ],
           [
-            "Department",
-            "geofla:region",
-            "Region"
+            "Département",
+            "is within",
+            "Région"
           ],
           [
-            "Municipality",
-            "geofla:codeComm",
-            "@Municipality code"
+            "Administrative unit",
+            "has an administrative code",
+            "@Code"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "IGN OWL model behind the GEOFLA administrative-area linked data.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Municipality, Department, Region",
-        "relationTypes": "geofla:dpt, geofla:region",
-        "spatial": "French administrative divisions, including mainland France",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "Municipality, administrative department, administrative region and related geographic units.",
+        "relationTypes": "Hierarchical geographic membership, administrative identifiers and geometry where represented.",
+        "spatial": "Metropolitan France and the overseas units described by the IGN ontology.",
         "temporal": "",
-        "provenance": "IGN GEOFLA database and alignment with INSEE administrative geography.",
+        "provenance": "IGN administrative geography (GEOFLA); identifiers connect to other French administrative references.",
         "frequency": "",
-        "version": "Ontology v1.2 (18 February 2021)",
+        "version": "Source documentation dated 12 February 2019.",
         "license": "",
         "citation": "Institut national de l’information géographique et forestière (IGN). Ontology of IGN administrative units.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "IGN, Ontology of administrative units, 12 February 2019 documentation",
+        "url": "https://data.ign.fr/def/geofla/20190212.en.htm"
       }
     },
     {
@@ -2467,35 +3028,48 @@
         }
       ],
       "graph": {
-        "title": "Schema Overview",
-        "source": "https://www.loc.gov/standards/mads/rdf/",
+        "kind": "structure",
+        "topic": "Authoritative geographic names, variants and hierarchical headings",
         "edges": [
           [
-            "Geographic authority",
+            "madsrdf:Geographic",
             "madsrdf:authoritativeLabel",
-            "@Authorized name"
+            "@Authorized geographic name"
           ],
           [
-            "Geographic authority",
+            "madsrdf:Geographic",
             "madsrdf:hasVariant",
-            "Name variant"
+            "madsrdf:Variant"
+          ],
+          [
+            "madsrdf:HierarchicalGeographic",
+            "madsrdf:componentList",
+            "Geographic components"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
       },
       "fields": {
+        "scope": "Geographic entries within Library of Congress name and subject authority vocabularies.",
         "nodes": "",
         "relations": "",
         "triples": "",
-        "entityTypes": "Geographic authority, Name variant",
-        "relationTypes": "madsrdf:hasVariant",
-        "spatial": "Worldwide geographic names represented in the authority file",
+        "relationCounts": "",
+        "studyData": "",
+        "entityTypes": "madsrdf:Geographic, madsrdf:HierarchicalGeographic, madsrdf:Variant and label values.",
+        "relationTypes": "Authoritative label, variant link and hierarchical geographic components.",
+        "spatial": "Geographic names worldwide within the authority files.",
         "temporal": "",
-        "provenance": "Library of Congress and cooperative Name Authority File records.",
+        "provenance": "Library of Congress and contributions to the cooperative name authority workflow.",
         "frequency": "",
-        "version": "",
+        "version": "Library of Congress MADS/RDF vocabulary and documentation.",
         "license": "",
         "citation": "Library of Congress. LC Linked Data Service.",
-        "verified": "2026-11-28"
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Library of Congress MADS/RDF Primer, geographic and hierarchical geographic examples",
+        "url": "https://www.loc.gov/standards/mads/rdf/"
       }
     },
     {
@@ -2525,40 +3099,66 @@
         }
       ],
       "graph": {
-        "title": "Graph Abstract",
-        "source": "https://www.cambridge.org/core/journals/data-centric-engineering/article/semantic-agent-framework-for-automated-flood-assessment-using-dynamic-knowledge-graphs/EADB36A4E444380428F12C3F06D365D9",
+        "kind": "structure",
+        "topic": "OntoFlood links alerts, flood areas and estimated impacts",
         "edges": [
           [
-            "Flood warning",
-            "applies to",
-            "Flood area"
+            "rt:FloodAlertOrWarning",
+            "warnsAbout",
+            "envo:flood event"
           ],
           [
-            "Flood area",
-            "contains affected",
-            "Building"
+            "rt:FloodAlertOrWarning",
+            "associated with",
+            "rt:FloodArea"
           ],
           [
-            "Assessment agent",
-            "produces",
-            "Impact estimate"
+            "rt:FloodAlertOrWarning",
+            "associated with",
+            "Severity"
+          ],
+          [
+            "envo:flood event",
+            "affects",
+            "Buildings or population"
+          ],
+          [
+            "envo:flood event",
+            "resultIn",
+            "Estimated monetary impact"
           ]
-        ]
+        ],
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "originalFigure": {
+          "file": "figures/ontoflood-2024-fig7.png",
+          "title": "Fig. 7 · OntoFlood ontology extract",
+          "credit": "Hofmeister et al. (2024), Data-Centric Engineering.",
+          "publication": "https://doi.org/10.1017/dce.2024.11",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
       },
       "fields": {
+        "scope": "OntoFlood and the instantiated World Avatar flood-assessment demonstration.",
         "nodes": "",
         "relations": "",
-        "triples": "",
-        "entityTypes": "Flood warning, Flood area, Building, Assessment agent, Impact estimate",
-        "relationTypes": "applies to, contains affected, produces",
-        "spatial": "England, with flood-assessment demonstrations",
-        "temporal": "",
-        "provenance": "Environment Agency flood alert data, building information and computational assessment outputs.",
-        "frequency": "Flood warning updates are ingested by the agent in the demonstration workflow.",
-        "version": "",
+        "triples": "Approximately 10.5 million in the demonstration's combined instantiated dataset.",
+        "relationCounts": "",
+        "studyData": "Around 13,000 time-series tables and 12,000 spatial entities in the demonstration; these are storage counts.",
+        "entityTypes": "Flood event, FloodAlertOrWarning, FloodArea, severity, forecast, building and population.",
+        "relationTypes": "warnsAbout, affects, resultIn and links to flood area and severity.",
+        "spatial": "England; the assessment integrates Environment Agency and building/geospatial records.",
+        "temporal": "Flood warnings record issue/update times, and the model stores history and forecasts.",
+        "provenance": "Environment Agency Real Time flood-monitoring API, property and building records, population data and derived impact outputs.",
+        "frequency": "Input-driven updates in the flood alert and warning agent workflow.",
+        "version": "Data-Centric Engineering 5, e14 (2024).",
         "license": "",
-        "citation": "The World Avatar research team, University of Cambridge and collaborators. Semantic agent framework for automated flood assessment using dynamic knowledge graphs (2024).",
-        "verified": "2026-11-28"
+        "citation": "Hofmeister et al. (2024). Semantic agent framework for automated flood assessment using dynamic knowledge graphs. Data-Centric Engineering, 5, e14.",
+        "verified": "2 December 2026"
+      },
+      "evidence": {
+        "locator": "Hofmeister et al. (2024), §3.2.3 and Fig. 7; §6",
+        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EADB36A4E444380428F12C3F06D365D9/S263267362400011Xa.pdf/semantic-agent-framework-for-automated-flood-assessment-using-dynamic-knowledge-graphs.pdf#page=16"
       }
     }
   ],
