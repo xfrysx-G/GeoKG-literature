@@ -42,31 +42,37 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "A spatial reference kernel linked to observations",
+        "kind": "schema",
+        "topic": "The SOSA observation kernel and spatial indexing",
         "edges": [
           [
-            "Geospatial feature",
-            "spatial relation",
-            "Region or grid cell"
-          ],
-          [
-            "Observation",
+            "sosa:Observation",
             "sosa:hasFeatureOfInterest",
-            "Geospatial feature"
+            "sosa:FeatureOfInterest"
           ],
           [
-            "Observation",
+            "sosa:Observation",
             "sosa:observedProperty",
-            "Observable property"
+            "sosa:ObservableProperty"
           ],
           [
-            "Observation",
-            "sosa:hasResult",
-            "Observation result"
+            "sosa:Observation",
+            "sosa:madeBySensor",
+            "sosa:Sensor"
+          ],
+          [
+            "sosa:Observation",
+            "sosa:resultTime",
+            "@Observation time"
+          ],
+          [
+            "sosa:FeatureOfInterest",
+            "spatial relation",
+            "kwg-ont:S2Cell"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/knowwheregraph.png"
       },
       "fields": {
         "scope": "Cross-domain RDF knowledge graph and reusable ontology kernel.",
@@ -112,36 +118,32 @@ window.GEOKG = {
       "source": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547",
       "access": [],
       "graph": {
-        "kind": "structure",
-        "topic": "Concepts, factual instances and three levels of geoscience knowledge",
+        "kind": "schema",
+        "topic": "Geoscience concepts and their attributes",
         "edges": [
           [
-            "Concept node",
-            "has modeled attribute",
-            "Attribute node"
+            "Geoscience concept",
+            "attribute relationship",
+            "@Concept attribute"
+          ],
+          [
+            "Geoscience concept",
+            "semantic, temporal or spatial association",
+            "Geoscience concept"
           ],
           [
             "Instance node",
-            "instantiates",
-            "Concept node"
+            "instance relationship",
+            "Geoscience concept"
           ],
           [
             "Instance node",
-            "has property",
-            "Instance property"
-          ],
-          [
-            "Basic ontology",
-            "provides common terms for",
-            "Discipline graph"
-          ],
-          [
-            "Discipline graph",
-            "supports",
-            "Application graph"
+            "attribute relationship",
+            "@Instance property"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Conceptual metamodel. Instance node is a category in the metamodel; no named resource instance is shown.",
+        "file": "figures/overview/dde-geoscience-knowledge-graph.png"
       },
       "fields": {
         "scope": "Basic ontology, discipline knowledge graphs and application knowledge graphs.",
@@ -162,7 +164,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Zhu et al. (2025), Fig. 1 and §§3–4",
+        "locator": "Zhu et al. (2025), §2.2 and Fig. 1",
         "url": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547"
       }
     },
@@ -203,31 +205,37 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Agents operate on a dynamic knowledge graph",
+        "kind": "schema",
+        "topic": "The World Avatar building and location ontology module",
         "edges": [
           [
-            "Dynamic knowledge graph",
-            "links",
-            "Concepts and instances"
+            "dabgeo:Building",
+            "rdfs:subClassOf",
+            "Property"
           ],
           [
-            "Dynamic knowledge graph",
-            "describes",
-            "Software agents"
+            "Flat",
+            "rdfs:subClassOf",
+            "Property"
           ],
           [
-            "Software agents",
-            "operate on",
-            "Concepts and instances"
+            "dabgeo:Building",
+            "hasOntoCityGMLRepresentation",
+            "OntoCityGML building"
           ],
           [
-            "Parallel world",
-            "represents a what-if change to",
-            "Base world"
+            "Property",
+            "has address",
+            "icontact:Address"
+          ],
+          [
+            "dabgeo:Building",
+            "hasIdentifier",
+            "@Building identifier"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "note": "One published domain module of The World Avatar. The platform links multiple domain ontologies.",
+        "file": "figures/overview/the-world-avatar.png",
         "originalFigure": {
           "file": "figures/world-avatar-2021-fig1.png",
           "title": "Fig. 1 · Dynamic knowledge graph components",
@@ -256,8 +264,8 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Akroyd et al. (2021), §2 and Fig. 1",
-        "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FD25CDFF886CD2ED33D1FDFC13F6BEAB/S2632673621000101a.pdf/universal-digital-twin-a-dynamic-knowledge-graph.pdf#page=6"
+        "locator": "Hofmeister et al. (2024), §3.2.4 and Figs. 8–9",
+        "url": "https://doi.org/10.1017/dce.2024.11"
       }
     },
     {
@@ -292,8 +300,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Hydrologic features and water datasets linked by shared identifiers",
+        "kind": "schema",
+        "topic": "Hydrologic feature, geometry and dataset",
         "edges": [
           [
             "schema:Place",
@@ -306,12 +314,23 @@ window.GEOKG = {
             "schema:Place"
           ],
           [
-            "Hydrologic feature",
-            "identified by",
-            "Geoconnex reference URI"
+            "schema:Place",
+            "gsp:hasGeometry",
+            "Geometry"
+          ],
+          [
+            "Geometry",
+            "gsp:asWKT",
+            "@gsp:wktLiteral"
+          ],
+          [
+            "schema:Place",
+            "schema:name",
+            "@Name"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/geoconnex.png"
       },
       "fields": {
         "scope": "Linked metadata graph and reference-feature service.",
@@ -333,7 +352,7 @@ window.GEOKG = {
       },
       "evidence": {
         "locator": "Geoconnex JSON-LD primer, Features and Datasets",
-        "url": "https://docs.geoconnex.us/reference/data-formats/jsonld/primer/dataset/"
+        "url": "https://docs.geoconnex.us/reference/data-formats/jsonld/primer/feature/"
       }
     },
     {
@@ -364,12 +383,12 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Ocean resource metadata exchanged across a federation",
+        "kind": "schema",
+        "topic": "ODIS dataset metadata",
         "edges": [
           [
             "schema:Dataset",
-            "schema:publisher",
+            "schema:provider",
             "schema:Organization"
           ],
           [
@@ -381,9 +400,20 @@ window.GEOKG = {
             "schema:Dataset",
             "schema:distribution",
             "schema:DataDownload"
+          ],
+          [
+            "schema:Dataset",
+            "schema:name",
+            "@Dataset title"
+          ],
+          [
+            "schema:Dataset",
+            "schema:temporalCoverage",
+            "@Coverage period"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/ocean-data-information-system.png"
       },
       "fields": {
         "scope": "Federation-wide discovery graph; partner systems retain their records.",
@@ -404,8 +434,8 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "ODIS architecture, Publisher and schema.org patterns",
-        "url": "https://book.odis.org/publishing/publishing.html"
+        "locator": "ODIS Core 2b: Datasets, schema.org JSON-LD pattern",
+        "url": "https://book.odis.org/thematics/dataset/index.html"
       }
     },
     {
@@ -436,8 +466,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "The Km4City street-guide model",
+        "kind": "schema",
+        "topic": "Administrative roads and road-network connectivity",
         "edges": [
           [
             "AdministrativeRoad",
@@ -456,11 +486,17 @@ window.GEOKG = {
           ],
           [
             "RoadElement",
-            "startsAtNode / endsAtNode",
+            "startsAtNode",
+            "Node"
+          ],
+          [
+            "RoadElement",
+            "endsAtNode",
             "Node"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/km4city-snap4city.png"
       },
       "fields": {
         "scope": "Km4City ontology and its original municipal RDF integration; Snap4City deployments vary.",
@@ -513,8 +549,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Geographic shapes attached to YAGO2 entities",
+        "kind": "schema",
+        "topic": "Geographic classes and geometric representations",
         "edges": [
           [
             "Geographic entity",
@@ -523,21 +559,32 @@ window.GEOKG = {
           ],
           [
             "Geographic entity",
-            "hasLatitude / hasLongitude",
-            "@Coordinates"
+            "hasLatitude",
+            "@Latitude"
+          ],
+          [
+            "Geographic entity",
+            "hasLongitude",
+            "@Longitude"
+          ],
+          [
+            "Geographic entity",
+            "geo:hasGeometry",
+            "geo:Geometry"
+          ],
+          [
+            "geo:Geometry",
+            "geo:asWKT",
+            "@WKT literal"
           ],
           [
             "Geographic entity",
             "isLocatedIn",
             "Administrative unit"
-          ],
-          [
-            "Geographic entity",
-            "has geometry",
-            "Geospatial representation"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/yago2geo.png"
       },
       "fields": {
         "scope": "Extension of YAGO2 integrating precise geometry with existing geographic entities.",
@@ -558,7 +605,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Karalis et al. (2019), Fig. 2 and the Lamia instance, §§4–6",
+        "locator": "Karalis et al. (2019), Fig. 2 and the Lamia triples, §§4–6",
         "url": "https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf#page=14"
       }
     },
@@ -590,31 +637,42 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "OSM-derived features classified and linked across knowledge graphs",
+        "kind": "schema",
+        "topic": "WorldKG feature hierarchy, geometry and OSM links",
         "edges": [
           [
-            "Spatial object",
-            "rdf:type",
-            "WorldKG feature class"
+            "wkgs:Restaurant",
+            "rdfs:subClassOf",
+            "wkgs:WKGObject"
           ],
           [
-            "Spatial object",
-            "geo:hasGeometry",
-            "geo:Geometry"
+            "wkgs:WKGObject",
+            "wkgs:spatialObject",
+            "geo:SpatialObject"
           ],
           [
-            "Spatial object",
-            "dcterms:source",
+            "sf:Point",
+            "rdfs:subClassOf",
+            "geo:SpatialObject"
+          ],
+          [
+            "geo:SpatialObject",
+            "geo:asWKT",
+            "@geo:wktLiteral"
+          ],
+          [
+            "wkgs:WKGObject",
+            "wkgs:osmLink",
             "OpenStreetMap object"
           ],
           [
-            "WorldKG feature class",
-            "class alignment",
-            "Wikidata or DBpedia class"
+            "wkgs:WKGObject",
+            "rdfs:label",
+            "@Feature name"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/worldkg.png"
       },
       "fields": {
         "scope": "Global geographic RDF graph generated from an OpenStreetMap snapshot.",
@@ -635,7 +693,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Dsouza et al. (2021), Figs. 1–2 and Table 3",
+        "locator": "Dsouza et al. (2021), Fig. 1 and §4.3, Listing 1",
         "url": "https://arxiv.org/pdf/2109.10036#page=4"
       }
     },
@@ -666,8 +724,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "The spatial and temporal dimensions of a YAGO2 fact",
+        "kind": "schema",
+        "topic": "Fact statements and their spatial and temporal qualifiers",
         "edges": [
           [
             "Fact",
@@ -682,7 +740,12 @@ window.GEOKG = {
           [
             "Fact",
             "object",
-            "Entity or value"
+            "Entity"
+          ],
+          [
+            "Fact",
+            "object",
+            "@Literal value"
           ],
           [
             "Fact",
@@ -695,7 +758,8 @@ window.GEOKG = {
             "@Time interval"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/yago2.png"
       },
       "fields": {
         "scope": "Historical YAGO2 release; the full extension includes GeoNames.",
@@ -748,31 +812,42 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "From OpenStreetMap tags and ways to LinkedGeoData",
+        "kind": "schema",
+        "topic": "OpenStreetMap way types, members and geometry",
         "edges": [
           [
-            "OSM feature",
-            "rdf:type / lgdo:directType",
+            "lgdo:Way",
+            "lgdo:directType",
             "LinkedGeoData class"
           ],
           [
-            "Open way",
-            "georss:linestring",
+            "lgdo:Way",
+            "lgdo:hasNodes",
+            "rdf:Seq"
+          ],
+          [
+            "lgdo:Way",
+            "georss:linestring (open way)",
             "@Coordinate sequence"
           ],
           [
-            "Closed way",
-            "georss:polygon",
+            "lgdo:Way",
+            "georss:polygon (closed way)",
             "@Polygon coordinates"
           ],
           [
-            "LinkedGeoData resource",
-            "owl:sameAs",
-            "DBpedia resource"
+            "rdf:Seq",
+            "ordered member",
+            "OSM node"
+          ],
+          [
+            "OSM node",
+            "geo:geometry",
+            "@Point geometry"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/linkedgeodata.png"
       },
       "fields": {
         "scope": "Historical RDF conversion of OpenStreetMap and linksets to other RDF resources.",
@@ -793,7 +868,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Stadler et al. (2012), §§4–6 and Listing 3",
+        "locator": "Stadler et al. (2012), §5.1 and Listing 3",
         "url": "https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf#page=7"
       }
     },
@@ -835,8 +910,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Statements and geographic properties in Wikidata",
+        "kind": "schema",
+        "topic": "Geographic item statements",
         "edges": [
           [
             "Place item",
@@ -845,21 +920,17 @@ window.GEOKG = {
           ],
           [
             "Place item",
-            "P131 · located in the administrative territorial entity",
-            "Administrative area"
+            "P131 · administrative location",
+            "Administrative area item"
           ],
           [
             "Place item",
             "P625 · coordinate location",
-            "@Coordinates"
-          ],
-          [
-            "Statement",
-            "has reference",
-            "Source record"
+            "@Globe coordinate"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/wikidata-geographic-knowledge.png"
       },
       "fields": {
         "scope": "Geographic subset of a general-purpose continuously edited knowledge base.",
@@ -922,8 +993,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Places in DBpedia's multilingual RDF model",
+        "kind": "schema",
+        "topic": "Populated places and countries in DBpedia",
         "edges": [
           [
             "dbo:PopulatedPlace",
@@ -931,17 +1002,28 @@ window.GEOKG = {
             "dbo:Place"
           ],
           [
-            "Populated-place resource",
-            "dbo:country",
-            "Country resource"
+            "dbo:Country",
+            "rdfs:subClassOf",
+            "dbo:PopulatedPlace"
           ],
           [
-            "Place resource",
-            "geo:lat / geo:long",
-            "@Coordinates"
+            "dbo:PopulatedPlace",
+            "dbo:country",
+            "dbo:Country"
+          ],
+          [
+            "dbo:Place",
+            "geo:lat",
+            "@Latitude"
+          ],
+          [
+            "dbo:Place",
+            "geo:long",
+            "@Longitude"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/dbpedia-geographic-knowledge.png"
       },
       "fields": {
         "scope": "Place-related portion of the general DBpedia graph; size depends on release and language.",
@@ -999,8 +1081,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Named features, their classification and their hierarchy",
+        "kind": "schema",
+        "topic": "The GeoNames feature record",
         "edges": [
           [
             "gn:Feature",
@@ -1019,11 +1101,22 @@ window.GEOKG = {
           ],
           [
             "gn:Feature",
-            "wgs84_pos:lat / wgs84_pos:long",
-            "@Coordinates"
+            "gn:name",
+            "@Place name"
+          ],
+          [
+            "gn:Feature",
+            "wgs84_pos:lat",
+            "@Latitude"
+          ],
+          [
+            "gn:Feature",
+            "wgs84_pos:long",
+            "@Longitude"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/geonames-linked-data.png"
       },
       "fields": {
         "scope": "Global gazetteer available as linked data, with individual feature records.",
@@ -1074,31 +1167,32 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Tourism-KG geographic and functional subgraphs",
+        "kind": "schema",
+        "topic": "Tourism geography and attraction functions",
         "edges": [
           [
             "Attraction",
-            "is located in",
+            "located_in",
             "City"
           ],
           [
             "Attraction",
-            "spatial / topological relation",
+            "near_by, cooperate, compete",
             "Attraction"
           ],
           [
-            "Attraction",
-            "travel-network relation",
-            "Attraction"
+            "City",
+            "adjoint",
+            "City"
           ],
           [
             "Attraction",
             "has functional semantics",
-            "Tourism resource or attribute"
+            "Tourism resource / characteristic"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected spatial, network and functional relations. This model uses relative spatial relations in place of absolute coordinates.",
+        "file": "figures/overview/tourism-kg-for-interpretable-recommendation.png"
       },
       "fields": {
         "scope": "Research graph used to disentangle geographic and functional signals in travel recommendations.",
@@ -1119,7 +1213,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Gao et al. (2023), §§3.2 and 4.1, Fig. 3",
+        "locator": "Gao et al. (2023), §3.2 and Fig. 3",
         "url": "https://doi.org/10.1016/j.ipm.2023.103369"
       }
     },
@@ -1149,31 +1243,37 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Deriving competition candidates from geographic and behavioral context",
+        "kind": "schema",
+        "topic": "Tourist behavior, spatial context and attraction semantics",
         "edges": [
           [
             "Attraction",
-            "has spatial context",
-            "Nearby attraction"
-          ],
-          [
-            "Attraction",
-            "has tourism semantics",
-            "Tourism feature"
-          ],
-          [
-            "Tourist",
-            "interacts with",
+            "relB · tourist visitation intensity",
             "Attraction"
           ],
           [
-            "Attraction pair",
-            "is evaluated for",
-            "Competition relation"
+            "Attraction",
+            "relG · spatial context",
+            "@Tourist density by sector"
+          ],
+          [
+            "Attraction",
+            "relG · spatial context",
+            "@Attraction density by sector"
+          ],
+          [
+            "Attraction",
+            "described by",
+            "Functional characteristic"
+          ],
+          [
+            "Functional characteristic",
+            "relS · hypernym–hyponym",
+            "Functional characteristic"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/tourism-spatial-competitive-intelligence.png"
       },
       "fields": {
         "scope": "Tourism-KG and task-specific contextual subgraphs for identifying attraction competition.",
@@ -1194,7 +1294,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Gao et al. (2024), Figs. 2–3 and §§3.2, 4.1",
+        "locator": "Gao et al. (2024), §3.3 and Fig. 2",
         "url": "https://doi.org/10.1111/tgis.13145"
       }
     },
@@ -1227,7 +1327,7 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
+        "kind": "schema",
         "topic": "UrbanKG spatial inclusion, category membership and adjacency",
         "edges": [
           [
@@ -1256,7 +1356,8 @@ window.GEOKG = {
             "Area"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/uukg.png"
       },
       "fields": {
         "scope": "Two urban spatial RDF-style triple datasets with associated prediction data.",
@@ -1307,31 +1408,47 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Vessel, trajectory and berth knowledge in the maritime graph",
+        "kind": "schema",
+        "topic": "Vessel movements and berth relations",
         "edges": [
           [
             "Vessel",
-            "has vessel type",
-            "Ship category"
+            "Moor at",
+            "Berth"
           ],
           [
             "Vessel",
-            "is tracked in",
-            "AIS trajectory"
+            "Anchor at",
+            "Anchorage"
           ],
           [
-            "AIS trajectory",
-            "supports inference of",
-            "Berthing activity"
+            "Vessel",
+            "Sail",
+            "Channel"
           ],
           [
-            "Berthing activity",
-            "involves",
-            "Port berth"
+            "Vessel",
+            "identified by",
+            "@MMSI"
+          ],
+          [
+            "Berth",
+            "Port_Subjection",
+            "Port"
+          ],
+          [
+            "Berth",
+            "Usage",
+            "Berth usage"
+          ],
+          [
+            "Berth",
+            "Berthed",
+            "Ship type"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "note": "Typed triple patterns from Table 3 with the MMSI identifier described in Table 2. Fig. 7 provides instantiated examples.",
+        "file": "figures/overview/maritime-element-knowledge-graph.png",
         "originalFigure": {
           "file": "figures/maritime-element-2024-fig7.png",
           "title": "Fig. 7 · Examples of maritime graph instances",
@@ -1360,7 +1477,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Li et al. (2024), §§3.2–3.3, Figs. 4–6",
+        "locator": "Li et al. (2024), §3.3 and Tables 2–3",
         "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full"
       }
     },
@@ -1390,23 +1507,9 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "abstract",
-        "topic": "From accident reports to maritime safety knowledge",
-        "stages": [
-          [
-            "Investigation reports",
-            "Use the published maritime collision reports as the source corpus."
-          ],
-          [
-            "Knowledge graph",
-            "Represent accident cases and contributing evidence as connected knowledge."
-          ],
-          [
-            "Safety analysis",
-            "Inspect collision causes and their relationships."
-          ]
-        ],
-        "note": "Editorial summary of the published workflow."
+        "kind": "unavailable",
+        "topic": "Schema and instance diagram unverified",
+        "note": "The publisher preview describes an accident ontology and two retrieval cases. The ontology diagram and the instantiated graph are not visible in the accessible material."
       },
       "fields": {
         "scope": "Publisher abstract and preview; the study graph is reported, with the detailed schema unavailable in the reviewed materials.",
@@ -1458,31 +1561,47 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Geographic scenes and processes as linked evolving states",
+        "kind": "schema",
+        "topic": "Scene composition and the hierarchy of geographic change",
         "edges": [
           [
-            "Geographic scene",
-            "integrates",
-            "Field and scene element"
+            "Geo-scene",
+            "contains sub-scene",
+            "Geo-scene"
           ],
           [
-            "State-based process",
-            "connects successive",
-            "Scene states"
+            "Geo-scene",
+            "contains",
+            "Geographic event"
           ],
           [
-            "Geographic process",
-            "can be decomposed into",
-            "Sub-process"
+            "Geo-scene",
+            "contains",
+            "Geographic process"
+          ],
+          [
+            "Geo-scene",
+            "scene type",
+            "@Type label"
           ],
           [
             "Geographic event",
-            "is a significant rapid process affecting",
-            "Geographic scene"
+            "is detailed by",
+            "Geographic process"
+          ],
+          [
+            "Geographic process",
+            "contains a sequence of",
+            "State"
+          ],
+          [
+            "State",
+            "associated with",
+            "Geographic entity"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/scenekg.png"
       },
       "fields": {
         "scope": "Scene-based spatiotemporal representation and a rainstorm disaster case study.",
@@ -1503,7 +1622,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "He et al. (2025), Figs. 5–7 and §5",
+        "locator": "He et al. (2025), §§3.1–3.3, Figs. 5–8 and Eqs. 11–17",
         "url": "https://doi.org/10.1111/tgis.13270"
       }
     },
@@ -1534,22 +1653,31 @@ window.GEOKG = {
       ],
       "graph": {
         "kind": "abstract",
-        "topic": "Identifying candidate links between cascading events",
-        "stages": [
+        "topic": "Hurricane Sandy: linked heavy-rain and flood events",
+        "edges": [
           [
-            "Disaster narratives",
-            "Select weather events and episodes related to a named disaster."
+            "Heavy rain · event 2",
+            "caused (flood narrative)",
+            "Flood · event 1"
           ],
           [
-            "Rules",
-            "Constrain candidate matches by theme, time and location."
+            "Flood · event 1",
+            "occurred in",
+            "Carroll"
           ],
           [
-            "Linked event pairs",
-            "Inspect possible cascading relations, such as heavy rain followed by flooding."
+            "Flood · event 1",
+            "start time",
+            "@2012-10-30 04:26 EST"
+          ],
+          [
+            "Flood · event 1",
+            "end time",
+            "@2012-10-30 19:52 EST"
           ]
         ],
-        "note": "Editorial summary of the published workflow."
+        "note": "Published result from Fig. 1 and §3. The paper describes the ontology construction, but does not provide a class-level ontology diagram or a defined set of ontology predicates for this result.",
+        "file": "figures/overview/cascading-disaster-causal-knowledge-graph.png"
       },
       "fields": {
         "scope": "A rule-based GeoAI method and an illustrative event pair.",
@@ -1559,7 +1687,7 @@ window.GEOKG = {
         "relationCounts": "",
         "studyData": "",
         "entityTypes": "Storm events, narratives, episode identifiers, event times, and locations.",
-        "relationTypes": "Thematic eligibility and spatial or temporal co-occurrence used to identify candidate event links.",
+        "relationTypes": "A causal link between reported heavy rain and flooding is illustrated in Fig. 1. Thematic eligibility and spatiotemporal co-occurrence constrain candidate event links.",
         "spatial": "U.S. National Weather Service disaster-event reporting.",
         "temporal": "Time overlap is evaluated within each selected disaster episode.",
         "provenance": "U.S. storm event narratives and spatiotemporal metadata, with domain rules for event linking.",
@@ -1600,23 +1728,9 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "abstract",
-        "topic": "Knowledge extraction and rule mining for landslide susceptibility",
-        "stages": [
-          [
-            "Landslide knowledge",
-            "Collect case information and domain variables relevant to susceptibility."
-          ],
-          [
-            "Knowledge and rules",
-            "Extract domain knowledge, then mine rules from the available evidence."
-          ],
-          [
-            "Susceptibility evaluation",
-            "Use the mined knowledge to support the assessment."
-          ]
-        ],
-        "note": "Editorial summary of the published workflow."
+        "kind": "unavailable",
+        "topic": "Schema and instance diagram unverified",
+        "note": "The publisher preview identifies three ontology categories and the Yunnan case study. Its accessible material does not show the typed relationships or an instantiated graph."
       },
       "fields": {
         "scope": "Article preview; graph-wide counts and the full schema are unverified.",
@@ -1667,36 +1781,47 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Disaster and observation events connected by event logic",
+        "kind": "schema",
+        "topic": "Disaster events and sensor observation responses",
         "edges": [
           [
-            "Disaster event",
-            "triggers a potential",
-            "Secondary disaster event"
+            "DisasterEvent",
+            "CauseRelation",
+            "DisasterEvent"
           ],
           [
-            "Observation event",
-            "responds to",
-            "Disaster event"
+            "DisasterEvent",
+            "TriggerRelation",
+            "ObservationEvent"
           ],
           [
-            "Observation event",
+            "DisasterEvent",
+            "disasterType",
+            "Disaster type"
+          ],
+          [
+            "ObservationEvent",
             "observationFOI",
             "Feature of interest"
           ],
           [
-            "Observation event",
+            "ObservationEvent",
             "observer",
             "Sensor"
           ],
           [
-            "EventLogicRelation",
-            "startNode / endNode",
-            "Event"
+            "ObservationEvent",
+            "observationProperty",
+            "Observable property"
+          ],
+          [
+            "ObservationEvent",
+            "priority",
+            "@Priority level"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/disaster-chain-observation-event-logic-graph.png"
       },
       "fields": {
         "scope": "Abstract event logic is instantiated for a disaster at a particular time and location.",
@@ -1717,7 +1842,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Zhang et al. (2024), §§3.1–3.2, 4.2 and Fig. 2",
+        "locator": "Zhang et al. (2024), §3.2 and Fig. 2",
         "url": "https://doi.org/10.1016/j.jag.2024.104220"
       }
     },
@@ -1747,7 +1872,7 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
+        "kind": "schema",
         "topic": "A qualified ecological association with provenance",
         "edges": [
           [
@@ -1776,7 +1901,8 @@ window.GEOKG = {
             "Evidence source"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/ecolink.png"
       },
       "fields": {
         "scope": "LinkML schema named the Ecolink Model (ELM); the paper describes a schema and examples.",
@@ -1835,26 +1961,37 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "An event as a directed actor-to-actor relation in a daily graph",
+        "kind": "schema",
+        "topic": "A time-indexed event in the GLEAN graph",
         "edges": [
           [
-            "Source actor",
-            "coded event type at day t",
-            "Target actor"
+            "Coded event",
+            "subject (s)",
+            "Actor"
           ],
           [
             "Coded event",
-            "has associated summary",
-            "@Event text"
+            "object (o)",
+            "Actor"
           ],
           [
-            "Daily graph",
-            "contains",
-            "Actor interaction"
+            "Coded event",
+            "relation (r)",
+            "Event type"
+          ],
+          [
+            "Coded event",
+            "timestamp (t)",
+            "@Time slice"
+          ],
+          [
+            "Coded event",
+            "associated summary",
+            "@Event text"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Logical view of the documented (s, r, o, t) edge and its attached text. The event node represents the tuple for display.",
+        "file": "figures/overview/glean-dynamic-event-knowledge-graphs.png"
       },
       "fields": {
         "scope": "Dynamic event graph sequence for multi-event and multi-actor forecasting.",
@@ -1875,7 +2012,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Deng et al. (2020), §§3–5 and Table 2",
+        "locator": "Deng et al. (2020), §3 and Fig. 1",
         "url": "https://yue-ning.github.io/docs/KDD20-glean.pdf#page=3"
       }
     },
@@ -1904,31 +2041,52 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Country–year context linking incidents and external indicators",
+        "kind": "schema",
+        "topic": "Country indicators and their year of measurement",
         "edges": [
           [
-            "Country–year record",
-            "has economic indicator",
-            "@GDP"
+            "Country",
+            "hasGDP",
+            "GDP"
           ],
           [
-            "Country–year record",
-            "has peace indicator",
-            "@Global Peace Index"
+            "Country",
+            "hasGPI",
+            "GPI"
           ],
           [
-            "Country–year record",
-            "has temporal context",
-            "@Year"
+            "GDP",
+            "rdfs:subClassOf",
+            "Indicator"
           ],
           [
-            "Country–year record",
-            "links to",
-            "Geopolitical neighbour"
+            "GPI",
+            "rdfs:subClassOf",
+            "Indicator"
+          ],
+          [
+            "Indicator",
+            "measuredInYear",
+            "Year"
+          ],
+          [
+            "Indicator",
+            "scalar value",
+            "@Numeric value"
+          ],
+          [
+            "Country",
+            "borders",
+            "Country"
+          ],
+          [
+            "Country",
+            "ISO code",
+            "@Country code"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "OWL class and property excerpt. Scalar value is the corresponding property-graph node attribute described in the paper.",
+        "file": "figures/overview/llm4geopolitics.png"
       },
       "fields": {
         "scope": "Knowledge graph used for retrieval in a geopolitical event forecasting framework.",
@@ -1949,7 +2107,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Mouakher et al. (2026), §3 and Fig. 2",
+        "locator": "Mouakher et al. (2026), §§3.1.2–3.1.3; Fig. 2 shows the United States example",
         "url": "https://doi.org/10.1111/exsy.70258"
       }
     },
@@ -1980,8 +2138,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Six elements for representing geographic objects and their evolution",
+        "kind": "schema",
+        "topic": "Geographic states, changes and attributes",
         "edges": [
           [
             "Geographic object",
@@ -2005,16 +2163,17 @@ window.GEOKG = {
           ],
           [
             "Change",
-            "connects",
-            "States"
+            "connects successive",
+            "State"
           ],
           [
             "Relation",
-            "links",
-            "Geographic elements"
+            "links geographic objects",
+            "Geographic object"
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/formal-geographic-knowledge-graph-model.png",
         "originalFigure": {
           "file": "figures/formal-geokg-2019-fig3.png",
           "title": "Fig. 3 · Geographic knowledge representation model",
@@ -2078,36 +2237,47 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "A layered graph for geographic spatiotemporal processes",
+        "kind": "schema",
+        "topic": "Entities, geo-events and temporal evolution",
         "edges": [
           [
-            "Time layer",
-            "contains",
+            "Geo-event",
+            "subject or object participates",
             "Geo-entity"
           ],
           [
-            "Time layer",
-            "contains",
-            "Geo-event"
-          ],
-          [
-            "Geo-entity",
-            "has within-period",
-            "Property"
+            "Geo-event",
+            "has activity",
+            "Activity"
           ],
           [
             "Geo-event",
-            "is associated across layers with",
-            "Geo-event"
+            "occurs during",
+            "Time period"
           ],
           [
-            "Time layer",
-            "is ordered relative to",
-            "Time layer"
+            "Geo-entity",
+            "exists during",
+            "Time period"
+          ],
+          [
+            "Geo-entity",
+            "includes spatial or other",
+            "Property"
+          ],
+          [
+            "Geo-entity",
+            "evolves into",
+            "Geo-entity"
+          ],
+          [
+            "Geo-event",
+            "logical or causal relation",
+            "Geo-event"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/geographic-evolutionary-knowledge-graph.png"
       },
       "fields": {
         "scope": "GEKG process representation and a research database instantiated in Neo4j.",
@@ -2128,7 +2298,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Zheng et al. (2022), §§3.2 and 4.1, Fig. 1",
+        "locator": "Zheng et al. (2022), §3.2, Eqs. 2–5 and Fig. 1",
         "url": "https://doi.org/10.1080/13658816.2021.1962527"
       }
     },
@@ -2159,9 +2329,14 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "EventKG events and temporally qualified relations",
+        "kind": "schema",
+        "topic": "Events, places and time-scoped relationships",
         "edges": [
+          [
+            "sem:Event",
+            "rdfs:subClassOf",
+            "sem:Core"
+          ],
           [
             "sem:Event",
             "sem:hasPlace",
@@ -2179,7 +2354,7 @@ window.GEOKG = {
           ],
           [
             "eventKG-s:Relation",
-            "links two instances of",
+            "subject or object",
             "sem:Core"
           ],
           [
@@ -2188,7 +2363,8 @@ window.GEOKG = {
             "@Time interval"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/eventkg.png"
       },
       "fields": {
         "scope": "Multilingual event-centric RDF graph extending the Simple Event Model.",
@@ -2209,7 +2385,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Gottschalk and Demidova (2018), §4, Fig. 1 and Table 4",
+        "locator": "Gottschalk and Demidova (2018), §4 and Figs. 1–2",
         "url": "https://arxiv.org/pdf/1804.04526#page=6"
       }
     },
@@ -2241,9 +2417,19 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "GeoLink distinguishes agents, their roles and the information resources",
+        "kind": "schema",
+        "topic": "The funding-award sponsorship pattern",
         "edges": [
+          [
+            "Funding award",
+            "hasSponsor (GBO)",
+            "Organization"
+          ],
+          [
+            "Funding award",
+            "provides agent role (GMO)",
+            "SponsorRole"
+          ],
           [
             "SponsorRole",
             "rdfs:subClassOf",
@@ -2251,21 +2437,12 @@ window.GEOKG = {
           ],
           [
             "SponsorRole",
-            "provided by",
-            "Funding award"
-          ],
-          [
-            "SponsorRole",
-            "performed by",
+            "performed by (GMO)",
             "Organization"
-          ],
-          [
-            "Cruise",
-            "is associated with",
-            "Observations and samples"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "The Base Ontology shortcut hasSponsor connects the award and organization. The Modular Ontology represents the same connection through a role.",
+        "file": "figures/overview/geolink.png"
       },
       "fields": {
         "scope": "EarthCube federated geoscience RDF graph and GeoLink modular ontology.",
@@ -2286,7 +2463,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Cheatham et al. (2018), §§2–3 and Figs. 1–3",
+        "locator": "Cheatham et al. (2018), §§3.1–3.2 and Fig. 3",
         "url": "https://www.michellecheatham.com/files/geolink-knowledge-graph.pdf#page=4"
       }
     },
@@ -2316,8 +2493,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Dataset records connected to themes, variables, places and uses",
+        "kind": "schema",
+        "topic": "GDKG dataset discovery ontology",
         "edges": [
           [
             "Data",
@@ -2348,9 +2525,25 @@ window.GEOKG = {
             "Data",
             "published_by",
             "Organization"
+          ],
+          [
+            "Paper",
+            "describes",
+            "Data"
+          ],
+          [
+            "Data",
+            "dataset name",
+            "@Title"
+          ],
+          [
+            "Data",
+            "time range",
+            "@Temporal coverage"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "note": "Core relations from Fig. 3, with selected dataset metadata fields described in the paper.",
+        "file": "figures/overview/geospatial-data-retrieval-knowledge-graph.png",
         "originalFigure": {
           "file": "figures/gdkg-2025-fig3.png",
           "title": "Fig. 3 · GDKG ontology",
@@ -2419,7 +2612,7 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
+        "kind": "schema",
         "topic": "Places described by names, hierarchical context and place types",
         "edges": [
           [
@@ -2443,7 +2636,8 @@ window.GEOKG = {
             "@Coordinates"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/getty-tgn.png"
       },
       "fields": {
         "scope": "Curated linked thesaurus of current and historical geographic names.",
@@ -2495,26 +2689,27 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "A controlled vocabulary of salt and freshwater bodies",
+        "kind": "schema",
+        "topic": "SKOS waterbody terms and geographic hierarchy",
         "edges": [
           [
-            "C19 collection",
+            "skos:Collection",
             "skos:member",
-            "Waterbody concept"
+            "skos:Concept"
           ],
           [
-            "Waterbody concept",
+            "skos:Concept",
             "skos:prefLabel",
             "@Waterbody name"
           ],
           [
-            "Waterbody concept",
+            "skos:Concept",
             "skos:broader",
-            "Broader geographic waterbody concept"
+            "skos:Concept"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "SKOS schema excerpt for the C19 collection. skos:broader is used where a broader waterbody is recorded.",
+        "file": "figures/overview/seavox.png"
       },
       "fields": {
         "scope": "Standardized waterbody terms with stable identifiers and hierarchy.",
@@ -2570,8 +2765,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Linked Places attestations describe places through time",
+        "kind": "schema",
+        "topic": "Historical place attestations and their qualified descriptions",
         "edges": [
           [
             "Place attestation",
@@ -2589,12 +2784,18 @@ window.GEOKG = {
             "External gazetteer record"
           ],
           [
-            "Name or geometry",
-            "can be qualified by",
-            "@When object"
+            "Toponym",
+            "qualified by",
+            "When object"
+          ],
+          [
+            "Geometry",
+            "qualified by",
+            "When object"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/world-historical-gazetteer.png"
       },
       "fields": {
         "scope": "Federated historical gazetteer with a documented Linked Places interchange structure.",
@@ -2650,31 +2851,37 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Place, name and location resources are separately documented",
+        "kind": "schema",
+        "topic": "Place, name, location and temporal attestation",
         "edges": [
           [
             "Place",
-            "has name resource",
+            "contains",
             "Name"
           ],
           [
             "Place",
-            "has location resource",
+            "contains",
             "Location"
           ],
           [
-            "Name or location",
-            "can be associated with",
-            "Historical period"
+            "Name",
+            "has attestation",
+            "Temporal attestation"
           ],
           [
-            "Place record",
-            "has supporting reference",
-            "Bibliographic source"
+            "Location",
+            "has attestation",
+            "Temporal attestation"
+          ],
+          [
+            "Place",
+            "has reference",
+            "Reference citation"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/pleiades.png"
       },
       "fields": {
         "scope": "Editorial historical gazetteer with distinct place, name and location records.",
@@ -2695,8 +2902,8 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Pleiades, official data model and Using Pleiades Data",
-        "url": "https://pleiades.stoa.org/help/pleiades-objects"
+        "locator": "Pleiades Data Model, Place, Location, Name and Temporal Attestation",
+        "url": "https://pleiades.stoa.org/help/pleiades-data-model"
       }
     },
     {
@@ -2725,26 +2932,12 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "abstract",
-        "topic": "Structured places, actors and themes extracted from news",
-        "stages": [
-          [
-            "News material",
-            "Monitoring pipeline captures source articles and metadata."
-          ],
-          [
-            "Text extraction",
-            "Recognize themes, people, organisations and geocoded place mentions."
-          ],
-          [
-            "GKG 2.1 record",
-            "Publish structured fields and their in-text offsets."
-          ]
-        ],
-        "note": "Editorial summary of the published workflow."
+        "kind": "unavailable",
+        "topic": "Published tabular field specification",
+        "note": "The v2.1 codebook documents the GKG tabular records and fields. A typed node-link schema or instantiated graph was not identified in the reviewed codebook."
       },
       "fields": {
-        "scope": "The distributed GKG 2.1 data are tabular news records; the structure shown is an extraction summary.",
+        "scope": "The distributed GKG 2.1 data are tabular news records documented in the version 2.1 codebook.",
         "nodes": "",
         "relations": "",
         "triples": "",
@@ -2792,7 +2985,7 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
+        "kind": "schema",
         "topic": "Cultural heritage proxies link to contextual places",
         "edges": [
           [
@@ -2816,7 +3009,8 @@ window.GEOKG = {
             "External gazetteer identifier"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/europeana-places.png"
       },
       "fields": {
         "scope": "The place-related part of Europeana's RDF metadata model.",
@@ -2872,7 +3066,7 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
+        "kind": "schema",
         "topic": "Linked paleoclimate data organized around datasets and measurements",
         "edges": [
           [
@@ -2901,7 +3095,8 @@ window.GEOKG = {
             "Publication"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/linkedearth.png"
       },
       "fields": {
         "scope": "LinkedEarth ontology and its reuse in the LiPDverse graph.",
@@ -2953,8 +3148,8 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "French administrative units in a geographic hierarchy",
+        "kind": "schema",
+        "topic": "French administrative units and the commune identifier",
         "edges": [
           [
             "Commune",
@@ -2967,12 +3162,13 @@ window.GEOKG = {
             "Région"
           ],
           [
-            "Administrative unit",
-            "has an administrative code",
-            "@Code"
+            "Commune",
+            "geofla:numInsee",
+            "@INSEE commune code"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/ign-geofla.png"
       },
       "fields": {
         "scope": "IGN OWL model behind the GEOFLA administrative-area linked data.",
@@ -3028,9 +3224,19 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "Authoritative geographic names, variants and hierarchical headings",
+        "kind": "schema",
+        "topic": "Geographic name authorities and hierarchical components",
         "edges": [
+          [
+            "madsrdf:HierarchicalGeographic",
+            "madsrdf:componentList",
+            "rdf:List"
+          ],
+          [
+            "rdf:List",
+            "contains",
+            "madsrdf:Geographic"
+          ],
           [
             "madsrdf:Geographic",
             "madsrdf:authoritativeLabel",
@@ -3040,14 +3246,10 @@ window.GEOKG = {
             "madsrdf:Geographic",
             "madsrdf:hasVariant",
             "madsrdf:Variant"
-          ],
-          [
-            "madsrdf:HierarchicalGeographic",
-            "madsrdf:componentList",
-            "Geographic components"
           ]
         ],
-        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language."
+        "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/loc-geographic-authorities.png"
       },
       "fields": {
         "scope": "Geographic entries within Library of Congress name and subject authority vocabularies.",
@@ -3068,7 +3270,7 @@ window.GEOKG = {
         "verified": "2 December 2026"
       },
       "evidence": {
-        "locator": "Library of Congress MADS/RDF Primer, geographic and hierarchical geographic examples",
+        "locator": "Library of Congress MADS/RDF Primer, §2.2.2, HierarchicalGeographic",
         "url": "https://www.loc.gov/standards/mads/rdf/"
       }
     },
@@ -3099,36 +3301,47 @@ window.GEOKG = {
         }
       ],
       "graph": {
-        "kind": "structure",
-        "topic": "OntoFlood links alerts, flood areas and estimated impacts",
+        "kind": "schema",
+        "topic": "OntoFlood alerts, events and impacts",
         "edges": [
           [
             "rt:FloodAlertOrWarning",
             "warnsAbout",
-            "envo:flood event"
+            "envo:flood"
           ],
           [
             "rt:FloodAlertOrWarning",
-            "associated with",
-            "rt:FloodArea"
-          ],
-          [
-            "rt:FloodAlertOrWarning",
-            "associated with",
+            "hasSeverity",
             "Severity"
           ],
           [
-            "envo:flood event",
-            "affects",
-            "Buildings or population"
+            "rt:FloodAlertOrWarning",
+            "associated flood area",
+            "rt:FloodArea"
           ],
           [
-            "envo:flood event",
+            "envo:flood",
+            "rdfs:subClassOf",
+            "soph:Event"
+          ],
+          [
+            "envo:flood",
+            "affects",
+            "Buildings"
+          ],
+          [
+            "envo:flood",
+            "affects",
+            "Population"
+          ],
+          [
+            "envo:flood",
             "resultIn",
-            "Estimated monetary impact"
+            "Impact"
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
+        "file": "figures/overview/world-avatar-flood-assessment.png",
         "originalFigure": {
           "file": "figures/ontoflood-2024-fig7.png",
           "title": "Fig. 7 · OntoFlood ontology extract",

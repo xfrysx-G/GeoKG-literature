@@ -99,31 +99,24 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
   border-radius: 9px;
 }
 .diagram-topic { margin: 0 0 .95rem; font: 1.2rem/1.25 Georgia, serif; }
-.graph-clusters { display: grid; gap: .55rem; }
-.graph-cluster {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
-  align-items: center;
-  gap: .45rem;
-  padding: .35rem;
-  border: 1px solid #d9e5dc;
-  border-radius: 7px;
-  background: #fbfdfa;
+.diagram-image { display: grid; place-items: center; background: #fff; border: 1px solid #d9e5dc; border-radius: 7px; }
+.diagram-image img { display: block; width: 100%; max-height: 32rem; object-fit: contain; }
+.diagram-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .8rem; margin-top: .6rem; font-size: .75rem; }
+.diagram-legend { display: flex; flex-wrap: wrap; gap: .3rem .8rem; list-style: none; margin: 0; padding: 0; }
+.diagram-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.diagram-legend li::before { content: ""; width: 1rem; border-top: 2px solid #385663; }
+.diagram-legend .legend-type::before, .diagram-legend .legend-instance::before {
+  height: .62rem; border: 1px solid #395b4e; border-radius: 3px; background: #dcece1;
 }
-.graph-outgoing { list-style: none; display: grid; gap: .32rem; margin: 0; padding: 0; }
-.graph-branch { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: center; }
-.graph-node, .value { padding: .5rem .65rem; border: 1px solid #c2d1c6; border-radius: 5px; background: #fff; font-size: .78rem; line-height: 1.25; overflow-wrap: anywhere; }
-.graph-subject { margin: 0; color: white; background: #254e40; border-color: #254e40; font-weight: 700; }
-.value { border-style: dashed; background: #f9fcf8; }
-.relationship { min-width: 0; padding: .3rem .58rem .35rem .34rem; overflow-wrap: anywhere; font-size: .70rem; line-height: 1.2; text-align: center; }
-.arrow { display: block; position: relative; margin-top: .35rem; border-top: 1px solid #587864; }
-.arrow::after { content: ""; position: absolute; right: 0; top: -.21rem; width: .34rem; height: .34rem; transform: rotate(45deg); border-right: 1px solid #587864; border-top: 1px solid #587864; }
+.diagram-legend .legend-instance::before { border-color: #806234; background: #f8e8bf; }
+.diagram-legend .legend-attribute::before { border-top: 2px dashed #697480; }
+.diagram-legend .legend-subclass::before { content: "▷"; width: 1rem; border: 0; color: #3f5e69; text-align: center; }
+.diagram-fullsize { display: inline-block; padding: .32rem 0; font-weight: 700; }
+.diagram-text { margin-top: .45rem; font-size: .75rem; }
+.diagram-text ul { margin: .42rem 0; padding-left: 1.2rem; }
+.diagram-text li { margin-bottom: .3rem; overflow-wrap: anywhere; }
 .diagram-abstract { background: #f5f3eb; border-color: #e5dfca; }
-.abstract-stages { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.35rem; list-style: none; margin: 0; padding: 0; }
-.abstract-stage { position: relative; padding: .85rem; border: 1px solid #e1d9be; border-top: 3px solid #9a7546; border-radius: 6px; background: #fffdf7; }
-.abstract-stage:not(:last-child)::after { content: "→"; position: absolute; top: 50%; left: calc(100% + .22rem); transform: translateY(-50%); color: #796241; }
-.abstract-stage h4 { margin: 0 0 .32rem; color: #62482c; font-size: .82rem; }
-.abstract-stage p { margin: 0; font-size: .77rem; line-height: 1.45; overflow-wrap: anywhere; }
+.diagram-unavailable { background: #faf8f1; }
 .diagram figcaption { margin-top: .85rem; border-top: 1px solid var(--line); padding-top: .6rem; }
 .diagram-note, .diagram-source { margin: 0; }
 .diagram-source { margin-top: .22rem; }
@@ -146,10 +139,4 @@ figcaption, .citation, .access-links { font-size: .79rem; }
   .site-header nav { justify-content: flex-end; }
   #domains, #availability { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
   .fields, #reference-list { grid-template-columns: 1fr; }
-}
-@media (max-width: 470px) {
-  .graph-cluster { grid-template-columns: 1fr; }
-  .graph-subject { justify-self: start; }
-  .abstract-stages { grid-auto-flow: row; gap: 1rem; }
-  .abstract-stage:not(:last-child)::after { content: "↓"; top: calc(100% - .03rem); left: 50%; transform: none; line-height: 1rem; }
 }

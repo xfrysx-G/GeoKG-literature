@@ -121,7 +121,7 @@
     const article = element('article', 'resource');
     article.id = 'card-' + resource.id;
     const title = element('h3', '', resource.name);
-    const open = element('a', 'profile-link', 'Profile and diagram →');
+    const open = element('a', 'profile-link', 'View profile →');
     open.href = '#resource-' + resource.id;
     open.setAttribute('aria-label', 'View profile: ' + resource.name);
     const metadata = element('p', 'domains', resource.domains.join(' · '));
@@ -169,38 +169,37 @@
   function diagram(graph, evidence) {
     const figure = element('figure', 'diagram diagram-' + graph.kind);
     figure.append(element('p', 'diagram-topic', graph.topic));
-    if (graph.kind === 'structure') {
-      const clusters = new Map();
-      for (const [from, relation, to] of graph.edges) {
-        if (!clusters.has(from)) clusters.set(from, []);
-        clusters.get(from).push([relation, to]);
+    if (graph.file) {
+      const image = element('img');
+      image.src = graph.file;
+      image.alt = graph.topic + '. Open Diagram as text for the labeled relationships.';
+      const large = external('Open full-size diagram', graph.file);
+      large.className = 'diagram-fullsize';
+      const legend = element('ul', 'diagram-legend');
+      const notation = [
+        [graph.kind === 'schema' ? 'type' : 'instance', graph.kind === 'schema' ? 'Entity type' : 'Published instance'],
+        ['relation', 'Relationship'],
+      ];
+      if (graph.edges.some(([, , to]) => to.startsWith('@'))) {
+        notation.push(['attribute', 'Attribute or value']);
       }
-      const graphPanel = element('div', 'graph-clusters');
-      for (const [from, edges] of clusters) {
-        const cluster = element('section', 'graph-cluster');
-        const outgoing = element('ul', 'graph-outgoing');
-        for (const [relation, to] of edges) {
-          const row = element('li', 'graph-branch');
-          const connector = element('span', 'relationship', relation);
-          const arrow = element('span', 'arrow');
-          arrow.setAttribute('aria-hidden', 'true');
-          connector.append(arrow);
-          const literal = to.startsWith('@');
-          row.append(connector, element('span', literal ? 'value' : 'graph-node', literal ? to.slice(1) : to));
-          outgoing.append(row);
-        }
-        cluster.append(element('h4', 'graph-node graph-subject', from), outgoing);
-        graphPanel.append(cluster);
+      if (graph.edges.some(([, rel]) => rel === 'rdfs:subClassOf')) {
+        notation.push(['subclass', 'Subclass']);
       }
-      figure.append(graphPanel);
-    } else {
-      const stages = element('ol', 'abstract-stages');
-      for (const [label, description] of graph.stages) {
-        const stage = element('li', 'abstract-stage');
-        stage.append(element('h4', '', label), element('p', '', description));
-        stages.append(stage);
+      for (const [kind, label] of notation) {
+        legend.append(element('li', 'legend-' + kind, label));
       }
-      figure.append(stages);
+      const viewer = element('div', 'diagram-image');
+      viewer.append(image);
+      const toolbar = element('div', 'diagram-toolbar');
+      toolbar.append(legend, large);
+      const text = element('details', 'diagram-text');
+      const rows = element('ul');
+      for (const [subject, relation, object] of graph.edges) {
+        rows.append(element('li', '', subject + ' → ' + relation + ' → ' + object.replace(/^@/, '')));
+      }
+      text.append(element('summary', '', 'Diagram as text'), rows);
+      figure.append(viewer, toolbar, text);
     }
     const caption = element('figcaption');
     if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
@@ -263,7 +262,8 @@
     citation.append(document.createTextNode(' '), external('Reference page', resource.research.url));
     content.replaceChildren(tags(resource, true), element('h2', 'profile-title', resource.name),
       element('p', 'team', resource.team), element('p', 'profile-summary', resource.summary),
-      element('h3', '', resource.graph.kind === 'structure' ? 'Graph structure' : 'Graphical abstract'),
+      element('h3', '', {schema: 'Schema Overview', abstract: 'Graph Abstract',
+        unavailable: 'Diagram availability'}[resource.graph.kind]),
       diagram(resource.graph, resource.evidence),
       element('h3', '', 'Resource profile'), details);
     if (unreported.length) {
