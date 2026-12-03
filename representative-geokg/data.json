@@ -72,7 +72,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/knowwheregraph.png"
+        "publishedFigure": {
+          "file": "figures/published/knowwheregraph.webp",
+          "title": "Fig. 2 · The KnowWhereGraph ontology kernel",
+          "credit": "Shimizu et al., The KnowWhereGraph Ontology.",
+          "source": "https://arxiv.org/pdf/2410.13948#page=6",
+          "page": 6,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Cross-domain RDF knowledge graph and reusable ontology kernel.",
@@ -90,7 +97,7 @@
         "version": "Ontology described in arXiv:2410.13948v1.",
         "license": "",
         "citation": "Zhu et al. (2026). The KnowWhereGraph: A Large-Scale Geo-Knowledge Graph for Interdisciplinary Knowledge Discovery and Geo-Enrichment. Transactions in GIS.",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Shimizu et al., The KnowWhereGraph Ontology, §4, Fig. 2; abstract",
@@ -154,7 +161,14 @@
           ]
         ],
         "note": "Conceptual metamodel. Instance node is a category in the metamodel; no named resource instance is shown.",
-        "file": "figures/overview/dde-geoscience-knowledge-graph.png"
+        "publishedFigure": {
+          "file": "figures/published/dde-geoscience-knowledge-graph.webp",
+          "title": "Fig. 10 · Examples from the Basic Ontology for Geoscience",
+          "credit": "Zhu et al. (2025), Journal of Geographical Sciences.",
+          "source": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547",
+          "page": 15,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "DDE includes foundational, discipline-specific and application graphs. GeoOpenKG offers downloads for selected graphs.",
@@ -246,7 +260,14 @@
           ]
         ],
         "note": "One published domain module of The World Avatar. The platform links multiple domain ontologies.",
-        "file": "figures/overview/the-world-avatar.png",
+        "publishedFigure": {
+          "file": "figures/published/the-world-avatar.webp",
+          "title": "Fig. 8 · OntoBuiltEnv property and building ontology",
+          "credit": "Hofmeister et al. (2024), Data-Centric Engineering.",
+          "source": "https://doi.org/10.1017/dce.2024.11",
+          "page": 18,
+          "license": "CC BY 4.0"
+        },
         "originalFigure": {
           "file": "figures/world-avatar-2021-fig1.png",
           "title": "Fig. 1 · Dynamic knowledge graph components",
@@ -272,7 +293,7 @@
         "version": "",
         "license": "",
         "citation": "Akroyd, Mosbach, Bhave and Kraft (2021). Universal Digital Twin: A Dynamic Knowledge Graph. Data-Centric Engineering, 2, e14.",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Hofmeister et al. (2024), §3.2.4 and Figs. 8–9",
@@ -522,7 +543,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/km4city-snap4city.png"
+        "publishedFigure": {
+          "file": "figures/published/km4city-snap4city.webp",
+          "title": "Fig. 2 · Km4City Street-guide ontology",
+          "credit": "Bellini et al. (2015), Km4City Ontology Building vs Data Harvesting and Cleaning for Smart-city Services.",
+          "source": "https://arxiv.org/pdf/1508.01086#page=4",
+          "page": 4,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Km4City ontology and its original municipal RDF integration; Snap4City deployments vary.",
@@ -610,7 +638,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/yago2geo.png"
+        "publishedFigure": {
+          "file": "figures/published/yago2geo.webp",
+          "title": "Fig. 2 · The YAGO2geo ontology, Greek Administrative Geography module",
+          "credit": "Karalis et al. (2019), ISWC.",
+          "source": "https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf#page=14",
+          "page": 14,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Extension of YAGO2 integrating precise geometry with existing geographic entities.",
@@ -698,7 +733,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/worldkg.png"
+        "publishedFigure": {
+          "file": "figures/published/worldkg.webp",
+          "title": "Fig. 1 · The WorldKG ontology",
+          "credit": "Dsouza et al. (2021), WorldKG: A World-Scale Geographic Knowledge Graph.",
+          "source": "https://arxiv.org/pdf/2109.10036#page=4",
+          "page": 4,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Global geographic RDF graph generated from an OpenStreetMap snapshot.",
@@ -1251,7 +1293,14 @@
           ]
         ],
         "note": "Activities and amenity types are categorical attributes encoded as graph nodes. Spatial context is expressed by relative relations.",
-        "file": "figures/overview/tourism-kg-for-interpretable-recommendation.png"
+        "publishedFigure": {
+          "file": "figures/published/tourism-kg-for-interpretable-recommendation.webp",
+          "title": "Fig. 3 · The geographic and functional Tourism-KG schema",
+          "credit": "Gao et al. (2023), Information Processing & Management.",
+          "source": "https://doi.org/10.1016/j.ipm.2023.103369",
+          "page": 6,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Research graph used to disentangle geographic and functional signals in travel recommendations.",
@@ -1332,7 +1381,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/tourism-spatial-competitive-intelligence.png"
+        "publishedFigure": {
+          "file": "figures/published/tourism-spatial-competitive-intelligence.webp",
+          "title": "Fig. 2 · Ontology of the tourism knowledge graph",
+          "credit": "Gao et al. (2024), Transactions in GIS.",
+          "source": "https://doi.org/10.1111/tgis.13145",
+          "page": 7,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Tourism-KG and task-specific contextual subgraphs for identifying attraction competition.",
@@ -1350,7 +1406,7 @@
         "version": "Transactions in GIS 28(3), 2024.",
         "license": "",
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Shu Wang, Xiaogang Xie and Christophe Claramunt. Knowledge-driven spatial competitive intelligence for tourism (2024).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Gao et al. (2024), §3.3 and Fig. 2",
@@ -1426,7 +1482,14 @@
           ]
         ],
         "note": "The graph links are from the UrbanKG relation table. Name and coordinates are attributes of its geospatial source records.",
-        "file": "figures/overview/uukg.png"
+        "publishedFigure": {
+          "file": "figures/published/uukg.webp",
+          "title": "Fig. 2 · UrbanKG entity types, relations and structural patterns",
+          "credit": "Ning et al. (2023), NeurIPS Datasets and Benchmarks.",
+          "source": "https://papers.nips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=4",
+          "page": 4,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Two multi-relational UrbanKG benchmarks with associated prediction datasets. The public repository provides examples, processing code and dataset instructions.",
@@ -1477,7 +1540,7 @@
         }
       ],
       "graph": {
-        "kind": "schema",
+        "kind": "abstract",
         "topic": "Vessel movements and berth relations",
         "edges": [
           [
@@ -1517,10 +1580,17 @@
           ]
         ],
         "note": "Typed triple patterns from Table 3 with the MMSI identifier described in Table 2. Fig. 7 provides instantiated examples.",
-        "file": "figures/overview/maritime-element-knowledge-graph.png",
-        "originalFigure": {
+        "publishedFigure": {
           "file": "figures/maritime-element-2024-fig7.png",
           "title": "Fig. 7 · Examples of maritime graph instances",
+          "credit": "Li et al. (2024), Frontiers in Marine Science.",
+          "source": "https://doi.org/10.3389/fmars.2024.1390931",
+          "page": 11,
+          "license": "CC BY 4.0"
+        },
+        "originalFigure": {
+          "file": "figures/published/maritime-typed-triplets.webp",
+          "title": "Table 3 · Published typed triplet patterns for vessels and berths",
           "credit": "Li et al. (2024), Frontiers in Marine Science.",
           "publication": "https://doi.org/10.3389/fmars.2024.1390931",
           "license": "CC BY 4.0",
@@ -1543,7 +1613,7 @@
         "version": "Frontiers in Marine Science 11, article 1390931.",
         "license": "",
         "citation": "Y. Li, X. Liu, Z. Wang, Q. Mei, W. Xie, Y. Yang and P. Wang. Construction of a large-scale maritime element semantic schema based on knowledge graph models for unmanned automated decision-making (2024).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Li et al. (2024), §3.3 and Tables 2–3",
@@ -1670,7 +1740,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/scenekg.png"
+        "publishedFigure": {
+          "file": "figures/published/scenekg.webp",
+          "title": "Fig. 13 · Event- and process-centred scene knowledge model",
+          "credit": "He et al. (2025), Transactions in GIS.",
+          "source": "https://doi.org/10.1111/tgis.13270",
+          "page": 12,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Scene-based spatiotemporal representation and a rainstorm disaster case study.",
@@ -1688,7 +1765,7 @@
         "version": "Transactions in GIS 29(1), e13270; online publication in 2024.",
         "license": "",
         "citation": "He et al. (2025). SceneKG: A Geo-Scene Based Spatiotemporal Knowledge Representation Framework Considering Geo-Processes. Transactions in GIS, 29(1), e13270.",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "He et al. (2025), §§3.1–3.3, Figs. 5–8 and Eqs. 11–17",
@@ -1746,7 +1823,14 @@
           ]
         ],
         "note": "Published result from Fig. 1 and §3. The paper describes the ontology construction, but does not provide a class-level ontology diagram or a defined set of ontology predicates for this result.",
-        "file": "figures/overview/cascading-disaster-causal-knowledge-graph.png"
+        "publishedFigure": {
+          "file": "figures/published/cascading-disaster-causal-knowledge-graph.webp",
+          "title": "Fig. 1 · Linked heavy-rain and flood events from Hurricane Sandy",
+          "credit": "Tian and Li (2022), GeoAI for Knowledge Graph Construction.",
+          "source": "https://arxiv.org/pdf/2211.06011#page=3",
+          "page": 3,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "A rule-based GeoAI method and an illustrative event pair.",
@@ -1764,7 +1848,7 @@
         "version": "arXiv:2211.06011v1.",
         "license": "",
         "citation": "Tian, Y., & Li, W. (2022). GeoAI for Knowledge Graph Construction: Identifying Causality Between Cascading Events to Support Environmental Resilience Research. arXiv:2211.06011 (preprint).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Tian and Li (2022), §§2.2–2.4 and Fig. 1",
@@ -1890,7 +1974,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/disaster-chain-observation-event-logic-graph.png"
+        "publishedFigure": {
+          "file": "figures/published/disaster-chain-observation-event-logic-graph.webp",
+          "title": "Fig. 2 · Main concepts and relations of the OELG ontology",
+          "credit": "Zhang et al. (2024), International Journal of Applied Earth Observation and Geoinformation.",
+          "source": "https://doi.org/10.1016/j.jag.2024.104220",
+          "page": 4,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Abstract event logic is instantiated for a disaster at a particular time and location.",
@@ -1908,7 +1999,7 @@
         "version": "",
         "license": "",
         "citation": "Yunbo Zhang, Wenjie Chen, Bingshu Huang and collaborators. An event logic graph for geographic environment observation planning in disaster chain monitoring (2024).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Zhang et al. (2024), §3.2 and Fig. 2",
@@ -1976,7 +2067,14 @@
           ]
         ],
         "note": "The direction qualifier describes change to the subject, for example an increase or a decrease. Context and provenance are shown as semantic slots.",
-        "file": "figures/overview/ecolink.png"
+        "publishedFigure": {
+          "file": "figures/published/ecolink.webp",
+          "title": "Fig. 1 · Association schema of the Ecolink Model",
+          "credit": "Alamenciak et al. (2025), TPDL.",
+          "source": "https://tim-a.ca/pdf/AlamenciakEtAl_2025b.pdf#page=5",
+          "page": 5,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "LinkML schema named the Ecolink Model (ELM); the paper describes a schema and examples.",
@@ -2035,7 +2133,7 @@
         }
       ],
       "graph": {
-        "kind": "schema",
+        "kind": "abstract",
         "topic": "A time-indexed event in the GLEAN graph",
         "edges": [
           [
@@ -2065,7 +2163,14 @@
           ]
         ],
         "note": "Logical view of the documented (s, r, o, t) edge and its attached text. The event node represents the tuple for display.",
-        "file": "figures/overview/glean-dynamic-event-knowledge-graphs.png"
+        "publishedFigure": {
+          "file": "figures/published/glean-dynamic-event-knowledge-graphs.webp",
+          "title": "Fig. 1 · Illustrative GLEAN event graph",
+          "credit": "Deng, Rangwala and Ning (2020), ACM KDD.",
+          "source": "https://yue-ning.github.io/docs/KDD20-glean.pdf#page=1",
+          "page": 1,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "The authors release model code and partial country-level ICEWS examples. Repository data links are labeled as samples.",
@@ -2115,7 +2220,7 @@
         }
       ],
       "graph": {
-        "kind": "schema",
+        "kind": "abstract",
         "topic": "Country indicators and their year of measurement",
         "edges": [
           [
@@ -2160,7 +2265,14 @@
           ]
         ],
         "note": "OWL class and property excerpt. Scalar value is the corresponding property-graph node attribute described in the paper.",
-        "file": "figures/overview/llm4geopolitics.png"
+        "publishedFigure": {
+          "file": "figures/published/llm4geopolitics.webp",
+          "title": "Fig. 2 · United States knowledge graph fragment",
+          "credit": "Mouakher et al. (2026), Expert Systems.",
+          "source": "https://doi.org/10.1111/exsy.70258",
+          "page": 6,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Knowledge graph used for retrieval in a geopolitical event forecasting framework.",
@@ -2178,7 +2290,7 @@
         "version": "Expert Systems 43(5), e70258.",
         "license": "",
         "citation": "Amira Mouakher, Nuno Morgado and Farah Ftouhi. LLM4Geopolitics: A Framework Leveraging Large Language Models for Predicting Geopolitical Events (2026).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Mouakher et al. (2026), §§3.1.2–3.1.3; Fig. 2 shows the United States example",
@@ -2247,14 +2359,13 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/formal-geographic-knowledge-graph-model.png",
-        "originalFigure": {
+        "publishedFigure": {
           "file": "figures/formal-geokg-2019-fig3.png",
-          "title": "Fig. 3 · Geographic knowledge representation model",
+          "title": "Fig. 3 · Conceptual model of the six-element GeoKG",
           "credit": "Wang et al. (2019), ISPRS International Journal of Geo-Information.",
-          "publication": "https://doi.org/10.3390/ijgi8040184",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          "source": "https://doi.org/10.3390/ijgi8040184",
+          "page": 7,
+          "license": "CC BY 4.0"
         }
       },
       "fields": {
@@ -2273,7 +2384,7 @@
         "version": "ISPRS International Journal of Geo-Information 8(4), article 184.",
         "license": "",
         "citation": "Shu Wang, Xueying Zhang, Peng Ye, Mi Du, Yanxu Lu and Haonan Xue. Geographic Knowledge Graph (GeoKG): A Formalized Geographic Knowledge Representation (2019).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Wang et al. (2019), §3.1 and Figs. 2–3; §4",
@@ -2356,7 +2467,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/geographic-evolutionary-knowledge-graph.png"
+        "publishedFigure": {
+          "file": "figures/published/geographic-evolutionary-knowledge-graph.webp",
+          "title": "Fig. 1 · Graph structure of the geographic evolutionary representation model",
+          "credit": "Zheng et al. (2022), International Journal of Geographical Information Science.",
+          "source": "https://doi.org/10.1080/13658816.2021.1962527",
+          "page": 7,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "GEKG process representation and a research database instantiated in Neo4j.",
@@ -2443,7 +2561,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/eventkg.png"
+        "publishedFigure": {
+          "file": "figures/published/eventkg.webp",
+          "title": "Fig. 1 · The EventKG schema based on SEM",
+          "credit": "Gottschalk and Demidova (2018), ESWC.",
+          "source": "https://arxiv.org/pdf/1804.04526#page=6",
+          "page": 6,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Multilingual event-centric RDF graph extending the Simple Event Model.",
@@ -2461,7 +2586,7 @@
         "version": "Statistics refer to V1.1 in the 2018 paper; newer data are available from the project.",
         "license": "",
         "citation": "L3S Research Center; Simon Gottschalk and Elena Demidova. EventKG: A Multilingual Event-Centric Temporal Knowledge Graph (2018).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Gottschalk and Demidova (2018), §4 and Figs. 1–2",
@@ -2531,7 +2656,14 @@
           ]
         ],
         "note": "Selected cruise and programme links and data properties from the GeoLink Base Ontology.",
-        "file": "figures/overview/geolink.png"
+        "publishedFigure": {
+          "file": "figures/published/geolink.webp",
+          "title": "Fig. 1 · Main patterns and links in the GeoLink ontology",
+          "credit": "Cheatham et al. (2018), Big Earth Data.",
+          "source": "https://people.geog.ucsb.edu/~jano/geolink-knowledge-graph.pdf#page=4",
+          "page": 4,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "EarthCube federated geoscience RDF graph and GeoLink modular ontology.",
@@ -2632,14 +2764,13 @@
           ]
         ],
         "note": "Core relations from Fig. 3, with selected dataset metadata fields described in the paper.",
-        "file": "figures/overview/geospatial-data-retrieval-knowledge-graph.png",
-        "originalFigure": {
+        "publishedFigure": {
           "file": "figures/gdkg-2025-fig3.png",
           "title": "Fig. 3 · GDKG ontology",
           "credit": "Li et al. (2025), International Journal of Digital Earth.",
-          "publication": "https://doi.org/10.1080/17538947.2025.2510566",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          "source": "https://doi.org/10.1080/17538947.2025.2510566",
+          "page": 9,
+          "license": "CC BY 4.0"
         }
       },
       "fields": {
@@ -2658,7 +2789,7 @@
         "version": "2025 article, graph stored in Neo4j.",
         "license": "",
         "citation": "Hao Li, Peng Yue, Haoru Wu, Baoxin Teng, Yongkun Zhao and Changfeng Liu. A Question-Answering Framework for Geospatial Data Retrieval Enhanced by a Knowledge Graph and Large Language Models (2025).",
-        "verified": "2 December 2026"
+        "verified": "3 December 2026"
       },
       "evidence": {
         "locator": "Li et al. (2025), §§3.2.1–3.2.2 and Figs. 3–4",
@@ -2894,7 +3025,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/world-historical-gazetteer.png"
+        "publishedFigure": {
+          "file": "figures/published/world-historical-gazetteer.webp",
+          "title": "Fig. 1 · Conceptual model of a Linked Places attestation",
+          "credit": "Grossner and Mostern (2021), Linked Places in World Historical Gazetteer.",
+          "source": "https://kgeographer.org/pubs/LinkedPlacesInWHG.pdf#page=2",
+          "page": 2,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "Federated historical gazetteer with a documented Linked Places interchange structure.",
@@ -3118,7 +3256,7 @@
         }
       ],
       "graph": {
-        "kind": "schema",
+        "kind": "abstract",
         "topic": "Cultural heritage records and contextual places",
         "edges": [
           [
@@ -3158,7 +3296,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/europeana-places.png"
+        "publishedFigure": {
+          "file": "figures/published/europeana-places.webp",
+          "title": "Fig. 21 · Two Europeana objects covering the same Place",
+          "credit": "Europeana Data Model Primer, version 1.0.1 (2013).",
+          "source": "https://pro.europeana.eu/page/edm-documentation",
+          "page": 30,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "The place-related part of Europeana's RDF metadata model.",
@@ -3259,7 +3404,14 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/linkedearth.png"
+        "publishedFigure": {
+          "file": "figures/published/linkedearth.webp",
+          "title": "Fig. 4 · Core Linked Earth Ontology and its extensions",
+          "credit": "Gil et al. (2017), ISWC.",
+          "source": "https://dgarijo.com/papers/linkedEarth-iswc2017.pdf#page=9",
+          "page": 9,
+          "license": ""
+        }
       },
       "fields": {
         "scope": "LinkedEarth ontology and its reuse in the LiPDverse graph.",
@@ -3519,14 +3671,13 @@
           ]
         ],
         "note": "Selected structure redrawn from the source. Unprefixed relation labels describe the source model in plain language.",
-        "file": "figures/overview/world-avatar-flood-assessment.png",
-        "originalFigure": {
+        "publishedFigure": {
           "file": "figures/ontoflood-2024-fig7.png",
           "title": "Fig. 7 · OntoFlood ontology extract",
           "credit": "Hofmeister et al. (2024), Data-Centric Engineering.",
-          "publication": "https://doi.org/10.1017/dce.2024.11",
-          "license": "CC BY 4.0",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          "source": "https://doi.org/10.1017/dce.2024.11",
+          "page": 16,
+          "license": "CC BY 4.0"
         }
       },
       "fields": {

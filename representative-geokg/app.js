@@ -168,14 +168,17 @@
 
   function diagram(graph, evidence) {
     const figure = element('figure', 'diagram diagram-' + graph.kind);
-    figure.append(element('p', 'diagram-topic', graph.topic));
-    if (graph.file) {
+    const published = graph.publishedFigure;
+    const file = published?.file || graph.file;
+    const title = published?.title || graph.topic;
+    figure.append(element('p', 'diagram-topic', title));
+    if (file) {
       const image = element('img');
-      image.alt = graph.topic + '. Open Diagram as text for the labeled relationships.';
+      image.alt = title;
       const large = element('button', 'diagram-fullsize', 'Open full-size diagram');
       large.type = 'button';
       large.disabled = true;
-      large.addEventListener('click', () => showFullSize(image, graph.topic));
+      large.addEventListener('click', () => showFullSize(image, title));
       const legend = element('ul', 'diagram-legend');
       const notation = [
         [graph.kind === 'schema' ? 'type' : 'instance', graph.kind === 'schema' ? 'Entity type' : 'Published instance'],
@@ -196,20 +199,20 @@
       notice.hidden = true;
       notice.setAttribute('role', 'status');
       const toolbar = element('div', 'diagram-toolbar');
-      toolbar.append(legend, large);
+      toolbar.append(published ? element('span', '', 'Original publication figure') : legend, large);
       const text = element('details', 'diagram-text');
       const rows = element('ul');
       for (const [subject, relation, object] of graph.edges) {
         rows.append(element('li', '', subject + ' → ' + relation + ' → ' + object.replace(/^@/, '')));
       }
-      text.append(element('summary', '', 'Diagram as text'), rows);
+      text.append(element('summary', '', published ? 'Source-based structure notes' : 'Diagram as text'), rows);
       image.addEventListener('load', () => { large.disabled = false; });
-      const inline = window.GEOKG_DIAGRAMS?.[graph.file];
+      const inline = window.GEOKG_DIAGRAMS?.[file];
       let triedFile = !inline;
       image.addEventListener('error', () => {
         if (!triedFile) {
           triedFile = true;
-          image.src = graph.file;
+          image.src = file;
           return;
         }
         viewer.hidden = true;
@@ -217,20 +220,30 @@
         large.disabled = true;
         text.open = true;
       });
-      image.src = inline || graph.file;
+      image.src = inline || file;
       figure.append(viewer, notice, toolbar, text);
     }
     const caption = element('figcaption');
-    if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
-    const locator = element('p', 'diagram-source', evidence.locator + ' · ');
-    locator.append(external('View source', evidence.url));
-    caption.append(locator);
+    if (published) {
+      const locator = element('p', 'diagram-source', published.credit + ' PDF p. ' + published.page + ' · ');
+      locator.append(external('View original publication', published.source));
+      if (published.license) locator.append(document.createTextNode(' · '),
+        external(published.license, 'https://creativecommons.org/licenses/by/4.0/'));
+      const notes = element('p', 'diagram-source', 'Structure notes · ' + evidence.locator + ' · ');
+      notes.append(external('View source', evidence.url));
+      caption.append(locator, notes);
+    } else {
+      if (graph.file) caption.append(element('p', 'diagram-source', 'Source-based overview · redrawn'));
+      if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
+      const locator = element('p', 'diagram-source', evidence.locator + ' · ');
+      locator.append(external('View source', evidence.url));
+      caption.append(locator);
+    }
     figure.append(caption);
     if (graph.originalFigure) {
       const original = graph.originalFigure;
       const disclosure = element('details', 'original-figure');
       const image = element('img');
-      image.src = original.file;
       image.alt = original.title;
       image.loading = 'lazy';
       const fullSize = element('button', 'figure-link');
@@ -239,17 +252,25 @@
       fullSize.setAttribute('aria-label', 'Open full-size figure: ' + original.title);
       fullSize.append(image);
       fullSize.addEventListener('click', () => showFullSize(image, original.title));
-      const attribution = element('p', 'figure-credit', original.credit + ' Cropped to the figure. ');
+      const attribution = element('p', 'figure-credit', original.credit + ' ');
       attribution.append(external('Publication', original.publication),
         document.createTextNode(' · '), external(original.license, original.licenseUrl));
       const notice = element('p', 'figure-credit', 'Original figure unavailable here. See the publication below.');
       notice.hidden = true;
       image.addEventListener('load', () => { fullSize.disabled = false; });
+      const inline = window.GEOKG_DIAGRAMS?.[original.file];
+      let triedFile = !inline;
       image.addEventListener('error', () => {
+        if (!triedFile) {
+          triedFile = true;
+          image.src = original.file;
+          return;
+        }
         fullSize.hidden = true;
         notice.hidden = false;
       });
-      disclosure.append(element('summary', '', 'Original figure · ' + original.title), fullSize, notice, attribution);
+      image.src = inline || original.file;
+      disclosure.append(element('summary', '', 'From the publication · ' + original.title), fullSize, notice, attribution);
       figure.append(disclosure);
     }
     return figure;
