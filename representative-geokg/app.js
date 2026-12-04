@@ -54,29 +54,35 @@
   }
 
   function quickFacts(resource, article) {
-    const facts = element('dl', 'quick-facts-list');
-    const fields = resource.fields;
-    const scale = ['nodes', 'relations', 'triples'].flatMap(key => {
-      const value = fields[key];
-      return value && !/^not applicable/i.test(value) ? [labels[key] + ': ' + value] : [];
-    });
-    const entries = [
-      ['Spatial coverage', fields.spatial],
-      ['Graph scale', scale.join(' · ')],
-      ['Entity types', fields.entityTypes],
-      ['Data sources', fields.provenance],
-      ['Temporal coverage', fields.temporal]
-    ];
-    for (const [label, value] of entries.filter(([, value]) => value).slice(0, 4)) {
-      const row = element('div');
-      row.append(element('dt', '', label), element('dd', '', value));
-      facts.append(row);
-    }
-
     const panel = element('div', 'quick-facts');
     panel.id = 'quick-facts-' + resource.id;
     panel.hidden = true;
-    panel.append(element('p', 'quick-facts-title', resource.name + ' · Quick facts'), facts);
+    const { graph } = resource;
+    const { file, title } = primaryDiagram(graph);
+    const caption = element('p', 'quick-facts-title',
+      file ? (graph.kind === 'schema' ? 'Schema' : 'Graph Abstract') : 'No diagram available');
+    const header = element('div', 'quick-facts-header');
+    header.append(caption);
+    if (resource.previewMetrics?.length) {
+      const facts = element('dl', 'quick-facts-list');
+      for (const [label, value] of resource.previewMetrics) {
+        const row = element('div');
+        row.append(element('dt', '', label), element('dd', '', value));
+        facts.append(row);
+      }
+      header.append(facts);
+    }
+    panel.append(header);
+    const image = file ? element('img') : null;
+    let thumbnail;
+    if (image) {
+      image.alt = title;
+      thumbnail = element('a', 'quick-facts-figure');
+      thumbnail.href = '#resource-' + resource.id;
+      thumbnail.setAttribute('aria-label', 'View diagram: ' + resource.name);
+      thumbnail.append(image);
+      panel.append(thumbnail);
+    }
 
     const toggle = element('button', 'quick-facts-toggle', 'Quick facts');
     toggle.type = 'button';
@@ -95,6 +101,12 @@
       if (activePreview && activePreview !== hide) activePreview();
       panel.hidden = false;
       toggle.setAttribute('aria-expanded', 'true');
+      if (image && !image.src) {
+        setDiagramSource(image, file, () => {
+          thumbnail.hidden = true;
+          caption.textContent = 'Image unavailable';
+        });
+      }
       const bounds = article.getBoundingClientRect();
       const spaceBelow = innerHeight - bounds.bottom;
       const spaceAbove = bounds.top;
@@ -167,11 +179,28 @@
     }
   }
 
+  function primaryDiagram(graph) {
+    return graph.publishedFigure || { file: graph.file, title: graph.topic };
+  }
+
+  function setDiagramSource(image, file, onError) {
+    const inline = window.GEOKG_DIAGRAMS?.[file];
+    let triedFile = !inline;
+    image.addEventListener('error', () => {
+      if (!triedFile) {
+        triedFile = true;
+        image.src = file;
+        return;
+      }
+      onError();
+    });
+    image.src = inline || file;
+  }
+
   function diagram(graph, evidence) {
     const figure = element('figure', 'diagram diagram-' + graph.kind);
     const published = graph.publishedFigure;
-    const file = published?.file || graph.file;
-    const title = published?.title || graph.topic;
+    const { file, title } = primaryDiagram(graph);
     figure.append(element('p', 'diagram-topic', title));
     if (file) {
       const image = element('img');
@@ -208,20 +237,12 @@
       }
       text.append(element('summary', '', published ? 'Source-based structure notes' : 'Diagram as text'), rows);
       image.addEventListener('load', () => { large.disabled = false; });
-      const inline = window.GEOKG_DIAGRAMS?.[file];
-      let triedFile = !inline;
-      image.addEventListener('error', () => {
-        if (!triedFile) {
-          triedFile = true;
-          image.src = file;
-          return;
-        }
+      setDiagramSource(image, file, () => {
         viewer.hidden = true;
         notice.hidden = false;
         large.disabled = true;
         text.open = true;
       });
-      image.src = inline || file;
       figure.append(viewer, notice, toolbar, text);
     }
     const caption = element('figcaption');
@@ -259,18 +280,10 @@
       const notice = element('p', 'figure-credit', 'Original figure unavailable here. See the publication below.');
       notice.hidden = true;
       image.addEventListener('load', () => { fullSize.disabled = false; });
-      const inline = window.GEOKG_DIAGRAMS?.[original.file];
-      let triedFile = !inline;
-      image.addEventListener('error', () => {
-        if (!triedFile) {
-          triedFile = true;
-          image.src = original.file;
-          return;
-        }
+      setDiagramSource(image, original.file, () => {
         fullSize.hidden = true;
         notice.hidden = false;
       });
-      image.src = inline || original.file;
       disclosure.append(element('summary', '', 'From the publication · ' + original.title), fullSize, notice, attribution);
       figure.append(disclosure);
     }

@@ -61,12 +61,15 @@ form button { justify-self: start; padding: .3rem .65rem; font-size: .8rem; }
 .resource:has(.quick-facts:not([hidden])) { z-index: 1; border-color: #9caf9e; }
 .quick-facts-toggle { padding: .15rem .45rem; color: var(--green); font-weight: 700; }
 .quick-facts-toggle[aria-expanded="true"] { background: var(--tint); }
-.quick-facts { background: var(--white); border: 1px solid #9caf9e; border-radius: 7px; padding: .85rem 1rem; margin-top: .7rem; }
-.quick-facts-title { font-size: .83rem; font-weight: 700; margin: 0 0 .4rem; }
-.quick-facts-list { margin: 0; }
-.quick-facts-list > div { display: grid; grid-template-columns: minmax(6.2rem, 28%) minmax(0, 1fr); gap: .5rem; padding: .35rem 0; border-top: 1px solid var(--line); }
-.quick-facts-list dt { font-size: .74rem; font-weight: 700; }
-.quick-facts-list dd { font-size: .77rem; margin: 0; overflow-wrap: anywhere; }
+.quick-facts { background: var(--white); border: 1px solid #9caf9e; border-radius: 7px; padding: .55rem .75rem; margin-top: .7rem; }
+.quick-facts-header, .quick-facts-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .85rem; }
+.quick-facts-header { justify-content: space-between; }
+.quick-facts-title { font-size: .8rem; font-weight: 700; margin: 0; }
+.quick-facts-list { font-size: .74rem; margin: 0; color: var(--muted); }
+.quick-facts-list > div { display: flex; align-items: baseline; gap: .3rem; }
+.quick-facts-list dd { margin: 0; color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.quick-facts-figure:not([hidden]) { display: block; margin-top: .4rem; border: 1px solid var(--line); border-radius: 4px; }
+.quick-facts-figure img { display: block; width: 100%; height: clamp(6rem, 17vh, 10rem); object-fit: contain; }
 @media (hover: hover) and (pointer: fine) {
   .quick-facts { position: absolute; inset-inline: -1px; inset-block-start: calc(100% - 1px); margin-top: 0; box-shadow: 0 10px 25px #20392f24; }
   .quick-facts.above { inset-block-start: auto; inset-block-end: calc(100% - 1px); }

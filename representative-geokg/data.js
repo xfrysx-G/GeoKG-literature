@@ -99,6 +99,12 @@ window.GEOKG = {
         "citation": "Zhu et al. (2026). The KnowWhereGraph: A Large-Scale Geo-Knowledge Graph for Interdisciplinary Knowledge Discovery and Geo-Enrichment. Transactions in GIS.",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Preprint triples",
+          ">28B"
+        ]
+      ],
       "evidence": {
         "locator": "Shimizu et al., The KnowWhereGraph Ontology, §4, Fig. 2; abstract",
         "url": "https://arxiv.org/pdf/2410.13948#page=6"
@@ -188,6 +194,12 @@ window.GEOKG = {
         "citation": "Zhu et al. (2025). Methodology, progress and challenges of geoscience knowledge graph in International Big Science Program of Deep-Time Digital Earth. Journal of Geographical Sciences, 35(5), 1132–1156.",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Spatial instances",
+          "73,382"
+        ]
+      ],
       "evidence": {
         "locator": "Zhu et al. (2025), §2.2 and Fig. 1",
         "url": "https://www.geogsci.com/EN/abstract/article/1009-637X/73547"
@@ -570,6 +582,12 @@ window.GEOKG = {
         "citation": "Bellini, Benigni, Billero, Nesi and Rauch (2015). Km4City Ontology Building vs Data Harvesting and Cleaning for Smart-city Services. arXiv:1508.01086.",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Initial triples",
+          ">81M"
+        ]
+      ],
       "evidence": {
         "locator": "Bellini et al. (2015), §II Street Guide and Fig. 2",
         "url": "https://arxiv.org/pdf/1508.01086#page=4"
@@ -760,6 +778,16 @@ window.GEOKG = {
         "citation": "Dsouza, Tempelmeier, Yu, Gottschalk and Demidova. WorldKG: A World-Scale Geographic Knowledge Graph (2021).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "V1.0 entities",
+          "113,444,975"
+        ],
+        [
+          "Triples",
+          "828,550,751"
+        ]
+      ],
       "evidence": {
         "locator": "Dsouza et al. (2021), Fig. 1 and §4.3, Listing 1",
         "url": "https://arxiv.org/pdf/2109.10036#page=4"
@@ -1227,6 +1255,12 @@ window.GEOKG = {
         "citation": "GeoNames project. GeoNames Ontology and Semantic Web documentation.",
         "verified": "2 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Names and features",
+          ">11M"
+        ]
+      ],
       "evidence": {
         "locator": "GeoNames Ontology, Feature class and object/data properties",
         "url": "https://www.geonames.org/ontology/documentation.html"
@@ -1320,6 +1354,16 @@ window.GEOKG = {
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Christophe Claramunt and Yang Xu. Towards travel recommendation interpretability: Disentangling tourist decision-making process via knowledge graph (2023).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Triples",
+          "1,114,345"
+        ],
+        [
+          "Entity types",
+          "23"
+        ]
+      ],
       "evidence": {
         "locator": "Gao et al. (2023), §3.2, Fig. 3 and Table 6",
         "url": "https://doi.org/10.1016/j.ipm.2023.103369"
@@ -1509,6 +1553,16 @@ window.GEOKG = {
         "citation": "HKUST (Guangzhou), HKUST and Alibaba Cloud; Yansong Ning, Hao Liu, Hao Wang, Zhenyu Zeng and Hui Xiong. UUKG: Unified Urban Knowledge Graph Dataset for Urban Spatiotemporal Prediction (2023).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "NYC nodes",
+          "236,287"
+        ],
+        [
+          "Chicago nodes",
+          "140,602"
+        ]
+      ],
       "evidence": {
         "locator": "Ning et al. (2023), §§2.1–2.2, Fig. 2 and Tables 1–2",
         "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=4"
@@ -1668,6 +1722,16 @@ window.GEOKG = {
         "citation": "Langxiong Gan, Beiyan Ye, Zhiqiu Huang, Yi Xu, Qiaohong Chen and Yaqing Shu. Knowledge graph construction based on ship collision accident reports to improve maritime traffic safety (2023).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Nodes",
+          "910"
+        ],
+        [
+          "Relations",
+          "1,920"
+        ]
+      ],
       "evidence": {
         "locator": "Gan et al. (2023), publisher abstract and article preview",
         "url": "https://www.sciencedirect.com/science/article/pii/S0964569123001850"
@@ -2494,6 +2558,16 @@ window.GEOKG = {
         "citation": "Kun Zheng, Ming Hui Xie, Jin Biao Zhang, Juan Xie and Shu Hao Xia. A knowledge representation model based on the geographic spatiotemporal process (2022).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Events",
+          ">60,000"
+        ],
+        [
+          "Relations",
+          ">210,000"
+        ]
+      ],
       "evidence": {
         "locator": "Zheng et al. (2022), §§3.1.1–3.2, Eqs. 2–5 and Fig. 1",
         "url": "https://doi.org/10.1080/13658816.2021.1962527"
@@ -2588,6 +2662,16 @@ window.GEOKG = {
         "citation": "L3S Research Center; Simon Gottschalk and Elena Demidova. EventKG: A Multilingual Event-Centric Temporal Knowledge Graph (2018).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "V1.1 events",
+          "690,247"
+        ],
+        [
+          "Relations",
+          "88,473,111"
+        ]
+      ],
       "evidence": {
         "locator": "Gottschalk and Demidova (2018), §4 and Figs. 1–2",
         "url": "https://arxiv.org/pdf/1804.04526#page=6"
@@ -2683,6 +2767,12 @@ window.GEOKG = {
         "citation": "EarthCube GeoLink consortium; geoscience repositories and semantic-web researchers. The GeoLink Knowledge Graph (2018).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Reported triples",
+          ">45M"
+        ]
+      ],
       "evidence": {
         "locator": "GeoLink Cruises, GBO schema in Fig. 1 and example RDF statements",
         "url": "https://people.cs.ksu.edu/~hitzler/pub2/2020-CIKM-GeoLink.pdf#page=5"
@@ -2791,6 +2881,16 @@ window.GEOKG = {
         "citation": "Hao Li, Peng Yue, Haoru Wu, Baoxin Teng, Yongkun Zhao and Changfeng Liu. A Question-Answering Framework for Geospatial Data Retrieval Enhanced by a Knowledge Graph and Large Language Models (2025).",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Nodes",
+          "14,830"
+        ],
+        [
+          "Relations",
+          "20,998"
+        ]
+      ],
       "evidence": {
         "locator": "Li et al. (2025), §§3.2.1–3.2.2 and Figs. 3–4",
         "url": "https://www.tandfonline.com/doi/full/10.1080/17538947.2025.2510566"
@@ -2949,6 +3049,12 @@ window.GEOKG = {
         "citation": "British Oceanographic Data Centre and SeaVoX. SeaVoX Gazetteer documentation.",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Water regions",
+          ">220"
+        ]
+      ],
       "evidence": {
         "locator": "BODC SeaVoX and NERC Vocabulary Server C19 SKOS collection",
         "url": "https://vocab.nerc.ac.uk/collection/C19/current/"
@@ -3698,6 +3804,12 @@ window.GEOKG = {
         "citation": "Hofmeister et al. (2024). Semantic agent framework for automated flood assessment using dynamic knowledge graphs. Data-Centric Engineering, 5, e14.",
         "verified": "3 December 2026"
       },
+      "previewMetrics": [
+        [
+          "Demo triples",
+          "≈10.5M"
+        ]
+      ],
       "evidence": {
         "locator": "Hofmeister et al. (2024), §3.2.3 and Fig. 7",
         "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/EADB36A4E444380428F12C3F06D365D9/S263267362400011Xa.pdf/semantic-agent-framework-for-automated-flood-assessment-using-dynamic-knowledge-graphs.pdf#page=16"
