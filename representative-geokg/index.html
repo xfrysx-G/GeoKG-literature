@@ -7,7 +7,7 @@
   <title>GeoKG Resource Atlas</title>
   <link rel="stylesheet" href="resources.css?v=20261203-5">
   <script src="data.js?v=20261203-5" defer></script>
-  <script src="app.js?v=20261203-5" defer></script>
+  <script src="app.js?v=20261204-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Skip to catalogue</a>
@@ -33,12 +33,7 @@
           </div>
           <fieldset>
             <legend>Knowledge organization</legend>
-            <select aria-label="Knowledge organization" id="focus">
-              <option value="">All types</option>
-              <option value="Fact-oriented">Fact-oriented GeoKGs</option>
-              <option value="Scene-oriented">Scene-oriented GeoKGs</option>
-              <option value="Process-oriented">Process-oriented GeoKGs</option>
-            </select>
+            <div id="focus"></div>
           </fieldset>
           <fieldset>
             <legend>Application domains</legend>

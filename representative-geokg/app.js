@@ -2,6 +2,7 @@
   'use strict';
   const { resources, references, domains, availability } = window.GEOKG;
   const kinds = ['Research works', 'Data products & platforms'];
+  const organizationTypes = ['Fact-oriented', 'Scene-oriented', 'Process-oriented'];
   const labels = {
     scope: 'Evidence scope', nodes: 'Entities / Nodes', relations: 'Relations / Edges',
     triples: 'Triples (RDF)', entityTypes: 'Entity Types', relationTypes: 'Relation Types',
@@ -29,7 +30,7 @@
     return anchor;
   }
 
-  function checkboxes(id, values, count) {
+  function checkboxes(id, values, count, labelFor = value => value) {
     $(id).append(...values.map(value => {
       const label = element('label', 'option');
       const input = element('input');
@@ -38,7 +39,7 @@
       input.value = value;
       const tally = element('span', 'tally', String(count(value)));
       tally.setAttribute('aria-hidden', 'true');
-      label.append(input, element('span', '', value), tally);
+      label.append(input, element('span', '', labelFor(value)), tally);
       return label;
     }));
   }
@@ -136,16 +137,16 @@
   function render() {
     if (activePreview) activePreview();
     const data = new FormData($('filters'));
+    const selectedFocus = data.getAll('focus');
     const selectedDomains = data.getAll('domains');
     const selectedModes = data.getAll('availability');
     const query = $('query').value.trim().toLowerCase();
-    const focus = $('focus').value;
     const matches = resources.filter(resource => {
       const searchable = [resource.name, resource.team, resource.summary,
         resource.research.title, resource.graph.topic, resource.evidence.locator,
         ...resource.domains, ...Object.values(resource.fields)].join(' ').toLowerCase();
       return (currentKind === 'all' || resource.kind === currentKind)
-        && (!focus || resource.focus === focus)
+        && (!selectedFocus.length || selectedFocus.includes(resource.focus))
         && (!selectedDomains.length || selectedDomains.some(domain => resource.domains.includes(domain)))
         && (!selectedModes.length || resource.access.some(item => selectedModes.includes(item.type)))
         && query.split(/\s+/).every(term => searchable.includes(term));
@@ -391,6 +392,8 @@
     render();
   }
 
+  checkboxes('focus', organizationTypes, value => resources.filter(r => r.focus === value).length,
+    value => value + ' GeoKGs');
   checkboxes('domains', domains, value => resources.filter(r => r.domains.includes(value)).length);
   checkboxes('availability', availability, value => resources.filter(r => r.access.some(a => a.type === value)).length);
   for (const [label, count] of [['resources', resources.length],
