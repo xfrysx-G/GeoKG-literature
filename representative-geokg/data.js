@@ -99,6 +99,10 @@ window.GEOKG = {
         "citation": "Zhu et al. (2026). The KnowWhereGraph: A Large-Scale Geo-Knowledge Graph for Interdisciplinary Knowledge Discovery and Geo-Enrichment. Transactions in GIS.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Varies by layer",
+        "source": "U.S. environmental and societal datasets"
+      },
       "previewMetrics": [
         [
           "Preprint triples",
@@ -193,6 +197,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Zhu et al. (2025). Methodology, progress and challenges of geoscience knowledge graph in International Big Science Program of Deep-Time Digital Earth. Journal of Geographical Sciences, 35(5), 1132–1156.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Varies by collection",
+        "source": "Curated DDE geoscience data"
       },
       "previewMetrics": [
         [
@@ -307,6 +315,10 @@ window.GEOKG = {
         "citation": "Akroyd, Mosbach, Bhave and Kraft (2021). Universal Digital Twin: A Dynamic Knowledge Graph. Data-Centric Engineering, 2, e14.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Singapore and UK demos",
+        "source": "Operational data and model outputs"
+      },
       "evidence": {
         "locator": "Hofmeister et al. (2024), §3.2.4 and Figs. 8–9",
         "url": "https://doi.org/10.1017/dce.2024.11"
@@ -394,6 +406,10 @@ window.GEOKG = {
         "citation": "Internet of Water Coalition, USGS and partners. Geoconnex knowledge graph access documentation.",
         "verified": "2 December 2026"
       },
+      "previewContext": {
+        "coverage": "North America",
+        "source": "Contributed water data"
+      },
       "evidence": {
         "locator": "Geoconnex JSON-LD primer, Features and Datasets",
         "url": "https://docs.geoconnex.us/reference/data-formats/jsonld/primer/feature/"
@@ -476,6 +492,10 @@ window.GEOKG = {
         "license": "",
         "citation": "UNESCO-IOC International Oceanographic Data and Information Exchange. ODIS architecture and implementation.",
         "verified": "2 December 2026"
+      },
+      "previewContext": {
+        "coverage": "International",
+        "source": "Partner JSON-LD metadata"
       },
       "evidence": {
         "locator": "ODIS Core 2b: Datasets, schema.org JSON-LD pattern",
@@ -582,6 +602,10 @@ window.GEOKG = {
         "citation": "Bellini, Benigni, Billero, Nesi and Rauch (2015). Km4City Ontology Building vs Data Harvesting and Cleaning for Smart-city Services. arXiv:1508.01086.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Florence and Tuscany",
+        "source": "Road, transit and service data"
+      },
       "previewMetrics": [
         [
           "Initial triples",
@@ -683,6 +707,10 @@ window.GEOKG = {
         "citation": "University of Athens; Nikos Karalis, Georgios Mandilaras, Manolis Koubarakis. Extending the YAGO2 knowledge graph with precise geospatial knowledge (2019).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Global, plus national datasets",
+        "source": "YAGO2, GADM and OSM"
+      },
       "evidence": {
         "locator": "Karalis et al. (2019), Fig. 2 and the Lamia triples, §§4–6",
         "url": "https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf#page=14"
@@ -778,6 +806,10 @@ window.GEOKG = {
         "citation": "Dsouza, Tempelmeier, Yu, Gottschalk and Demidova. WorldKG: A World-Scale Geographic Knowledge Graph (2021).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "188 countries in V1.0",
+        "source": "OpenStreetMap"
+      },
       "previewMetrics": [
         [
           "V1.0 entities",
@@ -845,6 +877,10 @@ window.GEOKG = {
         "license": "MIT license for the authors’ GitHub repository. Consult the applicable terms for upstream encyclopedia material.",
         "citation": "Li, W., Ma, X., Wang, X., Wu, L., Salati, S., & Xie, Z. (2024). A hybrid knowledge graph for efficient exploration of lithostratigraphic information in open text data. Applied Computing and Geosciences, 22, 100164. doi:10.1016/j.acags.2024.100164.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "China",
+        "source": "Geological dictionaries and Baidu Encyclopedia"
       },
       "graph": {
         "kind": "schema",
@@ -966,9 +1002,9 @@ window.GEOKG = {
       },
       "fields": {
         "scope": "Historical OpenStreetMap-derived RDF releases and documented regional services.",
-        "nodes": "",
+        "nodes": "6,251,067 nodes and 7,132,373 ways in the 6 April 2011 static dump (Table 5).",
         "relations": "",
-        "triples": "",
+        "triples": "The 2011 release described in §8 reports about 65 million node triples and 66 million way triples.",
         "relationCounts": "",
         "studyData": "",
         "entityTypes": "OSM nodes and ways, tag-derived classes and external geographic resources.",
@@ -980,8 +1016,22 @@ window.GEOKG = {
         "version": "2012 paper; service access and release contents vary.",
         "license": "ODbL for the OSM-derived data. The project lists map icons used by the SPARQL services separately under CC0.",
         "citation": "Leipzig AKSW; Stadler, Lehmann, Höffner and Auer. LinkedGeoData: A Core for a Web of Spatial Open Data (2012).",
-        "verified": "3 December 2026"
+        "verified": "4 December 2026"
       },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "OpenStreetMap"
+      },
+      "previewMetrics": [
+        [
+          "2011 nodes",
+          "6.25M"
+        ],
+        [
+          "Ways",
+          "7.13M"
+        ]
+      ],
       "evidence": {
         "locator": "Stadler et al. (2012), §5.1 and Listing 3",
         "url": "https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf#page=7"
@@ -1064,6 +1114,10 @@ window.GEOKG = {
         "license": "CC0 for Wikidata structured data.",
         "citation": "Wikimedia community; Denny Vrandečić and Markus Krötzsch. Wikidata: A Free Collaborative Knowledgebase (2014).",
         "verified": "2 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "Community edits and imports"
       },
       "evidence": {
         "locator": "Wikidata Data Model and geographic properties P31, P131 and P625",
@@ -1162,6 +1216,10 @@ window.GEOKG = {
         "citation": "DBpedia community; Lehmann, Auer, Bizer and collaborators. DBpedia: A Large-Scale, Multilingual Knowledge Base Extracted from Wikipedia (2015).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "Wikipedia infoboxes"
+      },
       "evidence": {
         "locator": "DBpedia Ontology: Place and Country; Lehmann et al. (2015)",
         "url": "https://dbpedia.org/ontology/Place"
@@ -1254,6 +1312,10 @@ window.GEOKG = {
         "license": "Creative Commons Attribution 4.0 for the GeoNames data export.",
         "citation": "GeoNames project. GeoNames Ontology and Semantic Web documentation.",
         "verified": "2 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "GeoNames imports and community edits"
       },
       "previewMetrics": [
         [
@@ -1354,6 +1416,10 @@ window.GEOKG = {
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Christophe Claramunt and Yang Xu. Towards travel recommendation interpretability: Disentangling tourist decision-making process via knowledge graph (2023).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "340 Chinese cities",
+        "source": "Travel data and MaFengWo ratings"
+      },
       "previewMetrics": [
         [
           "Triples",
@@ -1451,6 +1517,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Jialiang Gao, Peng Peng, Feng Lu, Shu Wang, Xiaogang Xie and Christophe Claramunt. Knowledge-driven spatial competitive intelligence for tourism (2024).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Beijing and Shanghai",
+        "source": "Attraction data and MaFengWo"
       },
       "evidence": {
         "locator": "Gao et al. (2024), §3.3 and Fig. 2",
@@ -1552,6 +1622,10 @@ window.GEOKG = {
         "license": "",
         "citation": "HKUST (Guangzhou), HKUST and Alibaba Cloud; Yansong Ning, Hao Liu, Hao Wang, Zhenyu Zeng and Hui Xiong. UUKG: Unified Urban Knowledge Graph Dataset for Urban Spatiotemporal Prediction (2023).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "New York City and Chicago",
+        "source": "City governments and OpenStreetMap"
       },
       "previewMetrics": [
         [
@@ -1669,6 +1743,10 @@ window.GEOKG = {
         "citation": "Y. Li, X. Liu, Z. Wang, Q. Mei, W. Xie, Y. Yang and P. Wang. Construction of a large-scale maritime element semantic schema based on knowledge graph models for unmanned automated decision-making (2024).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Tianjin Port case",
+        "source": "AIS and port records"
+      },
       "evidence": {
         "locator": "Li et al. (2024), §3.3 and Tables 2–3",
         "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full"
@@ -1721,6 +1799,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Langxiong Gan, Beiyan Ye, Zhiqiu Huang, Yi Xu, Qiaohong Chen and Yaqing Shu. Knowledge graph construction based on ship collision accident reports to improve maritime traffic safety (2023).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "China MSA cases",
+        "source": "241 collision reports"
       },
       "previewMetrics": [
         [
@@ -1831,6 +1913,10 @@ window.GEOKG = {
         "citation": "He et al. (2025). SceneKG: A Geo-Scene Based Spatiotemporal Knowledge Representation Framework Considering Geo-Processes. Transactions in GIS, 29(1), e13270.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Beijing case",
+        "source": "Weather stations and event reports"
+      },
       "evidence": {
         "locator": "He et al. (2025), §§3.1–3.3, Figs. 5–8 and Eqs. 11–17",
         "url": "https://doi.org/10.1111/tgis.13270"
@@ -1914,6 +2000,10 @@ window.GEOKG = {
         "citation": "Tian, Y., & Li, W. (2022). GeoAI for Knowledge Graph Construction: Identifying Causality Between Cascading Events to Support Environmental Resilience Research. arXiv:2211.06011 (preprint).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "United States",
+        "source": "National Weather Service storm reports"
+      },
       "evidence": {
         "locator": "Tian and Li (2022), §§2.2–2.4 and Fig. 1",
         "url": "https://arxiv.org/pdf/2211.06011#page=3"
@@ -1966,6 +2056,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Xuexi Yang, Qian Xu, Qinghao Liu, Xin Hu and collaborators. Towards Intelligent Landslide Susceptibility Evaluation: Knowledge Extraction and Rule Mining (2025).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Yunnan case",
+        "source": "Literature and spatiotemporal data"
       },
       "evidence": {
         "locator": "Yang et al. (2025), publisher abstract and article preview",
@@ -2065,6 +2159,10 @@ window.GEOKG = {
         "citation": "Yunbo Zhang, Wenjie Chen, Bingshu Huang and collaborators. An event logic graph for geographic environment observation planning in disaster chain monitoring (2024).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Two cases in China",
+        "source": "Disaster knowledge and sensor data"
+      },
       "evidence": {
         "locator": "Zhang et al. (2024), §3.2 and Fig. 2",
         "url": "https://doi.org/10.1016/j.jag.2024.104220"
@@ -2157,6 +2255,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Tim Alamenciak, C. A. Arnillas, H. Caufield and collaborators. EcoLink: Towards a Knowledge Graph Schema for Complex Environmental Systems (2025).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Varies by evidence source",
+        "source": "Environmental publications"
       },
       "evidence": {
         "locator": "Alamenciak et al. (2025), §§2 and 4.1, Figs. 1–2",
@@ -2253,6 +2355,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Deng, S., Rangwala, H., & Ning, Y. (2020). Dynamic knowledge graph based multi-event forecasting. Proceedings of KDD 2020, 1585–1595. doi:10.1145/3394486.3403209.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Five countries evaluated",
+        "source": "ICEWS events and text"
       },
       "evidence": {
         "locator": "Deng et al. (2020), §3 and Fig. 1",
@@ -2356,6 +2462,10 @@ window.GEOKG = {
         "citation": "Amira Mouakher, Nuno Morgado and Farah Ftouhi. LLM4Geopolitics: A Framework Leveraging Large Language Models for Predicting Geopolitical Events (2026).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Country-level",
+        "source": "GDELT and socioeconomic indicators"
+      },
       "evidence": {
         "locator": "Mouakher et al. (2026), §§3.1.2–3.1.3; Fig. 2 shows the United States example",
         "url": "https://doi.org/10.1111/exsy.70258"
@@ -2449,6 +2559,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Shu Wang, Xueying Zhang, Peng Ye, Mi Du, Yanxu Lu and Haonan Xue. Geographic Knowledge Graph (GeoKG): A Formalized Geographic Knowledge Representation (2019).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Nanjing case",
+        "source": "Historical administrative records"
       },
       "evidence": {
         "locator": "Wang et al. (2019), §3.1 and Figs. 2–3; §4",
@@ -2558,6 +2672,10 @@ window.GEOKG = {
         "citation": "Kun Zheng, Ming Hui Xie, Jin Biao Zhang, Juan Xie and Shu Hao Xia. A knowledge representation model based on the geographic spatiotemporal process (2022).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Asia, Africa and Australia examples",
+        "source": "Curated geographic process knowledge"
+      },
       "previewMetrics": [
         [
           "Events",
@@ -2661,6 +2779,10 @@ window.GEOKG = {
         "license": "",
         "citation": "L3S Research Center; Simon Gottschalk and Elena Demidova. EventKG: A Multilingual Event-Centric Temporal Knowledge Graph (2018).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "Wikidata, DBpedia, YAGO and Wikipedia"
       },
       "previewMetrics": [
         [
@@ -2766,6 +2888,10 @@ window.GEOKG = {
         "license": "The data article identifies the archived snapshot as Creative Commons–licensed. Refer to the archive for the terms.",
         "citation": "EarthCube GeoLink consortium; geoscience repositories and semantic-web researchers. The GeoLink Knowledge Graph (2018).",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global marine geoscience records",
+        "source": "9 partner repositories"
       },
       "previewMetrics": [
         [
@@ -2881,6 +3007,10 @@ window.GEOKG = {
         "citation": "Hao Li, Peng Yue, Haoru Wu, Baoxin Teng, Yongkun Zhao and Changfeng Liu. A Question-Answering Framework for Geospatial Data Retrieval Enhanced by a Knowledge Graph and Large Language Models (2025).",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Varies by dataset",
+        "source": "Dataset metadata and research abstracts"
+      },
       "previewMetrics": [
         [
           "Nodes",
@@ -2977,6 +3107,10 @@ window.GEOKG = {
         "citation": "Getty Research Institute (2023). Getty Vocabularies and Linked Open Data.",
         "verified": "2 December 2026"
       },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "Getty and institutional contributors"
+      },
       "evidence": {
         "locator": "Getty, TGN leaflet and Getty Vocabularies and Linked Open Data",
         "url": "https://www.getty.edu/research/tools/vocabularies/Linked_Data_Getty_Vocabularies.pdf"
@@ -3048,6 +3182,10 @@ window.GEOKG = {
         "license": "",
         "citation": "British Oceanographic Data Centre and SeaVoX. SeaVoX Gazetteer documentation.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global water bodies",
+        "source": "SeaVoX vocabulary maintained by BODC"
       },
       "previewMetrics": [
         [
@@ -3157,6 +3295,10 @@ window.GEOKG = {
         "license": "See the license of each contributed dataset.",
         "citation": "World History Center, University of Pittsburgh. World Historical Gazetteer documentation.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global, by collection",
+        "source": "Contributed gazetteers and datasets"
       },
       "evidence": {
         "locator": "Grossner and Mostern (2021), Figs. 1–2; WHG Entity API, Linked Places format",
@@ -3268,6 +3410,10 @@ window.GEOKG = {
         "citation": "Pleiades Contributors (2025). Pleiades Datasets 4.1. Zenodo. doi:10.5281/zenodo.15540082. Cite the individual place record and access date when using live data.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Ancient world",
+        "source": "Barrington Atlas and scholarship"
+      },
       "evidence": {
         "locator": "Pleiades Data Model and editorial guidelines for name resources",
         "url": "https://pleiades.stoa.org/help/pleiades-data-model"
@@ -3325,6 +3471,10 @@ window.GEOKG = {
         "license": "GDELT Terms of Use permit reuse and redistribution with citation and a link to the project.",
         "citation": "The GDELT Project. GDELT Global Knowledge Graph Codebook v2.1.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global media coverage",
+        "source": "GDELT news corpus"
       },
       "evidence": {
         "locator": "GDELT Global Knowledge Graph Data Format Codebook v2.1",
@@ -3428,6 +3578,10 @@ window.GEOKG = {
         "license": "Europeana metadata are made available under CC0; digital-object rights are provided separately.",
         "citation": "Europeana Foundation and cultural heritage institutions. Europeana Data Model specification.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Places worldwide",
+        "source": "European heritage institutions"
       },
       "evidence": {
         "locator": "EDM Primer, §§4–5; Europeana Entity API, Place properties",
@@ -3537,6 +3691,10 @@ window.GEOKG = {
         "citation": "Gil et al. (2017). A Controlled Crowdsourcing Approach for Practical Ontology Extensions and Metadata Annotations. International Semantic Web Conference.",
         "verified": "3 December 2026"
       },
+      "previewContext": {
+        "coverage": "Global, by contribution",
+        "source": "LiPD paleoclimate records"
+      },
       "evidence": {
         "locator": "LinkedEarth PyLiPD tutorials, Dataset, Location and measurement tables",
         "url": "https://linked.earth/pylipdTutorials/notebooks/L3_a_dataset_class.html"
@@ -3608,6 +3766,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Institut national de l’information géographique et forestière (IGN). Ontology of IGN administrative units.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "France and covered overseas units",
+        "source": "IGN administrative data"
       },
       "evidence": {
         "locator": "IGN, Ontology of administrative units, 12 February 2019 documentation",
@@ -3694,6 +3856,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Library of Congress. LC Linked Data Service.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "Global",
+        "source": "Library of Congress name authorities"
       },
       "evidence": {
         "locator": "Library of Congress MADS/RDF Primer, §2.2.2, HierarchicalGeographic",
@@ -3803,6 +3969,10 @@ window.GEOKG = {
         "license": "",
         "citation": "Hofmeister et al. (2024). Semantic agent framework for automated flood assessment using dynamic knowledge graphs. Data-Centric Engineering, 5, e14.",
         "verified": "3 December 2026"
+      },
+      "previewContext": {
+        "coverage": "England",
+        "source": "Flood monitoring and building records"
       },
       "previewMetrics": [
         [

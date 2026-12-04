@@ -61,8 +61,13 @@
     const { file, title } = primaryDiagram(graph);
     const caption = element('p', 'quick-facts-title',
       file ? (graph.kind === 'schema' ? 'Schema' : 'Graph Abstract') : 'No diagram available');
+    const heading = element('div', 'quick-facts-heading');
+    heading.append(caption);
+    const origin = file ? element('span', 'quick-facts-origin',
+      graph.publishedFigure ? 'Source figure' : 'Redrawn') : null;
+    if (origin) heading.append(origin);
     const header = element('div', 'quick-facts-header');
-    header.append(caption);
+    header.append(heading);
     if (resource.previewMetrics?.length) {
       const facts = element('dl', 'quick-facts-list');
       for (const [label, value] of resource.previewMetrics) {
@@ -73,6 +78,15 @@
       header.append(facts);
     }
     panel.append(header);
+    if (resource.previewContext) {
+      const context = element('dl', 'quick-facts-context');
+      for (const [key, label] of [['coverage', 'Coverage'], ['source', 'Source']]) {
+        const row = element('div');
+        row.append(element('dt', '', label), element('dd', '', resource.previewContext[key]));
+        context.append(row);
+      }
+      panel.append(context);
+    }
     const image = file ? element('img') : null;
     let thumbnail;
     if (image) {
@@ -105,6 +119,7 @@
         setDiagramSource(image, file, () => {
           thumbnail.hidden = true;
           caption.textContent = 'Image unavailable';
+          origin.hidden = true;
         });
       }
       const bounds = article.getBoundingClientRect();
