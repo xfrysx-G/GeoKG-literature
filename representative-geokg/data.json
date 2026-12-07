@@ -2641,7 +2641,7 @@
         "studyData": "",
         "entityTypes": "Vessels and vessel types, voyages or trajectory records, port areas and berths.",
         "relationTypes": "Ship activity in port, vessel–berth interactions and vessel descriptors.",
-        "spatial": "Tianjin Port is the reference area for the vessel entry, departure and berth experiments.",
+        "spatial": "Tianjin Port AIS records, and berth statistics from Shanghai Port and surrounding port areas.",
         "temporal": "",
         "provenance": "AIS trajectories and vessel information, port entry/exit observations and berth statistics.",
         "frequency": "",
@@ -2651,32 +2651,61 @@
         "verified": "2026-12-07"
       },
       "previewContext": {
-        "coverage": "Tianjin Port case",
-        "source": "AIS and port records"
+        "coverage": "Tianjin and Shanghai port cases",
+        "source": "AIS and berth records"
       },
+      "previewMetrics": [
+        [
+          "Tianjin triplets",
+          "21,374"
+        ],
+        [
+          "Shanghai triplets",
+          "12,885"
+        ]
+      ],
       "evidence": {
         "locator": "Li et al. (2024), Table 3",
         "url": "https://doi.org/10.3389/fmars.2024.1390931"
       },
       "profile": {
-        "release": "Tianjin Port case study · 2024",
+        "release": "Tianjin and Shanghai case study · 2024",
         "reviewed": "2026-12-07",
         "coverage": [
-          "Tianjin Port case"
+          "Tianjin and Shanghai port cases"
         ],
         "dataSources": [
-          "AIS and port records"
+          "AIS and berth records"
         ],
-        "temporalCoverage": [],
+        "temporalCoverage": [
+          "Tianjin AIS: 2022-01 to 2022-05",
+          "Shanghai berth data: 2021"
+        ],
         "updates": [],
         "measurements": [
           {
-            "url": "https://doi.org/10.3389/fmars.2024.1390931",
+            "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full",
             "metric": "Vessel entry/exit records",
             "value": 45648,
             "basis": "Study sample",
-            "scope": "Tianjin Port data",
-            "locator": "§4, vessel entry/exit data"
+            "scope": "Tianjin Port AIS, 2022-01 to 2022-05",
+            "locator": "§3.2, Dataset"
+          },
+          {
+            "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full",
+            "metric": "Constructed triplets",
+            "value": 21374,
+            "basis": "Study sample",
+            "scope": "Tianjin Port AIS, 2022-01 to 2022-05",
+            "locator": "§3.2, Dataset"
+          },
+          {
+            "url": "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full",
+            "metric": "Constructed triplets",
+            "value": 12885,
+            "basis": "Study sample",
+            "scope": "Shanghai Port and surrounding berth areas, 2021",
+            "locator": "§3.2, Dataset"
           }
         ],
         "classes": [
@@ -4857,8 +4886,8 @@
         "temporal": "",
         "provenance": "SeaVoX governance and BODC-maintained vocabulary published through NERC Vocabulary Server.",
         "frequency": "",
-        "version": "NVS collection C19, current terms.",
-        "license": "",
+        "version": "NVS C19 v27, modified 2026-07-07.",
+        "license": "CC BY 4.0 for the NVS C19 vocabulary.",
         "citation": "British Oceanographic Data Centre and SeaVoX. SeaVoX Gazetteer documentation.",
         "verified": "2026-12-07"
       },
@@ -4877,7 +4906,7 @@
         "url": "https://vocab.nerc.ac.uk/collection/C19/current/"
       },
       "profile": {
-        "release": "NVS C19",
+        "release": "NVS C19 v27 · 2026-07-07",
         "reviewed": "2026-12-07",
         "coverage": [
           "Global water bodies"
@@ -4889,12 +4918,12 @@
         "updates": [],
         "measurements": [
           {
-            "url": "https://www.bodc.ac.uk/resources/vocabularies/sea_vox/",
+            "url": "https://www.bodc.ac.uk/resources/vocabularies/seavox/",
             "metric": "Named water regions",
             "value": 220,
             "basis": "Coverage reference",
-            "scope": "SeaVoX register",
-            "locator": "Vocabulary description",
+            "scope": "BODC gazetteer description",
+            "locator": "SeaVoX Salt and Fresh Water Body Gazetteer",
             "qualifier": ">"
           }
         ],
@@ -4906,7 +4935,13 @@
           "skos:member",
           "skos:prefLabel",
           "skos:broader"
-        ]
+        ],
+        "dataTerms": {
+          "labels": [
+            "CC BY 4.0 · NVS C19 vocabulary"
+          ],
+          "url": "https://vocab.nerc.ac.uk/collection/C19/current/"
+        }
       }
     },
     {

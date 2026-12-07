@@ -33,7 +33,9 @@ UUKG,Nodes,236287,,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/
 UUKG,Graph triples,930240,,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
 UUKG,Nodes,140602,,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
 UUKG,Graph triples,564400,,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
-Maritime element knowledge graph,Vessel entry/exit records,45648,,Study sample,Tianjin Port data,"§4, vessel entry/exit data",https://doi.org/10.3389/fmars.2024.1390931
+Maritime element knowledge graph,Vessel entry/exit records,45648,,Study sample,"Tianjin Port AIS, 2022-01 to 2022-05","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
+Maritime element knowledge graph,Constructed triplets,21374,,Study sample,"Tianjin Port AIS, 2022-01 to 2022-05","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
+Maritime element knowledge graph,Constructed triplets,12885,,Study sample,"Shanghai Port and surrounding berth areas, 2021","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
 Ship-collision accident knowledge graph,Nodes,910,,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
 Ship-collision accident knowledge graph,Edges,1920,,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
 Ship-collision accident knowledge graph,Investigation reports,241,,Study sample,"CMSA, 2018–2021",Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
@@ -64,7 +66,7 @@ Geospatial data retrieval knowledge graph,Nodes,14830,,Graph snapshot,"GDKG, pub
 Geospatial data retrieval knowledge graph,Edges,20998,,Graph snapshot,"GDKG, published experiment",GDKG construction,https://doi.org/10.1080/17538947.2025.2510566
 Getty Thesaurus of Geographic Names,Records,2517700,,Graph snapshot,"Getty leaflet, 2016",Publication snapshot,https://www.getty.edu/research/tools/vocabularies/vocab_tgn_flier.pdf
 Getty Thesaurus of Geographic Names,Names,4063290,,Graph snapshot,"Getty leaflet, 2016",Publication snapshot,https://www.getty.edu/research/tools/vocabularies/vocab_tgn_flier.pdf
-SeaVoX Water Body Gazetteer,Named water regions,220,>,Coverage reference,SeaVoX register,Vocabulary description,https://www.bodc.ac.uk/resources/vocabularies/sea_vox/
+SeaVoX Water Body Gazetteer,Named water regions,220,>,Coverage reference,BODC gazetteer description,SeaVoX Salt and Fresh Water Body Gazetteer,https://www.bodc.ac.uk/resources/vocabularies/seavox/
 World Historical Gazetteer,Distinct indexed places,47000000,≈,Coverage reference,"WHG reconciliation index, May 2026",Project index report,https://blog.whgazetteer.org/2026/05/27/whats-new-in-the-whg-index/
 World Historical Gazetteer,Indexed toponyms,67000000,≈,Coverage reference,"WHG reconciliation index, May 2026",Project index report,https://blog.whgazetteer.org/2026/05/27/whats-new-in-the-whg-index/
 Pleiades Ancient Places Gazetteer,Barrington Atlas-derived place resources,34084,,Coverage reference,Barrington Atlas subset,"Project conference paper, 2026",https://pleiades.stoa.org/docs/papers-and-presentations/conference-paper-catching-up-with-the-daughters-of-atlas-2026-1
