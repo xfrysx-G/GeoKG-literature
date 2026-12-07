@@ -1,0 +1,76 @@
+﻿resource,metric,value,qualifier,basis,scope,locator,url
+KnowWhereGraph,RDF triples,28000000000,>,Graph snapshot,Ontology paper snapshot,Abstract,https://doi.org/10.1016/j.websem.2024.100842
+DDE Geoscience Knowledge Graph,Instances,73382,,Component,"Spatial Ontology, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience Knowledge Graph,Concepts,38,,Component,"Spatial Ontology, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience Knowledge Graph,Relationships,51,,Component,"Spatial Ontology, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience Knowledge Graph,RDF triples,150000000,,Component,"Geoscience Academic KG, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience Knowledge Graph,Object-property types,19,,Component,"Geoscience Academic KG, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+The World Avatar,Demonstrated use cases,4,,Study sample,"Akroyd et al., 2021",§§3.4.1–3.4.4,https://doi.org/10.1017/dce.2021.10
+Geoconnex,Feature collections,20,,Coverage reference,"Reference Feature Service, 2026-12-07",Count of listed collections,https://reference.geoconnex.us/collections
+Ocean Data Information System,Searchable metadata records,130000,>,Coverage reference,Ocean InfoHub global search hub,IOC/IODE project summary,https://www.fust.iode.org/en/oih
+Km4City / Snap4City,RDF triples,81000000,>,Graph snapshot,"Initial repository, 2015",Repository size,https://arxiv.org/abs/1508.01086
+YAGO2geo,Polygons,640000,≈,Component,"YAGO2geo extension, 2019",§1,https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf
+YAGO2geo,Lines,137000,≈,Component,"YAGO2geo extension, 2019",§1,https://cgi.di.uoa.gr/~koubarak/publications/2019/yago2geo_iswc2019.pdf
+WorldKG,Entities,113444975,,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,RDF triples,828550751,,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,Top-level classes,33,,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,Properties,1820,,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
+Stratigraphic Knowledge Graph (StraKG),Model layers,2,,Model specification,StraKG archive,Archive description,https://zenodo.org/records/7570272
+Stratigraphic Knowledge Graph (StraKG),Evaluation experiments,3,,Study sample,2024 evaluation,Abstract,https://www.sciencedirect.com/science/article/pii/S2590197424000119
+LinkedGeoData,OSM nodes,6251067,,Graph snapshot,"Static dump, 2011-04-06",Table 5,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf#page=14
+LinkedGeoData,OSM ways,7132373,,Graph snapshot,"Static dump, 2011-04-06",Table 5,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf#page=14
+Wikidata geographic knowledge,Geographic entities,8621059,,Coverage reference,"Wikidata geographic subset, 2021 comparison","WorldKG, Table 5",https://arxiv.org/pdf/2109.10036#page=7
+DBpedia geographic knowledge,Places,840000,≈,Graph snapshot,English DBpedia 2016-10,Release statistics,https://downloads.dbpedia.org/wiki-archive/dbpedia-version-2016-10.html
+DBpedia geographic knowledge,Resources with coordinates,1900000,≈,Graph snapshot,English DBpedia 2016-10,Release statistics,https://downloads.dbpedia.org/wiki-archive/dbpedia-version-2016-10.html
+GeoNames Linked Data,Geographical features,11000000,>,Coverage reference,Ontology documentation,Dataset summary,https://www.geonames.org/ontology/documentation.html
+Tourism-KG for interpretable recommendation,Graph triples,1114345,,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
+Tourism-KG for interpretable recommendation,Entity types,23,,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
+Tourism-KG for interpretable recommendation,Relation types,37,,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
+Tourism spatial competitive intelligence,Attractions,832,,Study sample,"Beijing case, 2024","§4, study dataset",https://doi.org/10.1111/tgis.13145
+Tourism spatial competitive intelligence,Attractions,496,,Study sample,"Shanghai case, 2024","§4, study dataset",https://doi.org/10.1111/tgis.13145
+Tourism spatial competitive intelligence,Candidate pairs,16000,,Study sample,Both cities,"§4, study dataset",https://doi.org/10.1111/tgis.13145
+UUKG,Nodes,236287,,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
+UUKG,Graph triples,930240,,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
+UUKG,Nodes,140602,,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
+UUKG,Graph triples,564400,,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
+Maritime element knowledge graph,Vessel entry/exit records,45648,,Study sample,Tianjin Port data,"§4, vessel entry/exit data",https://doi.org/10.3389/fmars.2024.1390931
+Ship-collision accident knowledge graph,Nodes,910,,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
+Ship-collision accident knowledge graph,Edges,1920,,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
+Ship-collision accident knowledge graph,Investigation reports,241,,Study sample,"CMSA, 2018–2021",Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
+SceneKG,Example query results,3,,Study sample,"Beijing rainstorm case, July 2023",Tables 5–7,https://doi.org/10.1111/tgis.13270
+Cascading-disaster causal knowledge graph,Linked event occurrences illustrated,2,,Study sample,Hurricane Sandy case,Fig. 1 and accompanying text,https://arxiv.org/abs/2211.06011
+Landslide susceptibility knowledge graph,Reported regional validation cases,1,,Study sample,Yunnan demonstration,Abstract and highlights,https://www.sciencedirect.com/science/article/pii/S0950705125016958
+Disaster-chain observation event logic graph,Disaster nodes,30,,Component,"Fangshan, 2023-07-30 00:00","Case study, snapshot counts",https://doi.org/10.1016/j.jag.2024.104220
+Disaster-chain observation event logic graph,Observation nodes,125,,Component,"Fangshan, 2023-07-30 00:00","Case study, snapshot counts",https://doi.org/10.1016/j.jag.2024.104220
+Disaster-chain observation event logic graph,Sensor nodes,27,,Component,"Fangshan, 2023-07-30 00:00","Case study, snapshot counts",https://doi.org/10.1016/j.jag.2024.104220
+EcoLink,Source articles,20,,Study sample,"Grassland restoration archive v1, 2026-04-10",Zenodo dataset description,https://zenodo.org/records/19501993
+EcoLink,Primary association endpoints,2,,Model specification,ELM core association,"Fig. 1, subject and object",https://tim-a.ca/pdf/AlamenciakEtAl_2025b.pdf#page=5
+GLEAN dynamic event knowledge graphs,Entities,6298,,Study sample,ICEWS India split,Data statistics,https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN dynamic event knowledge graphs,Event types,234,,Study sample,ICEWS India split,Data statistics,https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN dynamic event knowledge graphs,Coded events,479649,,Study sample,ICEWS India split,Data statistics,https://yue-ning.github.io/docs/KDD20-glean.pdf
+LLM4Geopolitics,Countries in the GPI input,163,,Study sample,"GPI input, 2008–2023",Data preparation,https://doi.org/10.1111/exsy.70258
+LLM4Geopolitics,Years,16,,Study sample,"GPI input, 2008–2023",Data preparation,https://doi.org/10.1111/exsy.70258
+Formal geographic knowledge graph model,Representation elements,6,,Model specification,Six-element GeoKG model,§3 and Fig. 3,https://doi.org/10.3390/ijgi8040184
+Formal geographic knowledge graph model,Historical states illustrated,3,,Study sample,Nanjing case,"Case study, 1368 / 1949 / 2018",https://doi.org/10.3390/ijgi8040184
+Geographic evolutionary knowledge graph,Events,60000,>,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
+Geographic evolutionary knowledge graph,Entities,140000,>,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
+Geographic evolutionary knowledge graph,Relations,210000,>,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
+EventKG,Events,690247,,Graph snapshot,"EventKG V1.1, 2018","§5, Tables 3–4",https://arxiv.org/abs/1804.04526
+EventKG,Relations,88473111,,Graph snapshot,"EventKG V1.1, 2018","§5, Tables 3–4",https://arxiv.org/abs/1804.04526
+EventKG,Time-scoped relations,2331370,,Graph snapshot,"EventKG V1.1, 2018","§5, Tables 3–4",https://arxiv.org/abs/1804.04526
+GeoLink,RDF triples,48000000,≈,Graph snapshot,2017 snapshot described in the article,Article text,https://doi.org/10.1080/20964471.2018.1469291
+GeoLink,Data providers,9,,Graph snapshot,2017 snapshot described in the article,Article text,https://doi.org/10.1080/20964471.2018.1469291
+Geospatial data retrieval knowledge graph,Nodes,14830,,Graph snapshot,"GDKG, published experiment",GDKG construction,https://doi.org/10.1080/17538947.2025.2510566
+Geospatial data retrieval knowledge graph,Edges,20998,,Graph snapshot,"GDKG, published experiment",GDKG construction,https://doi.org/10.1080/17538947.2025.2510566
+Getty Thesaurus of Geographic Names,Records,2517700,,Graph snapshot,"Getty leaflet, 2016",Publication snapshot,https://www.getty.edu/research/tools/vocabularies/vocab_tgn_flier.pdf
+Getty Thesaurus of Geographic Names,Names,4063290,,Graph snapshot,"Getty leaflet, 2016",Publication snapshot,https://www.getty.edu/research/tools/vocabularies/vocab_tgn_flier.pdf
+SeaVoX Water Body Gazetteer,Named water regions,220,>,Coverage reference,SeaVoX register,Vocabulary description,https://www.bodc.ac.uk/resources/vocabularies/sea_vox/
+World Historical Gazetteer,Distinct indexed places,47000000,≈,Coverage reference,"WHG reconciliation index, May 2026",Project index report,https://blog.whgazetteer.org/2026/05/27/whats-new-in-the-whg-index/
+World Historical Gazetteer,Indexed toponyms,67000000,≈,Coverage reference,"WHG reconciliation index, May 2026",Project index report,https://blog.whgazetteer.org/2026/05/27/whats-new-in-the-whg-index/
+Pleiades Ancient Places Gazetteer,Barrington Atlas-derived place resources,34084,,Coverage reference,Barrington Atlas subset,"Project conference paper, 2026",https://pleiades.stoa.org/docs/papers-and-presentations/conference-paper-catching-up-with-the-daughters-of-atlas-2026-1
+GDELT Global Knowledge Graph,Monitored translation languages,65,,Coverage reference,GDELT 2.0 monitoring,GKG v2.1 codebook,https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf
+Europeana Linked Data: Places,Contextual entities,347500,>,Coverage reference,"All entity types in DSI-4, 2022","DSI-4 final report, pp. 51–52",https://pro.europeana.eu/files/Europeana_Professional/Projects/Project_list/Europeana_DSI-4/Europeana%20DSI-4_B.5%20Final%20report%202018-2022_M48_PDF%20%28Interactive%29.pdf#page=26
+LinkedEarth LiPDverse,Contributed datasets,692,,Coverage reference,"Early LinkedEarth wiki, 2017","ISWC paper, §6",https://dgarijo.com/papers/linkedEarth-iswc2017.pdf
+IGN GEOFLA Linked Administrative Data,Core division types,5,≥,Model specification,GEOFLA administrative core,"Ontology: commune, canton, arrondissement, département, région",https://data.ign.fr/def/geofla/20190212.en.htm
+Library of Congress Geographic Name Authorities,Geographic component types,12,,Model specification,MADS 2.0 hierarchical-geographic model,HierarchicalGeographic subelements,https://www.loc.gov/standards/mads/userguide/related.html
+Semantic Agent Graph for Flood Assessment,RDF triples,10500000,≈,Graph snapshot,"Flood-assessment demonstration, 2024",Combined instantiated dataset,https://doi.org/10.1017/dce.2024.11

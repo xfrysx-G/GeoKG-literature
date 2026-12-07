@@ -3,14 +3,8 @@
   const { resources, references, domains, availability } = window.GEOKG;
   const kinds = ['Research works', 'Data products & platforms'];
   const organizationTypes = ['Fact-oriented', 'Scene-oriented', 'Process-oriented'];
-  const labels = {
-    scope: 'Evidence scope', nodes: 'Entities / Nodes', relations: 'Relations / Edges',
-    triples: 'Triples (RDF)', entityTypes: 'Entity Types', relationTypes: 'Relation Types',
-    relationCounts: 'Type and property counts', studyData: 'Study data and examples',
-    spatial: 'Spatial Coverage', temporal: 'Temporal Coverage', provenance: 'Data Sources and Provenance',
-    frequency: 'Update Frequency or Snapshot', version: 'Version', license: 'License',
-    verified: 'Last verified'
-  };
+  const figureRoles = { schema: 'Schema', instance: 'Instance graph', conceptual: 'Conceptual diagram',
+    'schema-table': 'Schema table' };
   const $ = id => document.getElementById(id);
   let currentKind = 'all';
   let activePreview;
@@ -60,7 +54,7 @@
     const { graph } = resource;
     const { file, title } = primaryDiagram(graph);
     const caption = element('p', 'quick-facts-title',
-      file ? (graph.kind === 'schema' ? 'Schema' : 'Graph Abstract') : 'No diagram available');
+      file ? (graph.kind === 'schema' ? 'Schema' : 'Instance graph') : 'No diagram available');
     const heading = element('div', 'quick-facts-heading');
     heading.append(caption);
     const origin = file ? element('span', 'quick-facts-origin',
@@ -171,7 +165,9 @@
     const matches = resources.filter(resource => {
       const searchable = [resource.name, resource.team, resource.summary,
         resource.research.title, resource.graph.topic, resource.evidence.locator,
-        ...resource.domains, ...Object.values(resource.fields)].join(' ').toLowerCase();
+        ...resource.domains, ...Object.values(resource.fields),
+        ...resource.profile.measurements.flatMap(measure => [measure.metric, measure.scope, formatCount.format(measure.value)])
+      ].join(' ').toLowerCase();
       return (currentKind === 'all' || resource.kind === currentKind)
         && (!selectedFocus.length || selectedFocus.includes(resource.focus))
         && (!selectedDomains.length || selectedDomains.some(domain => resource.domains.includes(domain)))
@@ -277,8 +273,7 @@
       caption.append(locator);
     }
     figure.append(caption);
-    if (graph.originalFigure) {
-      const original = graph.originalFigure;
+    for (const original of [graph.originalFigure, graph.sourceTable].filter(Boolean)) {
       const disclosure = element('details', 'original-figure');
       const image = element('img');
       image.alt = original.title;
@@ -299,22 +294,107 @@
         fullSize.hidden = true;
         notice.hidden = false;
       });
-      disclosure.append(element('summary', '', 'From the publication · ' + original.title), fullSize, notice, attribution);
+      disclosure.append(element('summary', '', figureRoles[original.role] + ' · ' + original.title), fullSize, notice, attribution);
       figure.append(disclosure);
+    }
+    if (graph.figureAudit?.length) {
+      const sources = element('details', 'figure-rights');
+      sources.append(element('summary', '', 'Original figures and reuse terms'));
+      const entries = element('ul');
+      for (const record of graph.figureAudit) {
+        const item = element('li');
+        item.append(element('span', 'figure-role', figureRoles[record.role]),
+          external(record.title, record.source),
+          element('span', 'figure-rights-text', record.credit + ' ' + record.rights + ' · '
+            + (record.display === 'embedded' ? 'Displayed in atlas' : 'Source link')));
+        if (record.licenseUrl) item.append(external('Licence', record.licenseUrl));
+        else if (record.rightsSource !== record.source) item.append(external('Rights reference', record.rightsSource));
+        entries.append(item);
+      }
+      sources.append(entries);
+      figure.append(sources);
     }
     return figure;
   }
 
+  function profileSection(title, ...children) {
+    const section = element('section', 'profile-section');
+    section.append(element('h3', '', title), ...children);
+    return section;
+  }
+
+  function profileFields(rows) {
+    const fields = element('dl', 'fields');
+    for (const [label, value] of rows) {
+      if (!value || (Array.isArray(value) && !value.length)) continue;
+      const field = element('div');
+      const definition = element('dd');
+      if (Array.isArray(value)) {
+        const list = element('ul', 'tags profile-values');
+        list.append(...value.map(item => element('li', 'tag', item)));
+        definition.append(list);
+      } else {
+        definition.textContent = value;
+      }
+      field.append(element('dt', '', label), definition);
+      fields.append(field);
+    }
+    return fields;
+  }
+
+  const formatCount = new Intl.NumberFormat('en-US');
+
+  function measurementTable(measures) {
+    const wrapper = element('div', 'measurement-scroll');
+    const table = element('table', 'measurement-table');
+    const headings = element('tr');
+    for (const heading of ['Metric', 'Value', 'Scope', 'Source']) {
+      const cell = element('th', '', heading);
+      cell.scope = 'col';
+      headings.append(cell);
+    }
+    const header = element('thead');
+    header.append(headings);
+    const body = element('tbody');
+    for (const measure of measures) {
+      const row = element('tr');
+      const label = element('th', '', measure.metric);
+      label.scope = 'row';
+      const value = element('td', 'measurement-value', (measure.qualifier || '') + formatCount.format(measure.value));
+      const scope = element('td', '', measure.scope);
+      scope.append(element('span', 'measurement-basis', measure.basis));
+      const citation = element('td');
+      citation.append(external(measure.locator, measure.url));
+      row.append(label, value, scope, citation);
+      body.append(row);
+    }
+    table.append(header, body);
+    wrapper.append(table);
+    return wrapper;
+  }
+
   function profile(resource) {
     const content = $('profile-content');
-    const details = element('dl', 'fields');
-    for (const [key, label] of Object.entries(labels)) {
-      const value = resource.fields[key];
-      if (!value && (key === 'relationCounts' || key === 'studyData')) continue;
-      const wrapper = element('div');
-      wrapper.append(element('dt', '', label), element('dd', value ? '' : 'field-unverified',
-        value || 'No verified value'));
-      details.append(wrapper);
+    const record = resource.profile;
+    const overview = profileSection('Overview and coverage', profileFields([
+      ['Reference edition', record.release], ['Resource category', resource.kind],
+      ['Spatial coverage', record.coverage], ['Time coverage', record.temporalCoverage],
+      ['Data sources', record.dataSources], ['Update schedule', record.updates], ['Profile reviewed', record.reviewed],
+    ]));
+    const scale = profileSection('Measurements and comparison references', measurementTable(record.measurements));
+    if (!record.measurements.some(measure => measure.basis === 'Graph snapshot')) {
+      scale.append(element('p', 'profile-note', 'Whole-graph totals unavailable in the reviewed source.'));
+    }
+    const structure = profileSection('Knowledge structure',
+      element('h4', 'structure-kind', {schema: 'Schema', abstract: 'Instance graph · Graph Abstract',
+        unavailable: 'Diagram availability'}[resource.graph.kind]),
+      diagram(resource.graph, resource.evidence));
+    if (record.classes.length || record.predicates.length) {
+      const vocabulary = element('details', 'structure-vocabulary');
+      vocabulary.append(element('summary', '', 'Types and relationships shown'), profileFields([
+        ['Classes and record types', record.classes], ['Relationships and fields', record.predicates],
+      ]));
+      structure.append(vocabulary);
     }
     const sources = element('div', 'access-links');
     for (const item of resource.access) {
@@ -331,16 +411,17 @@
     if (resource.source && !resource.access.some(item => item.url === resource.source)) {
       sources.append(external('Resource source', resource.source));
     }
+    const access = profileSection('Access and citation', profileFields([
+      ['Access modes', [...new Set(resource.access.map(item => item.type))]],
+      ['Data and code terms', record.dataTerms?.labels],
+    ]), sources);
+    if (record.dataTerms) sources.append(external('Data and code terms', record.dataTerms.url));
     const citation = element('p', 'citation', resource.fields.citation);
     citation.append(document.createTextNode(' '), external('Reference page', resource.research.url));
+    access.append(citation);
     content.replaceChildren(tags(resource, true), element('h2', 'profile-title', resource.name),
       element('p', 'team', resource.team), element('p', 'profile-summary', resource.summary),
-      element('h3', '', {schema: 'Schema Overview', abstract: 'Graph Abstract',
-        unavailable: 'Diagram availability'}[resource.graph.kind]),
-      diagram(resource.graph, resource.evidence),
-      element('h3', '', 'Resource profile'), details);
-    content.append(element('h3', '', 'Citation'), citation,
-      element('h3', '', 'Sources and access'), sources);
+      overview, scale, structure, access);
     content.querySelector('h2').id = 'profile-title';
   }
 
