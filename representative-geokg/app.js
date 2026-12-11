@@ -43,9 +43,9 @@
         ['Stratum', 'isLocatedIn', 'Province'],
       ],
       figure: {
-        file: 'figures/published/strakg-fig1.jpg',
-        label: 'Fig. 1',
-        title: 'Fig. 1 · StraKG database and ontology structure',
+        file: 'figures/published/strakg-fig2.jpg',
+        label: 'Fig. 2',
+        title: 'Fig. 2 · StraKG schema and instance layers',
         credit: 'Li et al. (2024), Applied Computing and Geosciences.',
         source: 'https://doi.org/10.1016/j.acags.2024.100164',
         rights: 'CC BY 4.0.',
@@ -70,7 +70,7 @@
         ['Attraction', 'near_by', 'Attraction'],
       ],
       figure: {
-        file: 'figures/published/tourism-kg-for-interpretable-recommendation.webp',
+        file: 'figures/published/tourism-kg-fig3-original.jpg',
         label: 'Fig. 3',
         title: 'Fig. 3 · Geographic and functional Tourism-KG schema',
         credit: 'Gao et al. (2023), Information Processing & Management.',

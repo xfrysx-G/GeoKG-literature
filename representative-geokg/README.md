@@ -15,9 +15,12 @@
 因此既能逐行比较，又不会抹去各图谱自身的谓词。
 
 Schema 区优先展示原文图，并标注 `Fig.` / `Figure` / `Table` 编号、原文出处
-和再用条件。StraKG 使用 Fig. 1，Tourism-KG 使用 Fig. 3，旅游空间竞争情报
+和再用条件。StraKG 使用 Fig. 2，Tourism-KG 使用 Fig. 3，旅游空间竞争情报
 使用 Fig. 2，海事元素知识图谱使用 Table 3，SceneKG 使用 Fig. 13。船舶碰撞
 事故知识图谱的已核验材料未暴露原图，因此不显示重绘图，页面明确说明这一限制。
+五个可用原图已同时写入 `data.js` 的 `window.GEOKG_DIAGRAMS` 内嵌映射，
+`file://` 直开时也优先从内嵌数据加载，避免因浏览器本地路径或缓存导致
+“图像不可用”。
 
 如果要更新 GitHub Pages，请让 `GeoKG-literature` 仓库的 `representative-geokg/` 与本目录内容一致。
 若旧版已经发布，按 `figure-rights.csv` 的 `previousAsset` 列移除旧原图文件，仅覆盖同名文件会留下旧图。
