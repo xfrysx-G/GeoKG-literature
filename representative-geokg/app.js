@@ -9,39 +9,49 @@
     'tourism-spatial-competitive-intelligence', 'maritime-element-knowledge-graph',
     'ship-collision-accident-knowledge-graph', 'scenekg'];
   const PILOT_FIELDS = [
-    ['object', 'Modelling object', 'What the graph is built to represent'],
-    ['organization', 'Knowledge organization', 'Fact, scene or process orientation'],
-    ['schema', 'Schema backbone', 'Reused and project-specific vocabulary'],
-    ['classes', 'Core classes', 'The types a reader should compare first'],
-    ['predicates', 'Core predicates', 'The graph’s main relation vocabulary'],
-    ['spatial', 'Spatial primitive', 'How geography is represented in the model'],
-    ['temporal', 'Temporal model', 'How time is represented or bounded'],
-    ['scale', 'Reported scale', 'Value plus its stated basis'],
-    ['access', 'Access and reuse', 'Query, download or code route'],
-    ['evidence', 'Primary evidence', 'Citation and source figure'],
+    ['object', 'Modelling object', 'What real-world phenomena the graph formalises'],
+    ['reuse', 'Ontology reuse', 'Established vocabularies reused, or a project-specific schema'],
+    ['spatial', 'Spatial primitives', 'Geometry types, place references and spatial relations'],
+    ['temporal', 'Temporal model', 'Instants, intervals, sequences or named periods'],
+    ['linking', 'External links', 'Connections to Wikidata, GeoNames, OSM or other graphs'],
+    ['construction', 'Construction method', 'Manual curation, rule extraction, models or LLMs'],
+    ['evaluation', 'Evaluation', 'Tasks, baselines and reported metrics'],
+    ['scale', 'Scale and coverage', 'Graph size with its stated basis'],
+    ['access', 'Access and reuse', 'Download, query endpoint, code or paper only'],
+    ['evidence', 'Primary evidence', 'Citation and the figure or table behind each row'],
   ];
   const PILOT_TRIPLES = [
-    ['semantic', 'Semantic link', 'Entity → entity'],
-    ['attribute', 'Attribute or value', 'Entity → literal or attribute'],
-    ['spatial', 'Spatial anchor', 'Entity → geometry or spatial resource'],
+    ['schema', 'Schema triples', 'Class-level relations that define the graph shape'],
+    ['spatial', 'Spatial triples', 'How entities are tied to geometry or place'],
+    ['instance', 'Instance example', 'One instantiated triple from the published data'],
   ];
   const PILOT = {
     strakg: {
       object: 'Lithostratigraphic units, rocks, geologic time and Chinese provinces.',
-      organization: 'Fact-oriented · hybrid schema and instance layers',
-      schema: 'Schema and instance layers for stratigraphy, rock, geologic time and geographic location.',
-      classes: 'Stratigraphy · Rock · Geologic Time · Geographic Location',
-      predicates: 'contains · hasGeotime · isLocatedIn · hasCname · serialNumber',
-      spatial: 'Province-level geographic locations and location codes.',
-      temporal: 'Geologic-time codes and chronostratigraphic units.',
-      scale: '2 model layers; 3 evaluation experiments in the 2024 study.',
-      access: 'GitHub CSV/Turtle files, Zenodo archive and MIT-licensed code.',
-      evidence: 'Li et al. (2024) · Fig. 1 and Fig. 2',
-      triples: [
-        ['Stratum', 'contains', 'Rock'],
-        ['Stratum', 'hasCname', 'xsd:string'],
-        ['Stratum', 'isLocatedIn', 'Province'],
-      ],
+      reuse: 'Project-specific property-graph schema; no GeoSPARQL or schema.org reuse reported. Schema and instance layers are kept separate.',
+      spatial: 'Province-level place references and location codes; no coordinate geometry.',
+      temporal: 'Named geologic periods and chronostratigraphic unit codes, not calendar time.',
+      linking: 'None reported; instances are stored as CSV and Turtle without external URI alignment.',
+      construction: 'Open-text extraction with rules and deep-learning models, followed by expert manual verification.',
+      evaluation: 'Three exploration experiments on stratigraphic correlation; no comparative baseline or benchmark score reported.',
+      scale: '2 model layers; 3 evaluation experiments; instance counts not stated in the reviewed source.',
+      access: 'GitHub CSV and Turtle files, Zenodo archive and MIT-licensed code.',
+      evidence: 'Li et al. (2024) · Fig. 1, Fig. 2 and Table 1',
+      triples: {
+        schema: [
+          ['Strata', 'contain', 'Rock'],
+          ['Strata', 'hasGeotime', 'Geotime'],
+          ['Strata', 'islocation', 'Province'],
+        ],
+        spatial: [
+          ['Strata', 'islocation', 'Province'],
+        ],
+        instance: [
+          ['Strata', 'cn', '@Chinese name'],
+          ['Strata', 'yn', '@English name'],
+          ['Strata', 'code', '@Unit code'],
+        ],
+      },
       figure: {
         file: 'figures/published/strakg-fig2.jpg',
         label: 'Fig. 2',
@@ -55,20 +65,32 @@
     },
     'tourism-kg-for-interpretable-recommendation': {
       object: 'Tourist attractions, cities and functional destination attributes.',
-      organization: 'Scene-oriented · geographic and functional subgraphs',
-      schema: 'Geographic and complementary functional subgraphs.',
-      classes: 'Attraction · City · Activity category · Amenity type',
-      predicates: 'located_in · near_by · cooperate · compete · adjoint',
-      spatial: 'Attractions in 340 Chinese prefecture-level and larger cities.',
-      temporal: 'Research snapshot; temporal scope is defined by travel ratings and descriptions.',
-      scale: '1,114,345 triples; 23 entity types; 37 relation types.',
-      access: 'Paper and companion visualization only.',
+      reuse: 'Project-specific tourism ontology; relation groups are geographic and functional, with no reuse of an existing geographic ontology.',
+      spatial: 'City membership and relative spatial relations between attractions; no coordinate or geometry representation.',
+      temporal: 'Snapshot model; temporal scope is bounded by travel ratings and descriptions, with no time representation in the schema.',
+      linking: 'None reported.',
+      construction: 'Travel data and MaFengWo ratings are curated into entities and relations; construction is described as data integration rather than automated extraction.',
+      evaluation: 'Recommendation interpretability tasks against a disentangled decision process; no public benchmark.',
+      scale: '1,114,345 triples; 23 entity types; 37 relation types; 340 Chinese cities.',
+      access: 'Paper only; no downloadable graph or code.',
       evidence: 'Gao et al. (2023) · Fig. 3 and Table 6',
-      triples: [
-        ['Attraction', 'located_in', 'City'],
-        ['Attraction', 'Activity_supported', 'Activity category'],
-        ['Attraction', 'near_by', 'Attraction'],
-      ],
+      triples: {
+        schema: [
+          ['Attraction', 'located_in', 'City'],
+          ['City', 'adjoint', 'City'],
+          ['Attraction', 'Activity_supported', 'Activity category'],
+          ['Attraction', 'Amenity_type', 'Amenity type'],
+        ],
+        spatial: [
+          ['Attraction', 'located_in', 'City'],
+          ['Attraction', 'near_by', 'Attraction'],
+          ['City', 'adjoint', 'City'],
+        ],
+        instance: [
+          ['Attraction', 'cooperate', 'Attraction'],
+          ['Attraction', 'compete', 'Attraction'],
+        ],
+      },
       figure: {
         file: 'figures/published/tourism-kg-fig3-original.jpg',
         label: 'Fig. 3',
@@ -80,20 +102,28 @@
     },
     'tourism-spatial-competitive-intelligence': {
       object: 'Tourist attractions, spatial context and functional tourism semantics.',
-      organization: 'Scene-oriented · competitive relation analysis',
-      schema: 'Tourism-KG with behavioral, geographic and semantic relation groups.',
-      classes: 'Attraction · Functional characteristic · Spatial sector · Tourist interaction',
-      predicates: 'relB · relG · relS · described by',
-      spatial: 'Beijing and Shanghai attraction cases with sector-level spatial context.',
-      temporal: 'MaFengWo behavior from January 2013 to April 2019.',
+      reuse: 'Project-specific tourism ontology with behavioral, geographic and semantic relation groups.',
+      spatial: 'Sector-level spatial context and attraction density by sector, expressed as graph attributes rather than geometries.',
+      temporal: 'MaFengWo behaviour records from January 2013 to April 2019.',
+      linking: 'None reported.',
+      construction: 'Attraction data and MaFengWo behaviour are integrated into relation groups for competitive-pair analysis.',
+      evaluation: 'Spatial competitive-intelligence case study; 16,000 candidate pairs screened for attraction competition.',
       scale: '832 Beijing attractions; 496 Shanghai attractions; 16,000 candidate pairs.',
-      access: 'Paper only.',
-      evidence: 'Gao et al. (2024) · Fig. 2',
-      triples: [
-        ['Attraction', 'relB', 'Attraction'],
-        ['Attraction', 'described by', 'Functional characteristic'],
-        ['Attraction', 'relG', 'Spatial sector'],
-      ],
+      access: 'Paper only; no downloadable graph or code.',
+      evidence: 'Gao et al. (2024) · Fig. 2 and §4',
+      triples: {
+        schema: [
+          ['Attraction', 'described by', 'Functional characteristic'],
+          ['Functional characteristic', 'relS · hypernym–hyponym', 'Functional characteristic'],
+        ],
+        spatial: [
+          ['Attraction', 'relG · spatial context', '@Tourist density by sector'],
+          ['Attraction', 'relG · spatial context', '@Attraction density by sector'],
+        ],
+        instance: [
+          ['Attraction', 'relB · tourist visitation intensity', 'Attraction'],
+        ],
+      },
       figure: {
         file: 'figures/published/tourism-spatial-competitive-intelligence.webp',
         label: 'Fig. 2',
@@ -105,20 +135,33 @@
     },
     'maritime-element-knowledge-graph': {
       object: 'Vessels, navigation spaces, berths and vessel descriptors.',
-      organization: 'Scene-oriented · maritime semantic schema',
-      schema: 'Typed triplet patterns for maritime elements and port spaces.',
-      classes: 'Vessel · Berth · Anchorage · Channel · Port · Ship type',
-      predicates: 'Moor at · Anchor at · Sail · identified by · Port_Subjection',
-      spatial: 'Tianjin Port AIS trajectories and Shanghai berth areas.',
+      reuse: 'Project-specific typed triplet patterns for maritime elements; no reuse of an existing maritime or geographic ontology.',
+      spatial: 'Berth areas, anchorage and channel areas as named spatial resources; AIS trajectories supply the vessel positions.',
       temporal: 'Tianjin AIS from January to May 2022; Shanghai berth data from 2021.',
-      scale: '21,374 Tianjin triplets and 12,885 Shanghai triplets.',
+      linking: 'None reported.',
+      construction: 'AIS and berth records are mapped onto typed triplet patterns; the schema is designed for automated decision-making.',
+      evaluation: 'Construction over two port case studies; no public benchmark or comparative baseline.',
+      scale: '21,374 Tianjin triplets and 12,885 Shanghai triplets; 45,648 vessel entry/exit records.',
       access: 'Paper only; original figures available under CC BY 4.0.',
-      evidence: 'Li et al. (2024) · Table 3 and Fig. 7',
-      triples: [
-        ['Vessel', 'Moor at', 'Berth'],
-        ['Vessel', 'identified by', 'MMSI'],
-        ['Vessel', 'Sail', 'Channel'],
-      ],
+      evidence: 'Li et al. (2024) · Table 3, Fig. 7 and §3.2',
+      triples: {
+        schema: [
+          ['Vessel', 'Moor at', 'Berth'],
+          ['Vessel', 'Anchor at', 'Anchorage'],
+          ['Vessel', 'Sail', 'Channel'],
+          ['Berth', 'Port_Subjection', 'Port'],
+        ],
+        spatial: [
+          ['Vessel', 'Sail', 'Channel'],
+          ['Vessel', 'Anchor at', 'Anchorage'],
+          ['Berth', 'Port_Subjection', 'Port'],
+        ],
+        instance: [
+          ['Vessel', 'identified by', '@MMSI'],
+          ['Berth', 'Usage', 'Berth usage'],
+          ['Berth', 'Berthed', 'Ship type'],
+        ],
+      },
       figure: {
         file: 'figures/published/maritime-typed-triplets.webp',
         label: 'Table 3',
@@ -132,20 +175,28 @@
     },
     'ship-collision-accident-knowledge-graph': {
       object: 'Ship-collision cases and accident-causing factors.',
-      organization: 'Scene-oriented · accident case graph',
-      schema: 'Accident ontology extracted from investigation reports.',
-      classes: 'Collision case · Accident factor · Vessel · Accident consequence',
-      predicates: 'case–factor association · causal relation · case retrieval similarity',
-      spatial: 'Collision cases administered by the China Maritime Safety Administration.',
-      temporal: 'Investigation reports from 2018 to 2021.',
-      scale: '910 nodes and 1,920 relationships.',
-      access: 'Paper only; detailed schema figure unavailable in reviewed materials.',
-      evidence: 'Gan et al. (2023) · publisher abstract and preview',
-      triples: [
-        ['Collision case', 'has factor', 'Accident factor'],
-        ['Accident factor', 'leads to', 'Accident consequence'],
-        ['Collision case', 'occurred in', 'China MSA area'],
-      ],
+      reuse: 'Accident ontology derived from investigation reports; reuse of an existing upper ontology is not stated in the accessible material.',
+      spatial: 'Accident location is recorded as part of each case, expressed through the administering MSA area rather than coordinate geometry.',
+      temporal: 'Investigation reports from 2018 to 2021; each case carries its accident time.',
+      linking: 'None reported.',
+      construction: 'Ontology and entities are extracted from 241 collision investigation reports, with expert validation of the case graph.',
+      evaluation: 'Case retrieval for maritime safety investigation; two retrieval cases are described in the publisher preview.',
+      scale: '910 nodes and 1,920 relationships built from 241 reports.',
+      access: 'Paper only; no verifiable schema figure is available in the reviewed material.',
+      evidence: 'Gan et al. (2023) · publisher abstract and article preview',
+      triples: {
+        schema: [
+          ['Collision case', 'has factor', 'Accident factor'],
+          ['Accident factor', 'leads to', 'Accident consequence'],
+          ['Collision case', 'involves', 'Vessel'],
+        ],
+        spatial: [
+          ['Collision case', 'occurred in', 'MSA area'],
+        ],
+        instance: [
+          ['Collision case', 'occurred at', '@Accident time'],
+        ],
+      },
       figure: {
         file: '',
         label: 'No verified original figure',
@@ -158,20 +209,31 @@
     },
     scenekg: {
       object: 'Geo-scenes, geographic events, processes, states and entities.',
-      organization: 'Scene-oriented · process-aware spatiotemporal model',
-      schema: 'Scene hierarchy with event, process and state levels.',
-      classes: 'Geo-scene · Geographic event · Geographic process · State · Geographic entity',
-      predicates: 'contains sub-scene · contains · is detailed by · associated with',
-      spatial: 'Beijing district-level scenes, including Mentougou.',
-      temporal: 'July 2023 Beijing rainstorm sequence.',
-      scale: '3 example query result sets in the case study.',
-      access: 'Paper only.',
-      evidence: 'He et al. (2025) · Fig. 13',
-      triples: [
-        ['Geo-scene', 'contains sub-scene', 'Geo-scene'],
-        ['Geo-scene', 'scene type', 'xsd:string'],
-        ['Geo-scene', 'contains', 'Geographic process'],
-      ],
+      reuse: 'Project-specific geo-scene ontology organised around events, processes and states; no reuse of an existing event or geographic ontology.',
+      spatial: 'Scene composition and nested sub-scenes tied to Beijing districts; spatial extent is expressed through scene membership rather than coordinates.',
+      temporal: 'Process-centred time: events, ordered state sequences and their associated entities.',
+      linking: 'None reported.',
+      construction: 'Weather-station records and event reports are organised into a scene hierarchy with formal event–process–state relations.',
+      evaluation: 'Three example query result sets for the July 2023 Beijing rainstorm; no comparative benchmark.',
+      scale: '3 example query result sets; graph size is not reported as entity or triple counts.',
+      access: 'Paper only; no downloadable graph or code.',
+      evidence: 'He et al. (2025) · Fig. 13 and Tables 5–7',
+      triples: {
+        schema: [
+          ['Geo-scene', 'contains sub-scene', 'Geo-scene'],
+          ['Geo-scene', 'contains', 'Geographic event'],
+          ['Geo-scene', 'contains', 'Geographic process'],
+          ['Geographic event', 'is detailed by', 'Geographic process'],
+          ['Geographic process', 'contains a sequence of', 'State'],
+        ],
+        spatial: [
+          ['Geo-scene', 'contains sub-scene', 'Geo-scene'],
+        ],
+        instance: [
+          ['Geo-scene', 'scene type', '@Type label'],
+          ['State', 'associated with', 'Geographic entity'],
+        ],
+      },
       figure: {
         file: 'figures/published/scenekg.webp',
         label: 'Fig. 13',
@@ -231,7 +293,8 @@
       if (!resource || !pilot) continue;
       resource.pilot = pilot;
       resource.graph.kind = 'schema';
-      resource.graph.edges = pilot.triples.map(([subject, predicate, object]) => [subject, predicate, object]);
+      resource.graph.edges = [...(pilot.triples.schema || []), ...(pilot.triples.spatial || []),
+        ...(pilot.triples.instance || [])];
       resource.graph.originalFigure = null;
       resource.graph.sourceTable = null;
       resource.graph.publishedFigure = pilot.figure.file
@@ -585,24 +648,33 @@
     const table = element('table', 'measurement-table triple-pattern-table');
     const header = element('thead');
     const headings = element('tr');
-    for (const label of ['Triple role', 'Subject', 'Predicate', 'Object / value']) {
+    for (const label of ['Subject', 'Predicate', 'Object / value']) {
       const cell = element('th', '', label);
       cell.scope = 'col';
       headings.append(cell);
     }
     header.append(headings);
     const body = element('tbody');
-    PILOT_TRIPLES.forEach(([, label, note], index) => {
-      const [subject, predicate, object] = pilot.triples[index];
-      const row = element('tr');
-      const role = element('th');
-      role.scope = 'row';
-      role.append(element('span', 'triple-pattern-role', label),
+    for (const [key, label, note] of PILOT_TRIPLES) {
+      const group = pilot.triples[key] || [];
+      if (!group.length) continue;
+      const groupRow = element('tr', 'triple-group');
+      const groupCell = element('th');
+      groupCell.scope = 'rowgroup';
+      groupCell.colSpan = 3;
+      groupCell.append(element('span', 'triple-pattern-role', label),
         element('span', 'triple-pattern-note', note));
-      row.append(role, element('td', '', subject),
-        element('td', 'triple-pattern-predicate', predicate), element('td', '', object));
-      body.append(row);
-    });
+      groupRow.append(groupCell);
+      body.append(groupRow);
+      for (const [subject, predicate, object] of group) {
+        const row = element('tr');
+        const subjectCell = element('th', '', subject);
+        subjectCell.scope = 'row';
+        row.append(subjectCell,
+          element('td', 'triple-pattern-predicate', predicate), element('td', '', object));
+        body.append(row);
+      }
+    }
     table.append(header, body);
     wrapper.append(table);
     return wrapper;
@@ -613,7 +685,9 @@
     const pilot = resource.pilot;
     const overview = profileSection('Standardized comparison profile',
       profileFields(PILOT_FIELDS.map(([key, label]) => [label, pilot[key]])));
-    const patterns = profileSection('Normalized triple pattern',
+    const patterns = profileSection('Core triples by role',
+      element('p', 'profile-note', 'Predicates are given as published. Schema rows define the graph shape; '
+        + 'spatial rows tie an entity to a place or area; instance rows show one populated example.'),
       normalizedTripleTable(pilot));
     const structure = profileSection('Original schema figure',
       element('p', 'profile-note', 'Published source: ' + pilot.figure.label

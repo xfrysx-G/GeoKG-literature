@@ -112,6 +112,8 @@ body:has(.profile-dialog[open]) { overflow: hidden; }
 .triple-pattern-role { display: block; font-weight: 700; }
 .triple-pattern-note { display: block; color: var(--muted); font-size: .69rem; font-weight: 400; }
 .triple-pattern-predicate { font-family: "Courier New", monospace; font-size: .75rem; }
+.triple-group th { background: var(--tint); padding: .5rem .65rem; }
+.triple-group + tr th[scope="row"] { font-family: "Courier New", monospace; font-size: .75rem; }
 .profile-note { margin: .55rem 0 0; color: var(--muted); font-size: .75rem; }
 .structure-vocabulary { margin-top: .75rem; font-size: .8rem; }
 .structure-vocabulary .fields { margin-top: .5rem; }
