@@ -2,9 +2,11 @@
 
 解压后可直接打开本目录的 `index.html` 预览，页面使用本地静态文件，无需安装依赖。
 
-## 前六个图谱的结构化对比试点
+## 页面最先显示的六个图谱
 
-前六个图谱各自的 `View profile` 详情页已改用同一组十个字段：研究对象、
+`Research works` 分组最先显示的六个图谱（StraKG、Tourism-KG、旅游空间竞争情报、
+海事元素知识图谱、船舶碰撞事故知识图谱、SceneKG）各自的 `View profile`
+详情页已改用同一组十个字段：研究对象、
 知识组织方式、Schema 主干、核心类、核心关系、空间表达、时间表达、规模、
 获取方式、主要依据。页面布局和原有目录结构保持不变。
 
@@ -12,12 +14,10 @@
 空间锚定（实体→几何或空间资源）。每个图谱使用本字段对应的原文三元组，
 因此既能逐行比较，又不会抹去各图谱自身的谓词。
 
-Schema 区仅展示原文图，不再展示重绘图，并逐图标注 `Fig.` / `Figure` 编号、
-原文出处和再用条件。`The World Avatar` 使用 Fig. 8，`DDE` 使用 Fig. 10，
-`KnowWhereGraph` 使用 Fig. 2，`Geoconnex` 使用 Figure 1，`ODIS` 使用
-WMO WIS2 Guide 的 Figure 4，`Km4City / Snap4City` 使用 Fig. 2。
-其中 ODIS 原指南没有独立的 ontology-schema 图，页面已明确标注采用官方
-元数据互操作图作为原文结构依据。
+Schema 区优先展示原文图，并标注 `Fig.` / `Figure` / `Table` 编号、原文出处
+和再用条件。StraKG 使用 Fig. 1，Tourism-KG 使用 Fig. 3，旅游空间竞争情报
+使用 Fig. 2，海事元素知识图谱使用 Table 3，SceneKG 使用 Fig. 13。船舶碰撞
+事故知识图谱的已核验材料未暴露原图，因此不显示重绘图，页面明确说明这一限制。
 
 如果要更新 GitHub Pages，请让 `GeoKG-literature` 仓库的 `representative-geokg/` 与本目录内容一致。
 若旧版已经发布，按 `figure-rights.csv` 的 `previousAsset` 列移除旧原图文件，仅覆盖同名文件会留下旧图。
