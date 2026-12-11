@@ -231,6 +231,7 @@
       if (!resource || !pilot) continue;
       resource.pilot = pilot;
       resource.graph.kind = 'schema';
+      resource.graph.edges = pilot.triples.map(([subject, predicate, object]) => [subject, predicate, object]);
       resource.graph.originalFigure = null;
       resource.graph.sourceTable = null;
       resource.graph.publishedFigure = pilot.figure.file
@@ -416,6 +417,7 @@
     const figure = element('figure', 'diagram diagram-' + graph.kind);
     const published = graph.publishedFigure;
     const { file, title } = primaryDiagram(graph);
+    const edges = graph.edges || [];
     figure.append(element('p', 'diagram-topic', title));
     if (file) {
       const image = element('img');
@@ -429,10 +431,10 @@
         [graph.kind === 'schema' ? 'type' : 'instance', graph.kind === 'schema' ? 'Entity type' : 'Published instance'],
         ['relation', 'Relationship'],
       ];
-      if (graph.edges.some(([, , to]) => to.startsWith('@'))) {
+      if (edges.some(([, , to]) => to.startsWith('@'))) {
         notation.push(['attribute', 'Attribute or value']);
       }
-      if (graph.edges.some(([, rel]) => rel === 'rdfs:subClassOf')) {
+      if (edges.some(([, rel]) => rel === 'rdfs:subClassOf')) {
         notation.push(['subclass', 'Subclass']);
       }
       for (const [kind, label] of notation) {
@@ -447,7 +449,7 @@
       toolbar.append(published ? element('span', '', 'Original publication figure') : legend, large);
       const text = element('details', 'diagram-text');
       const rows = element('ul');
-      for (const [subject, relation, object] of graph.edges) {
+      for (const [subject, relation, object] of edges) {
         rows.append(element('li', '', subject + ' → ' + relation + ' → ' + object.replace(/^@/, '')));
       }
       text.append(element('summary', '', published ? 'Source-based structure notes' : 'Diagram as text'), rows);
