@@ -251,141 +251,6 @@
     }
   }
 
-  function pilotResources() {
-    return PILOT_IDS.map(id => resources.find(resource => resource.id === id)).filter(Boolean);
-  }
-
-  function comparisonTable(pilotItems) {
-    const wrapper = element('div', 'compare-scroll');
-    const table = element('table', 'compare-table');
-    const head = element('thead');
-    const headRow = element('tr');
-    headRow.append(element('th', '', 'Shared comparison field'));
-    pilotItems.forEach((resource, index) => {
-      const cell = element('th');
-      cell.scope = 'col';
-      const heading = element('span', 'compare-graph-head');
-      heading.append(element('span', 'compare-number', String(index + 1).padStart(2, '0')));
-      const link = element('a', '', resource.name);
-      link.href = '#resource-' + resource.id;
-      heading.append(link);
-      cell.append(heading, element('span', 'compare-graph-meta',
-        resource.focus + ' · ' + resource.kind));
-      headRow.append(cell);
-    });
-    head.append(headRow);
-    const body = element('tbody');
-    for (const [key, label, note] of PILOT_FIELDS) {
-      const row = element('tr');
-      const labelCell = element('th');
-      labelCell.scope = 'row';
-      labelCell.append(element('span', 'compare-field-label', label),
-        element('span', 'compare-field-note', note));
-      row.append(labelCell);
-      for (const resource of pilotItems) {
-        row.append(element('td', '', resource.pilot[key]));
-      }
-      body.append(row);
-    }
-    table.append(head, body);
-    wrapper.append(table);
-    return wrapper;
-  }
-
-  function tripleTable(pilotItems) {
-    const wrapper = element('div', 'compare-scroll');
-    const table = element('table', 'triple-table');
-    const head = element('thead');
-    const headRow = element('tr');
-    headRow.append(element('th', '', 'Standardized triple role'));
-    pilotItems.forEach(resource => {
-      const cell = element('th', '', resource.name);
-      cell.scope = 'col';
-      headRow.append(cell);
-    });
-    head.append(headRow);
-    const body = element('tbody');
-    PILOT_TRIPLES.forEach(([role, label, note], index) => {
-      const row = element('tr');
-      const roleCell = element('th');
-      roleCell.scope = 'row';
-      roleCell.append(element('span', 'triple-role', label),
-        element('span', 'triple-role-note', note));
-      row.append(roleCell);
-      for (const resource of pilotItems) {
-        const triple = resource.pilot.triples[index];
-        const cell = element('td');
-        const pattern = element('div', 'triple');
-        pattern.append(element('span', 'triple-node', triple[0]),
-          element('span', 'triple-predicate', triple[1]),
-          element('span', 'triple-node', triple[2]));
-        cell.append(pattern);
-        row.append(cell);
-      }
-      body.append(row);
-    });
-    table.append(head, body);
-    wrapper.append(table);
-    return wrapper;
-  }
-
-  function pilotFigures(pilotItems) {
-    const section = element('section', 'pilot-figures');
-    const heading = element('div', 'pilot-figures-head');
-    heading.append(element('h3', '', 'Original schema figures'),
-      element('p', '', 'No redrawn diagrams. Click any figure to inspect it at full size.'));
-    const grid = element('div', 'pilot-figure-grid');
-    pilotItems.forEach(resource => {
-      const pilot = resource.pilot;
-      const card = element('article', 'pilot-figure');
-      const top = element('div', 'pilot-figure-top');
-      top.append(element('h4', 'pilot-figure-name', resource.name),
-        element('span', 'pilot-figure-label', pilot.figure.label));
-      const button = element('button', 'pilot-figure-button');
-      button.type = 'button';
-      button.setAttribute('aria-label', 'Open original figure: ' + pilot.figure.title);
-      const image = element('img');
-      image.alt = pilot.figure.title;
-      image.loading = 'lazy';
-      button.append(image);
-      button.addEventListener('click', () => showFullSize(image, pilot.figure.title));
-      const notice = element('p', 'pilot-figure-note', 'Original figure unavailable.');
-      notice.hidden = true;
-      setDiagramSource(image, pilot.figure.file, () => {
-        button.hidden = true;
-        notice.hidden = false;
-      });
-      const caption = element('p', 'pilot-figure-caption');
-      caption.append(element('strong', '', pilot.figure.title),
-        document.createTextNode(pilot.figure.credit + ' ' + pilot.figure.rights));
-      if (pilot.figure.note) {
-        caption.append(element('span', 'pilot-figure-note', pilot.figure.note));
-      }
-      const links = element('div', 'pilot-figure-links');
-      links.append(external('Source figure', pilot.figure.source));
-      const profileLink = element('a', '', 'Structured profile →');
-      profileLink.href = '#resource-' + resource.id;
-      links.append(profileLink);
-      card.append(top, button, notice, caption, links);
-      grid.append(card);
-    });
-    section.append(heading, grid);
-    return section;
-  }
-
-  function renderPilot() {
-    const host = $('pilot-content');
-    if (!host) return;
-    const pilotItems = pilotResources();
-    const legend = element('p', 'compare-legend');
-    legend.append(element('strong', '', 'Normalized comparison'),
-      element('span', '', '10 identical fields'),
-      element('span', '', '3 identical triple roles'),
-      element('span', '', '1 original schema figure per graph'));
-    host.replaceChildren(legend, comparisonTable(pilotItems), tripleTable(pilotItems),
-      pilotFigures(pilotItems));
-  }
-
   function quickFacts(resource, article) {
     const panel = element('div', 'quick-facts');
     panel.id = 'quick-facts-' + resource.id;
@@ -713,16 +578,41 @@
     return wrapper;
   }
 
+  function normalizedTripleTable(pilot) {
+    const wrapper = element('div', 'measurement-scroll');
+    const table = element('table', 'measurement-table triple-pattern-table');
+    const header = element('thead');
+    const headings = element('tr');
+    for (const label of ['Triple role', 'Subject', 'Predicate', 'Object / value']) {
+      const cell = element('th', '', label);
+      cell.scope = 'col';
+      headings.append(cell);
+    }
+    header.append(headings);
+    const body = element('tbody');
+    PILOT_TRIPLES.forEach(([, label, note], index) => {
+      const [subject, predicate, object] = pilot.triples[index];
+      const row = element('tr');
+      const role = element('th');
+      role.scope = 'row';
+      role.append(element('span', 'triple-pattern-role', label),
+        element('span', 'triple-pattern-note', note));
+      row.append(role, element('td', '', subject),
+        element('td', 'triple-pattern-predicate', predicate), element('td', '', object));
+      body.append(row);
+    });
+    table.append(header, body);
+    wrapper.append(table);
+    return wrapper;
+  }
+
   function pilotProfile(resource) {
     const content = $('profile-content');
     const pilot = resource.pilot;
     const overview = profileSection('Standardized comparison profile',
       profileFields(PILOT_FIELDS.map(([key, label]) => [label, pilot[key]])));
     const patterns = profileSection('Normalized triple pattern',
-      profileFields(PILOT_TRIPLES.map(([, label, note], index) => {
-        const [subject, predicate, object] = pilot.triples[index];
-        return [label + ' · ' + note, subject + '  —' + predicate + '→  ' + object];
-      })));
+      normalizedTripleTable(pilot));
     const structure = profileSection('Original schema figure',
       element('p', 'profile-note', 'Published source: ' + pilot.figure.label
         + '. Displayed as published; no reconstruction.'),
@@ -879,7 +769,6 @@
   }
 
   applyPilotProfiles();
-  renderPilot();
   checkboxes('focus', organizationTypes, value => resources.filter(r => r.focus === value).length,
     value => value + ' GeoKGs');
   checkboxes('domains', domains, value => resources.filter(r => r.domains.includes(value)).length);
