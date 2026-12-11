@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore geographic knowledge graphs by domain, knowledge organization and access.">
   <title>GeoKG Resource Atlas</title>
-  <link rel="stylesheet" href="resources.css?v=20261207-1">
-  <script src="data.js?v=20261207-2" defer></script>
-  <script src="app.js?v=20261207-1" defer></script>
+  <link rel="stylesheet" href="resources.css?v=20261211-pilot1">
+  <script src="data.js?v=20261211-pilot1" defer></script>
+  <script src="app.js?v=20261211-pilot1" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalogue">Skip to catalogue</a>
   <header class="site-header">
     <a class="brand" href="./">GeoKG <span>Resource Atlas</span></a>
     <nav aria-label="Related resources">
+      <a href="#pilot">Six-graph comparison</a>
       <a href="../">Literature catalogue</a>
       <a href="catalogue.csv" download>Catalogue CSV ↓</a>
       <a href="measurements.csv" download>Measurements CSV ↓</a>
@@ -24,6 +25,16 @@
       <h1 id="page-title">GeoKG Resource Atlas</h1>
       <p>Geospatial knowledge graphs, research prototypes and data services.</p>
       <div class="stats" id="stats"></div>
+    </section>
+    <section class="pilot" id="pilot" aria-labelledby="pilot-title">
+      <div class="pilot-header">
+        <div>
+          <p class="pilot-kicker">PILOT · FIRST SIX PROFILES</p>
+          <h2 id="pilot-title">One comparison frame, six GeoKGs</h2>
+        </div>
+        <p class="pilot-intro">The first six graphs now use the same ten evidence fields and the same three-slot triple anatomy. Each schema is the original published figure, identified by its source figure number.</p>
+      </div>
+      <div id="pilot-content"></div>
     </section>
     <div class="workspace">
       <aside>
