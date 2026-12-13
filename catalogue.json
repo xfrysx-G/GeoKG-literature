@@ -8,7 +8,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1111/tgis.70371",
     "summary": "",
-    "pilot": 1
+    "pilot": 1,
+    "field": "General Geographic Knowledge",
+    "orientation": "Fact",
+    "domain": "Address retrieval"
   },
   {
     "section": "5.1",
@@ -19,7 +22,10 @@
     "kind": "benchmark",
     "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/5ebcbc5e7470ff60057600fe43f73b4c-Abstract-Datasets_and_Benchmarks_Track.html",
     "summary": "",
-    "pilot": 2
+    "pilot": 2,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Spatiotemporal reasoning"
   },
   {
     "section": "5.1",
@@ -30,7 +36,10 @@
     "kind": "method",
     "url": "https://doi.org/10.3390/ijgi15020078",
     "summary": "",
-    "pilot": 3
+    "pilot": 3,
+    "field": "Transportation and Maritime",
+    "orientation": "Scene",
+    "domain": "Railway maintenance"
   },
   {
     "section": "5.1",
@@ -41,7 +50,10 @@
     "kind": "method",
     "url": "https://aclanthology.org/2026.findings-emnlp.1961/",
     "summary": "",
-    "pilot": 4
+    "pilot": 4,
+    "field": "Disaster and Emergency",
+    "orientation": "Scene",
+    "domain": "Disaster analytics"
   },
   {
     "section": "5.1",
@@ -49,10 +61,13 @@
     "authors": "Shengyuan Wang, Jie Feng, Tianhui Liu, Dan Pei and Yong Li",
     "year": 2025,
     "venue": "Findings of EMNLP 2025",
-    "kind": "benchmark",
+    "kind": "hybrid",
     "url": "https://aclanthology.org/2025.findings-emnlp.45/",
     "summary": "",
-    "pilot": 5
+    "pilot": 5,
+    "field": "Urban and Built Environment",
+    "orientation": "Fact",
+    "domain": "Urban geography"
   },
   {
     "section": "5.1",
@@ -63,7 +78,10 @@
     "kind": "method",
     "url": "https://doi.org/10.4230/LIPIcs.GIScience.2023.28",
     "summary": "",
-    "pilot": 6
+    "pilot": 6,
+    "field": "General Geographic Knowledge",
+    "orientation": "Fact",
+    "domain": "Map-based QA"
   },
   {
     "section": "5.1",
@@ -74,7 +92,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1145/3799682.3841078",
     "summary": "",
-    "pilot": 7
+    "pilot": 7,
+    "field": "Disaster and Emergency",
+    "orientation": "Scene",
+    "domain": "Wildfire information"
   },
   {
     "section": "5.1",
@@ -85,7 +106,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/ACCESS.2026.3695549",
     "summary": "",
-    "pilot": 8
+    "pilot": 8,
+    "field": "Transportation and Maritime",
+    "orientation": "Fact",
+    "domain": "Road addresses"
   },
   {
     "section": "5.1",
@@ -96,7 +120,10 @@
     "kind": "benchmark",
     "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Huang_PEACE_Empowering_Geologic_Map_Holistic_Understanding_with_MLLMs_CVPR_2025_paper.html",
     "summary": "",
-    "pilot": 9
+    "pilot": 9,
+    "field": "Hydrology and Geoscience",
+    "orientation": "Scene",
+    "domain": "Geologic mapping"
   },
   {
     "section": "5.1",
@@ -107,7 +134,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/ITSC60802.2025.11423447",
     "summary": "",
-    "pilot": 10
+    "pilot": 10,
+    "field": "Transportation and Maritime",
+    "orientation": "Process",
+    "domain": "Vehicle risk analysis"
   },
   {
     "section": "5.1",
@@ -118,7 +148,10 @@
     "kind": "benchmark",
     "url": "https://proceedings.mlr.press/v267/dihan25a.html",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Scene",
+    "domain": "Map reasoning"
   },
   {
     "section": "5.1",
@@ -129,7 +162,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1049/smc2.70009",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Urban and Built Environment",
+    "orientation": "Scene",
+    "domain": "Urban planning"
   },
   {
     "section": "5.1",
@@ -140,7 +176,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/13658816.2026.2696352",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Scene",
+    "domain": "Spatial reasoning"
   },
   {
     "section": "5.1",
@@ -151,7 +190,10 @@
     "kind": "benchmark",
     "url": "https://scholar.google.com/scholar?q=UrbanGeoEval%3A+A+City-Scale+Benchmark+for+Evaluating+Large+Language+Models+in+Geospatial+Reasoning",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Urban and Built Environment",
+    "orientation": "Scene",
+    "domain": "Urban spatial reasoning"
   },
   {
     "section": "5.2",
@@ -162,7 +204,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/17538947.2025.2468407",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Process",
+    "domain": "Indoor fire evacuation"
   },
   {
     "section": "5.2",
@@ -173,7 +218,10 @@
     "kind": "benchmark",
     "url": "https://papers.neurips.cc/paper_files/paper/2025/hash/5ebcbc5e7470ff60057600fe43f73b4c-Abstract-Datasets_and_Benchmarks_Track.html",
     "summary": "",
-    "pilot": 2
+    "pilot": 2,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Spatiotemporal reasoning"
   },
   {
     "section": "5.2",
@@ -184,7 +232,10 @@
     "kind": "benchmark",
     "url": "https://doi.org/10.1080/10095020.2025.2535523",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Scene",
+    "domain": "Geospatial code generation"
   },
   {
     "section": "5.2",
@@ -195,7 +246,10 @@
     "kind": "method",
     "url": "https://aclanthology.org/2026.findings-emnlp.1961/",
     "summary": "",
-    "pilot": 4
+    "pilot": 4,
+    "field": "Disaster and Emergency",
+    "orientation": "Scene",
+    "domain": "Disaster analytics"
   },
   {
     "section": "5.2",
@@ -206,7 +260,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/20964471.2026.2689760",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Fact",
+    "domain": "Geospatial code analysis"
   },
   {
     "section": "5.2",
@@ -217,7 +274,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/ACCESS.2026.3695549",
     "summary": "",
-    "pilot": 8
+    "pilot": 8,
+    "field": "Transportation and Maritime",
+    "orientation": "Fact",
+    "domain": "Road addresses"
   },
   {
     "section": "5.2",
@@ -228,7 +288,10 @@
     "kind": "benchmark",
     "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Huang_PEACE_Empowering_Geologic_Map_Holistic_Understanding_with_MLLMs_CVPR_2025_paper.html",
     "summary": "",
-    "pilot": 9
+    "pilot": 9,
+    "field": "Hydrology and Geoscience",
+    "orientation": "Scene",
+    "domain": "Geologic mapping"
   },
   {
     "section": "5.2",
@@ -239,7 +302,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/ITSC60802.2025.11423447",
     "summary": "",
-    "pilot": 10
+    "pilot": 10,
+    "field": "Transportation and Maritime",
+    "orientation": "Process",
+    "domain": "Vehicle risk analysis"
   },
   {
     "section": "5.2",
@@ -250,7 +316,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=LLM-Powered+Natural+Language+Interaction+for+Voxel-Based+Underground+Digital+Twin+Using+Task-Aware+Retrieval+and+Prompt+Engineering",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Urban and Built Environment",
+    "orientation": "Scene",
+    "domain": "Underground digital twins"
   },
   {
     "section": "5.2",
@@ -261,7 +330,10 @@
     "kind": "benchmark",
     "url": "https://proceedings.mlr.press/v267/dihan25a.html",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Scene",
+    "domain": "Map reasoning"
   },
   {
     "section": "5.2",
@@ -272,7 +344,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.envsoft.2025.106399",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Urban and Built Environment",
+    "orientation": "Scene",
+    "domain": "3D scene modelling"
   },
   {
     "section": "5.2",
@@ -283,7 +358,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/13658816.2026.2724505",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Scene",
+    "domain": "Geospatial data discovery"
   },
   {
     "section": "5.3",
@@ -294,7 +372,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1145/3764912.3770813",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Urban and Built Environment",
+    "orientation": "Scene",
+    "domain": "Neighbourhood services"
   },
   {
     "section": "5.3",
@@ -305,7 +386,10 @@
     "kind": "method",
     "url": "https://arxiv.org/abs/2510.08012",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Next-place recommendation"
   },
   {
     "section": "5.3",
@@ -316,7 +400,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1145/3770855.3818010",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Next-place recommendation"
   },
   {
     "section": "5.3",
@@ -327,7 +414,10 @@
     "kind": "method",
     "url": "https://doi.org/10.3233/FAIA251463",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Crowd management"
   },
   {
     "section": "5.3",
@@ -338,7 +428,10 @@
     "kind": "method",
     "url": "https://arxiv.org/abs/2509.12350",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Next-place recommendation"
   },
   {
     "section": "5.3",
@@ -349,7 +442,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.ipm.2026.104824",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Next-place recommendation"
   },
   {
     "section": "5.3",
@@ -360,7 +456,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/TKDE.2025.3545958",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Next-place recommendation"
   },
   {
     "section": "5.3",
@@ -371,7 +470,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/AIITA69518.2026.11567042",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Process",
+    "domain": "Travel recommendation"
   },
   {
     "section": "5.3",
@@ -382,7 +484,10 @@
     "kind": "method",
     "url": "https://doi.org/10.3233/FAIA251450",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Tourism and Human Mobility",
+    "orientation": "Scene",
+    "domain": "Itinerary planning"
   },
   {
     "section": "5.3",
@@ -393,7 +498,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/IBDAP69915.2026.11677988",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Process",
+    "domain": "Air quality and routing"
   },
   {
     "section": "5.4",
@@ -404,7 +512,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=AnRe%3A+Analogical+Replay+for+Temporal+Knowledge+Graph+Forecasting",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -415,7 +526,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=Critic+Rule+Induction%3A+Improving+Temporal+Knowledge+Graph+Forecasting+with+Generator-Critic+Language+Models",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -426,7 +540,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=From+Implicit+Graph+Encoding+to+Explicit+Evidence%3A+A+Training-Free+LLM+Framework+for+Temporal+Knowledge+Graph+Reasoning",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -437,7 +554,10 @@
     "kind": "method",
     "url": "https://aclanthology.org/2024.findings-naacl.268/",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -448,7 +568,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=Intelligent+Perception+and+Early+Warning+Framework+for+Agricultural+Product+Supply+Chain+Risks+Based+on+Large+Language+Model+and+Knowledge+Graph",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Socioeconomic and Geopolitical",
+    "orientation": "Process",
+    "domain": "Agricultural supply chains"
   },
   {
     "section": "5.4",
@@ -459,7 +582,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1109/TKDE.2026.3674110",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Hydrology and Geoscience",
+    "orientation": "Process",
+    "domain": "Ocean temperature"
   },
   {
     "section": "5.4",
@@ -470,7 +596,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=ONSEP%3A+A+Novel+Online+Neural-Symbolic+Framework+for+Event+Prediction+Based+on+Large+Language+Model",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -481,7 +610,10 @@
     "kind": "method",
     "url": "https://doi.org/10.3390/app16126232",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Process",
+    "domain": "Rainstorm disaster chains"
   },
   {
     "section": "5.4",
@@ -492,7 +624,10 @@
     "kind": "method",
     "url": "https://scholar.google.com/scholar?q=STK-Adapter%3A+Incorporating+Evolving+Graph+and+Event+Chain+for+Temporal+Knowledge+Graph+Extrapolation",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "General Geographic Knowledge",
+    "orientation": "Process",
+    "domain": "Temporal graph forecasting"
   },
   {
     "section": "5.4",
@@ -503,7 +638,10 @@
     "kind": "method",
     "url": "https://doi.org/10.5220/0013066900003838",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Process",
+    "domain": "Traffic forecasting"
   },
   {
     "section": "5.4",
@@ -514,7 +652,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1007/978-981-95-8525-0_8",
     "summary": "The paper constructs a spatiotemporal knowledge graph and uses a Temporal Prize-Collecting Steiner Tree (T-PCST) algorithm to retrieve compact, task-relevant subgraphs for interpretable traffic-flow prediction.",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Process",
+    "domain": "Traffic forecasting"
   },
   {
     "section": "5.5",
@@ -525,7 +666,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.ijdrr.2024.104804",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Scene",
+    "domain": "Emergency decisions"
   },
   {
     "section": "5.5",
@@ -536,7 +680,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/10095020.2025.2514813",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Fact",
+    "domain": "Earthquake response"
   },
   {
     "section": "5.5",
@@ -547,7 +694,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1145/3664647.3681705",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Socioeconomic and Geopolitical",
+    "orientation": "Scene",
+    "domain": "Urban industry"
   },
   {
     "section": "5.5",
@@ -558,7 +708,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1080/00207543.2026.2702057",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Socioeconomic and Geopolitical",
+    "orientation": "Process",
+    "domain": "Industrial supply chains"
   },
   {
     "section": "5.5",
@@ -569,7 +722,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.tust.2026.107569",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Process",
+    "domain": "Tunnel fires"
   },
   {
     "section": "5.5",
@@ -580,7 +736,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.autcon.2025.106632",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Scene",
+    "domain": "Bridge maintenance"
   },
   {
     "section": "5.5",
@@ -591,7 +750,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1145/3813822.3814028",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Scene",
+    "domain": "UAV task allocation"
   },
   {
     "section": "5.5",
@@ -602,7 +764,10 @@
     "kind": "method",
     "url": "https://doi.org/10.2166/hydro.2026.248",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Scene",
+    "domain": "Flood planning"
   },
   {
     "section": "5.5",
@@ -613,7 +778,10 @@
     "kind": "method",
     "url": "https://doi.org/10.1007/s13753-026-00715-z",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Disaster and Emergency",
+    "orientation": "Process",
+    "domain": "Multi-hazard warning"
   },
   {
     "section": "5.5",
@@ -624,6 +792,9 @@
     "kind": "method",
     "url": "https://doi.org/10.1016/j.ocecoaman.2026.108366",
     "summary": "",
-    "pilot": null
+    "pilot": null,
+    "field": "Transportation and Maritime",
+    "orientation": "Scene",
+    "domain": "Coastal navigation"
   }
 ]

@@ -9,7 +9,7 @@
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#pilot"><img width="33" height="33" src="favicon.svg" alt="">GeoKG <span>Research Library</span></a>
-<nav><a href="#pilot" id="tab1">Evidence cards</a><a href="#catalogue" id="tab2">Full catalogue</a></nav>
+<nav><a href="#pilot" id="tab1">Evidence cards</a><a href="#findings" id="tab3">Pilot findings</a><a href="#catalogue" id="tab2">Full catalogue</a></nav>
 <a class="download" href="pilot.csv" download id="download"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Download CSV</a>
 </div></header>
 <main>
@@ -23,18 +23,18 @@
 <section id="pilot">
 <div class="tools"><h2>Evidence cards <small id="count" aria-live="polite"></small></h2><div class="actions">
 <input type="search" id="query" aria-label="Search evidence cards" placeholder="Find a study or author…">
-<select id="orientation" aria-label="Orientation"><option value="">All orientations</option></select>
-<select id="domain" aria-label="Domain"><option value="">All domains</option></select>
+<select id="orientation" aria-label="Topic orientation"><option value="">All orientations</option></select>
+<select id="domain" aria-label="Subdomain"><option value="">All subdomains</option></select>
 <button class="clear">Reset</button>
 </div></div>
 <div class="scale"><div id="grades" role="group" aria-label="Filter by final grade"></div><button id="guide">Grading guide <b>?</b></button></div>
-<div class="hint">Select a card for experiment details and the five capabilities. Each grade describes evidence for a GeoKG contribution. The numbers come from different tasks and cannot be ranked across papers.</div>
+<div class="hint">Select a card to compare results, inspect five capabilities and review 12 criteria. Each paper has one grade for the evidence of a GeoKG contribution.</div>
 <div id="cards"></div>
 <p class="hint">The pilot follows the first ten entries in the original catalogue. All ten appear in §5.1. The full catalogue includes 51 distinct papers across five sections.</p>
 </section>
-<section id="catalogue" hidden>
-<div class="tools"><h2>Literature catalogue <small id="total"></small></h2><div class="actions"><input id="search" type="search" aria-label="Search the catalogue" placeholder="Title, author, venue or topic…"><select aria-label="Paper type" id="kind"><option value="">All types</option><option value="method">Method</option><option value="benchmark">Benchmark</option></select><button class="reset">Reset filters</button></div></div>
-<div class="library"><aside><div class="over">Review sections</div><div id="sections"></div><p>Each title appears once. Studies that span sections retain all their section labels. Only the ten pilot papers have evidence profiles.</p></aside><div id="results"></div></div></section>
+<section id="findings" hidden></section><section id="catalogue" hidden>
+<div class="tools"><h2>Literature catalogue <small id="total"></small></h2><div class="actions"><input id="search" type="search" aria-label="Search the catalogue" placeholder="Title, author, venue or topic…"><select aria-label="Paper type" id="kind"><option value="">All types</option><option value="method">Method</option><option value="benchmark">Benchmark</option><option value="hybrid">Benchmark + method</option></select><select id="catField" aria-label="Broad domain"><option value="">All domains</option></select><select id="catOrient" aria-label="Topic orientation"><option value="">All orientations</option></select><button class="reset">Reset filters</button></div></div>
+<div class="library"><aside><div class="over">Review sections</div><div id="sections"></div><p>Each title appears once. Studies that span sections retain all their section labels. Only ten pilot papers have evidence grades. The other 41 have provisional topic labels based on catalogue descriptions. A topic label does not establish GeoKG use.</p></aside><div id="results"></div></div></section>
 <footer>GeoKG Research Library <a href="#top">Back to top ↑</a></footer>
 </div></main>
 <dialog aria-labelledby="detail-title"><div class="dialogbar"><div class="over" id="dlabel"></div><button id="close" aria-label="Close">×</button></div><div id="details"></div></dialog>
