@@ -257,3 +257,21 @@ details summary{cursor:pointer;font-weight:600;font-size:13px;color:#21664f;padd
 nav{font-size:12px;justify-content:space-between;gap:6px}#graphs .tools,.tools{flex-wrap:wrap}#graphs .actions{flex-wrap:wrap}#findings .tools{flex-wrap:wrap;gap:6px}
 #cards .summary{margin-bottom:8px}.switch{gap:11px}.figure{max-width:100%}.switch button{font-size:12px}.facts>div{padding:9px}.facts b{overflow-wrap:anywhere}}
 @media(max-width:450px){nav{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:0 15px}nav a{height:34px}.bar{padding-bottom:0;gap:5px}.switch{gap:8px}.switch button{font-size:11.5px}}
+.bar .brand{font-size:16px;letter-spacing:-.25px;line-height:1.2;flex-shrink:0}
+.brand strong{font-weight:650}
+.brand strong span{display:block;font:inherit;letter-spacing:inherit;color:var(--dark)}
+.brand img{width:36px;height:36px;flex:none}
+.bar .download,footer a{white-space:nowrap;flex-shrink:0}
+footer{gap:12px;flex-wrap:wrap}
+@media(max-width:950px){
+ .bar{height:auto;flex-wrap:wrap;padding-top:11px;row-gap:6px}
+ .bar nav{order:3;width:100%;height:42px}
+}
+@media(max-width:450px){
+ .bar .brand{font-size:14px;gap:7px}
+ .bar .brand img{width:31px;height:31px}
+ .bar .download{padding:11px}
+ .bar .download span{display:none}
+ .bar nav{height:auto}
+ footer{font-size:12px}
+}
