@@ -12,7 +12,12 @@ UUKG,uukg,Entity Types,Entity types,,8,Shared schema,UrbanKG schema,§2.2 · Tab
 UUKG,uukg,Relation Types,Relation types,,13,Shared schema,UrbanKG schema,§2.2 · Tables 2–3,https://arxiv.org/abs/2306.11443
 KnowWhereGraph,knowwheregraph,Triples,RDF triples,>,28000000000,Graph snapshot,Ontology paper snapshot,Abstract,https://doi.org/10.1016/j.websem.2024.100842
 Geographic Evolutionary KG,geographic-evolutionary-knowledge-graph,Entities,Entities,>,140000,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
+DDE Geoscience KG,dde-geoscience-knowledge-graph,Triples,RDF triples,,150000000,Component,"Geoscience Academic KG, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
 Km4City / Snap4City,km4city-snap4city,Triples,RDF triples,>,81000000,Graph snapshot,"Initial repository, 2015",Repository size,https://arxiv.org/abs/1508.01086
+LinkedGeoData,linkedgeodata,Triples,Node triples,≈,65000000,Component,Node triples · 2011,§8,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf
+LinkedGeoData,linkedgeodata,Triples,Way triples,≈,66000000,Component,Way triples · 2011,§8,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf
+Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,21374,Study sample,"Tianjin Port AIS, 2022-01 to 2022-05","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
+Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,12885,Study sample,"Shanghai Port and surrounding berth areas, 2021","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
 Ship collision KG,ship-collision-accident-knowledge-graph,Nodes,Nodes,,910,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
 GeoLink,geolink,Triples,RDF triples,≈,48000000,Graph snapshot,2017 snapshot described in the article,Article text,https://doi.org/10.1080/20964471.2018.1469291
 GDKG,geospatial-data-retrieval-knowledge-graph,Nodes,Nodes,,14830,Graph snapshot,"GDKG, published experiment",GDKG construction,https://doi.org/10.1080/17538947.2025.2510566

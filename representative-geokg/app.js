@@ -81,9 +81,18 @@ function render(){
  $('results').innerHTML=matches.length?`<table class="catalog"><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${matches.map(r=>`<tr data-id="${r.id}"><th scope="row"><div class="name"><input type="checkbox" aria-label="Compare ${E(r.name)}" data-pick="${r.id}"><a translate="no" href="#resource-${r.id}" title="${E(r.full)}">${E(r.name)}</a></div></th><td data-field="GeoKG Type">${type(r.type)}</td><td data-field="Domain">${r.domain.map(E).join(' · ')}</td><td data-field="Core Entities">${pills(r.entities)}</td><td data-field="Graph Size">${scale(r)}</td><td data-field="Access"><div class="access">${access(r)}</div></td></tr>`).join('')}</tbody></table>`:'<p class="empty">No resources match these filters. Try a broader search or clear the filters.</p>';
  selection();
 }
-function sizeDetail(r){
- if(!r.size.length)return dash(r.sizeNote);
- return r.size.map(m=>`<div class="metric"><b translate="no">${m.qualifier||''}${exact(m.value)}</b> ${E(m.metric)}<small>${E(m.scope)} · ${link(m.url,m.locator)}</small></div>`).join('');
+
+function sizes(r,side){
+ const columns=['Entities / Nodes','Triples','Entity Types','Relation Types'];
+ const cards=columns.map(col=>{
+  const rows=r.size.filter(x=>col==='Entities / Nodes'?['Entities','Nodes'].includes(x.field):x.field===col);
+  const label=col===columns[0]&&rows.length?rows[0].field:col;
+  const missing=col==='Triples'&&r.subsetTriples.length?'The source counts components or samples separately. See the values below.':col==='Triples'&&['ship-collision-accident-knowledge-graph','geospatial-data-retrieval-knowledge-graph'].includes(r.id)?'The source counts edges. A graph-wide triple count is unavailable.':r.sizeNote||('The reviewed source does not give a comparable '+col.toLowerCase()+' count for this graph.');
+  const counts=rows.map(m=>`<div class="statValue"><b translate="no">${E(m.qualifier)}${exact(m.value)}</b><small>${E(m.scope)} · ${link(m.url,m.locator)}</small></div>`).join('');
+  return `<div class="stat ${col==='Triples'?'tripleCount':''}"><span>${label}</span>${counts||dash(missing)}</div>`;
+ }).join('');
+ const extra=r.subsetTriples.length?`<div class="subset"><strong>Triples by component or sample</strong>${r.subsetTriples.map(m=>`<div><b translate="no">${E(m.qualifier)}${exact(m.value)}</b> · ${E(m.scope)} · ${link(m.url,m.locator)}</div>`).join('')}</div>`:'';
+ return `<div class="statsGrid">${cards}</div>${extra}`;
 }
 function dateSpan(t){
  if(t.period)return t.period;
@@ -104,20 +113,32 @@ const sections=[
  ['Basic Information',[
   ['Resource Name',r=>`<strong translate="no">${E(r.full)}</strong>`],
   ['Resource Type',r=>r.kind==='Research works'?'Research work':'Data product / platform'],
-  ['GeoKG Type',r=>type(r.type)],['Domain',r=>pills(r.domain)]]],
- ['Knowledge Representation',[
-  ['Core Entities',r=>pills(r.entities)],['Core Relations',relations],
+  ['GeoKG Type',r=>type(r.type)],['Domain',r=>pills(r.domain)],
   ['Spatial Representation',r=>r.spatial.length?pills(r.spatial):dash('The reviewed schema does not specify one of the eight spatial representations. A study area alone is insufficient.')],
   ['Temporal Representation',r=>r.temporal.length?pills(r.temporal):dash('No explicit time representation was verified in the graph. Input dates and release dates are recorded separately.')]]],
- ['Scale & Coverage',[['Graph Size',sizeDetail],['Coverage',coverage]]],
+ ['Scale & Coverage',[['Graph Size',sizes],['Coverage',coverage]]],
+ ['Knowledge Representation',[
+  ['Core Entities',r=>pills(r.entities)],
+  ['Core Relations',(r,side)=>r.relations.length?'<details class="examples"><summary>Relation examples</summary>'+relations(r,side)+'</details>':relations(r,side)]]],
  ['Access & Reference',[
   ['Availability',(r,side)=>side?access(r):r.links.map(v=>`<div class="source"><b>${v.mode}</b> ${link(v.url,v.title)}</div>`).join('')],
   ['Source & License',(r,side)=>`<div class="license">${r.license?E(r.license):dash('The reviewed sources do not establish a license for this resource. Check the provider before reuse.')}${!side&&r.licenseNote?'<small>'+E(r.licenseNote)+'</small>':''}</div>${(side?r.sources.slice(0,1):r.sources).map(s=>'<div class="citation">'+link(s.url,s.title)+'</div>').join('')}`]]]
 ];
+
+const graphicLabels={schema:'Original schema',overview:'Schema overview','schema-table':'Schema table',conceptual:'Conceptual model',instance:'Instance graph',example:'Instance overview'};
+const graphicHeading=f=>({conceptual:'Conceptual model',instance:'Instance graph',example:'Instance graph','schema-table':'Schema table'}[f.role]||'Schema');
+function graphics(r){
+ if(!r.figures.length)return `<section class="visual"><h3>Schema</h3><div class="missingFig">The publisher preview does not show a verifiable schema diagram. ${link(r.sources[1].url,'View source')}</div></section>`;
+ const main=r.figures[0];
+ const titles=r.figures.map(f=>graphicLabels[f.role]);
+ const heading=graphicHeading(main);
+ const switches=r.figures.length>1?`<div class="figTabs" role="group" aria-label="Available figures">${r.figures.map((f,i)=>`<button type="button" data-graphic="${i}" aria-pressed="${i===0}">${titles[i]}</button>`).join('')}</div>`:'';
+ const drawings=r.figures.map((f,i)=>`<figure data-art="${i}" ${i?'hidden':''}><button type="button" class="zoom" data-zoom="${i}" aria-label="Enlarge ${E(f.title)}"><img src="${imgSrc(f.file)}" alt="${E(f.title)}"><span>Enlarge ↗</span></button><figcaption><strong>${titles[i]}</strong> · ${link(f.source,f.title)}<small>${E(f.credit)} ${f.license?link(f.licenseUrl||'https://creativecommons.org/licenses/by/4.0/',f.license):E(f.rights)}</small></figcaption></figure>`).join('');
+ return `<section class="visual"><h3>${heading}</h3>${switches}${drawings}</section>`;
+}
 function details(r){
- const body=sections.map(([title,items])=>`<section><h3>${E(title)}</h3><dl>${items.map(([name,f])=>`<div><dt>${name}</dt><dd>${f(r,false)}</dd></div>`).join('')}</dl></section>`).join('');
- const diagrams=r.figures.map((f,i)=>`<figure><button class="zoom" data-zoom="${i}" aria-label="Enlarge diagram"><img src="${imgSrc(f.file)}" alt="${E(f.title)}"></button><figcaption>${link(f.source,f.title)} · ${E(f.credit)} ${f.license?link(f.licenseUrl||'https://creativecommons.org/licenses/by/4.0/',f.license):''}</figcaption></figure>`).join('');
- return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p>${body}${diagrams?'<details><summary>Diagrams · '+r.figures.length+'</summary>'+diagrams+'</details>':''}<details><summary>Research notes</summary><dl><div><dt>Team</dt><dd>${E(r.team)}</dd></div><div><dt>Version</dt><dd>${E(r.release)}</dd></div>${Object.entries(r.more).map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
+ const blocks=sections.map(([title,items])=>`<section><h3>${E(title)}</h3><dl>${items.map(([name,f])=>`<div class="${name==='Graph Size'?'sizeField':''}"><dt>${name}</dt><dd>${f(r,false)}</dd></div>`).join('')}</dl></section>`);
+ return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p><div class="profileTop">${blocks[0]}${graphics(r)}</div>${blocks.slice(1).join('')}<details><summary>Research notes</summary><dl><div><dt>Team</dt><dd>${E(r.team)}</dd></div><div><dt>Version</dt><dd>${E(r.release)}</dd></div>${Object.entries(r.more).map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
 }
 function comparison(){
  const rows=[...selected].map(k=>R.find(r=>r.id===k));
@@ -128,8 +149,8 @@ function guide(){
  <p>Open a resource to inspect its sources. Select two to four rows to compare all twelve fields. Hover over a dash or tap it to see why a value is missing.</p>
  <h3>GeoKG Type</h3><p>${type('Fact')} Places, entities and attributes. &nbsp; ${type('Scene')} Objects in a shared context. &nbsp; ${type('Process')} Events, changes and causal sequences.</p>
  <h3>Graph Size</h3><p>Counts refer to a named graph snapshot or a shared schema. The catalogue rounds large numbers. Open a record for exact values and qualifiers. K, M and B mean thousand, million and billion. The symbol ≈ indicates an estimate and &gt; a lower bound. A dash leaves the value unknown.</p>
- <p>Input samples, papers, paths, experiments and selected node classes are excluded. The catalogue preserves the authors’ use of entities or nodes. Edge counts are never converted into triples.</p>
- <h3>Knowledge Representation</h3><p>Tags describe documented modelling choices. Dates of input collection appear in Coverage. Core relations include original predicates and short descriptions of published links. Instances are marked separately.</p>
+ <p>The Triples field counts statements in the reported graph. Component and sample counts appear separately and do not contribute to graph totals. The catalogue preserves the authors’ use of entities or nodes. Edge counts are never converted into triples.</p>
+ <h3>Knowledge Representation</h3><p>Spatial and temporal tags appear under Basic Information. Dates of input collection appear in Coverage. Core relations include original predicates and short descriptions of published links. Expand Relation examples to see individual triples. </p>
  <dl>${[...spatial,...temporal].map((v,i)=>`<div><dt>${v}</dt><dd>${['Names, addresses and administrative codes','Point coordinates','Linear geometry','Area geometry','Index cells and regular grids','Containment, intersection or adjacency','Relative position, bearing or distance','Connectivity and paths','Dates and instants','Start and end times or validity','Order, duration or overlap','Measurements or observations over time','Historical versions or states','Changes between states','Named historical or geological periods'][i]}</dd></div>`).join('')}</dl>
  <h3>Domain</h3><p>Short names map to the subject fields used in the empirical evidence catalogue. Search accepts either label.</p><dl>${Object.entries(domains).map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
  <h3>Access</h3><p>Download links include documented access instructions. API and Query cover services and query endpoints. Code links to project repositories. Paper indicates that the catalogue only identifies a publication. Check the terms for the specific dataset and version. Diagram licenses are separate.</p>`;
@@ -157,7 +178,7 @@ function route(){
  const idx=matches.indexOf(current);
  $('prev').hidden=$('next').hidden=idx<0||matches.length<2;
  $('crumb').textContent=current?(idx>=0?'Resource '+(idx+1)+' / '+matches.length:'Resource'):'GeoKG Resource Atlas';
- dialog.classList.toggle('wide',side);
+ dialog.classList.toggle('wide',side);dialog.classList.toggle('profile',Boolean(current));
  $('content').innerHTML=current?details(current):side?comparison():guide();
  document.body.classList.add('locked');
  if(!dialog.open)dialog.showModal();
@@ -208,6 +229,13 @@ document.addEventListener('click',e=>{
  if(el){tip(el);return}hideTip();
  const row=e.target.closest('[data-id]');
  if(row&&!e.target.closest('a,button,input')&&!window.getSelection().toString())location.hash='#resource-'+row.dataset.id;
+ const tab=e.target.closest('[data-graphic]');
+ if(tab){
+  const panel=tab.closest('.visual');
+  panel.querySelector('h3').textContent=graphicHeading(current.figures[tab.dataset.graphic]);
+  panel.querySelectorAll('[data-graphic]').forEach(x=>x.setAttribute('aria-pressed',String(x===tab)));
+  panel.querySelectorAll('[data-art]').forEach(x=>x.hidden=x.dataset.art!==tab.dataset.graphic);
+ }
  const zoom=e.target.closest('[data-zoom]');
  if(zoom&&current){
   const f=current.figures[zoom.dataset.zoom];

@@ -186,3 +186,45 @@ dl>div{grid-template-columns:minmax(0,1fr);gap:5px}
 footer{font-size:13px}
 }
 @media(max-width:390px){nav{gap:9px;font-size:12px}.brand svg{display:none}#types button{padding:0 2px}.top{gap:5px}.bar #hint{width:100%}}
+dialog.profile{width:min(1160px,95vw)}
+.profileTop{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.profileTop>*{min-width:0}
+.profileTop dl>div{grid-template-columns:36% minmax(0,1fr);gap:10px;padding:10px 0;font-size:14px}
+.visual .zoom{position:relative;padding:6px;background:#fff}
+.visual .zoom img{height:clamp(195px,28vh,328px)}
+.visual .zoom span{position:absolute;bottom:5px;right:6px;padding:3px 8px;border-radius:5px;color:white;background:#123d36e6;font-size:12px}
+.visual figure{margin:10px 0 0}
+.visual figcaption{margin-top:6px;line-height:1.4}
+.visual figcaption small{display:block;font-size:12px;margin-top:2px}
+.figTabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.figTabs button{font-size:12px;padding:4px 9px}
+.figTabs [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.missingFig{padding:18px;margin-top:14px;background:var(--wash);color:var(--gray)}
+dl>.sizeField{display:block}
+.sizeField dt{margin:0 0 8px}
+.statsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{padding:11px 14px;background:var(--wash);border:1px solid #e2ebe5;border-radius:7px}
+.stat>span{display:block;font-size:13px;color:var(--gray);font-weight:600}
+.stat.tripleCount{background:#e6f3ed;border-color:#a3c7b4}
+.statValue{margin-top:4px}
+.statValue+.statValue{border-top:1px solid #ccddd2;padding-top:5px;margin-top:6px}
+.statValue b{font:600 clamp(16px,1.55vw,21px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:-.02em;color:#124f41;font-variant-numeric:tabular-nums}
+.statValue small{display:block;font-size:12px}
+.stat .dash{margin:4px 0}
+.subset{border-left:3px solid #b18446;padding:8px 14px;margin-top:10px;background:#fbf8ee;font-size:13px}
+.side .statsGrid{grid-template-columns:1fr;gap:5px}
+.side .stat{padding:7px 9px}
+.side .statValue b{font-size:16px}
+.examples{border:0}
+.examples summary{padding:0 0 4px}
+.examples[open] summary{padding-bottom:10px}
+@media(max-width:890px){
+ .profileTop{grid-template-columns:1fr;gap:0}
+ .statsGrid{grid-template-columns:1fr 1fr}
+ .profileTop dl>div{padding:7px 0}
+ .profileTop .visual .zoom img{height:auto;max-height:320px}
+}
+@media(max-width:485px){
+ .stat{padding:8px}.statsGrid{gap:5px}.statValue b{font-size:14px}
+ .profileTop dl>div{grid-template-columns:40% minmax(0,1fr);font-size:13px}
+}
