@@ -16,27 +16,24 @@ function byEvidence(studies,selected){
  const rank=s=>gradeRank[selected(s)?.grade]??0;
  return studies.sort((a,b)=>rank(b)-rank(a));
 }
-const tier={E4:'Diamond',E3:'Platinum',E2:'Silver',E1:'Bronze'};
+const tier=D.grade_labels;
+function gradePill(g){
+ return '<span class="badge '+g+' notranslate" translate="no" title="'+E(D.grades[g])+'">'+g+' · '+tier[g]+'</span>';
+}
 const arrow={Improved:'↑',Declined:'↓',Mixed:'↕',Unchanged:'=', 'Cannot determine':'–'};
 function badge(c){
  const g=grade(c);
  if(!c?.grade)return `<span class="neutral">${D.grades[g]}</span>`;
- return `<span class="badge ${g}" title="${tier[g]} · ${D.grades[g]}">${g}</span><span class="direction ${c.effect.split(' ')[0]}">${arrow[c.effect]} ${c.effect}</span>`;
+ return gradePill(g)+'<span class="direction '+c.effect.split(' ')[0]+'">'+arrow[c.effect]+' '+E(c.effect)+'</span>';
 }
-// Translate measurement units explicitly and keep decimal separators out of machine translation.
-const translateUnits=text=>text.replace(/ pp\b/g,' 个百分点').replace(/ percentage points/g,' 个百分点').replace(/ (?:overall )?points/g,' 分');
-const chineseUnits=()=>/^zh\b/i.test(document.documentElement?.lang||'')||/^zh\b/i.test(globalThis.navigator?.language||'');
+// Localize explanatory labels only. The reported values and units stay in English.
+const chineseLabels=()=>/^zh\b/i.test(document.documentElement?.lang||'')||/^zh\b/i.test(globalThis.navigator?.language||'');
 function reading(value){
- const zh=translateUnits(value);
- const attrs=zh===value?'':' data-en="'+E(value)+'" data-zh="'+E(zh)+'"';
- return '<span class="notranslate reading" translate="no"'+attrs+'>'+E(chineseUnits()?zh:value)+'</span>';
-}
-function measuredText(text){
- return E(text).replace(/[+−]?\d+(?:\.\d+)? (?:percentage |overall )?points\b/g,reading);
+ return '<span class="notranslate reading" translate="no">'+E(value)+'</span>';
 }
 if(typeof MutationObserver!=='undefined'){
  new MutationObserver(()=>{
-  const lang=chineseUnits()?'zh':'en';
+  const lang=chineseLabels()?'zh':'en';
   root.querySelectorAll('.reading[data-zh]').forEach(el=>{el.textContent=el.dataset[lang]});
  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
@@ -46,25 +43,13 @@ function num(o,v,delta=false){
  if(o.unit==='s'&&o.metric_code==='training_time'){
   return sign+[Math.floor(a/3600)+' h',Math.floor(a%3600/60)+' min',a%60+' s'].filter(x=>!x.startsWith('0 ')).join(' ');
  }
- const value=a.toLocaleString('en-US',{minimumFractionDigits:o.precision,maximumFractionDigits:o.precision});
+ const digits=(!delta&&v===o.baseline?o.baseline_precision:null)??o.precision;
+ const value=a.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
  if(o.denominator&&!delta)return value+'/'+o.denominator;
- const unit=o.unit==='%'?(delta?' percentage points':'%'):['score','RMSE','κ'].includes(o.unit)?'':' '+(delta&&a===1&&o.unit==='answers'?'answer':o.unit);
+ const unit=o.unit==='%'?(delta?' pp':'%'):['score','RMSE','κ'].includes(o.unit)?'':' '+(delta&&a===1&&o.unit==='answers'?'answer':o.unit);
  return sign+value+unit;
 }
-const isScaled=o=>o.unit==='score'&&DB.metrics[o.metric_code]?.minimum===0&&DB.metrics[o.metric_code]?.maximum===1;
-const asPercent=o=>o.unit==='%'||isScaled(o);
-function displayNum(o,v,delta=false){
- if(v==null)return '—';
- if(!asPercent(o))return num(o,v,delta);
- const scaled=isScaled(o),decimal=scaled?Math.max(0,o.precision-2):o.precision;
- const mag=(Math.abs(v)*(scaled?100:1)).toFixed(decimal);
- return (delta?(v>0?'+':v<0?'−':''):'')+mag+(delta?'':'%');
-}
-function relativeChange(o){
- if(o.baseline==null||o.baseline===0||o.delta==null)return '—';
- return (o.delta>0?'+':o.delta<0?'−':'')+(Math.abs(o.delta/o.baseline)*100).toFixed(2)+'%';
-}
-function pair(o){return o.baseline==null?displayNum(o,o.result):displayNum(o,o.baseline)+' → '+displayNum(o,o.result)}
+function pair(o){return o.baseline==null?num(o,o.result):num(o,o.baseline)+' → '+num(o,o.result)}
 function countHigher(c){
  const focus=rows(c).filter(r=>c.focus.includes(r.id));
  return focus.filter(o=>o.result>o.baseline).length+'/'+focus.length+' models ↑';
@@ -143,37 +128,46 @@ function list(){
 }
 const sourceNote='NR means the target value was not reported. Not tested means the applicable question was not evaluated. N/A means it falls outside the design. None of these values counts as zero.';
 function table(headers,body){
- return `<div class="scroll"><table class="smallTable"><thead><tr>${headers.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${body.map(r=>'<tr>'+r.map((x,i)=>i?'<td>'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ const labels=headers.map(h=>E(h.replace(/<[^>]+>/g,'')));
+ return `<div class="scroll"><table class="smallTable"><thead><tr>${headers.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${body.map(r=>'<tr>'+r.map((x,i)=>i?'<td data-label="'+labels[i]+'">'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
 }
 function outcomeTable(c){
- const list=rows(c),main=list.filter(o=>!o.secondary),other=list.filter(o=>o.secondary);
- if(main[0].observation)return table(['Task','Query','Observed example','Source'],main.map((o,i)=>[E(o.metric),brief(['Paris churches','German cities >500k','UK universities >100 years'][i]),E(['Wikidata identifiers + coordinates','Include city subclasses','Founding year + subclasses'][i]),ref(o)]));
- const percent=main.every(asPercent);
- const baseline=E(c.baseline),tested=E(c.tested==='Expert graph'?'DisasterLex (expert graph)':c.tested);
- let h=table(['Measure',baseline,tested,percent?'Difference (percentage points)':'Difference','Source'],main.map(o=>[
-  E(o.metric)+(o.subgroup?'<small class="notranslate" translate="no">'+E(o.subgroup)+'</small>':'')+'<small>'+E(o.evidence_type.startsWith('Direct accuracy')?'Accuracy · hallucination proxy':o.evidence_type)+(o.better==='lower'?' ↓':o.better?' ↑':'')+'</small>',
-  reading(displayNum(o,o.baseline)),reading(displayNum(o,o.result)),reading(displayNum(o,o.delta,true))+(o.delta_origin.startsWith('Author')?' †':''),ref(o)]));
- h+='<div class="miniKey"><span>↑ Higher preferred</span><span>↓ Lower preferred</span>'+
-  (c.type==='Case'?'<span>Retries included</span>':percent?'<span>Δ = Tested − Baseline</span>':main.some(o=>o.delta_origin.startsWith('Author'))?'<span>† Author-reported difference</span>':'<span>Δ = Tested − Baseline</span>')+'</div>';
- if(percent){
-  h+='<details class="relative"><summary>Original values + relative change</summary><p class="note">Δ ÷ Baseline × 100%</p>'+table(['Measure',baseline,tested,'Relative change (%)'],main.map(o=>[E(o.metric),reading(num(o,o.baseline)),reading(num(o,o.result)),reading(relativeChange(o))]))+'</details>';
+ const o=first(c), ranked=c.top_results;
+ if(!ranked.length){
+  return '<p>Worked examples only. No comparable scores.</p><div class="miniKey">'+rows(c).map(r=>ref(r)).join('')+'</div>';
  }
- const withCI=main.filter(o=>o.interval);
- if(withCI.length)h+=`<details><summary>${withCI[0].interval.type.startsWith('95%')?'95% CI per condition':'SD · 3 seeds'}</summary>${table(['Measure or model',baseline,tested,'Source'],withCI.map(o=>[o.subgroup?reading(o.subgroup):E(o.metric),...[o.interval.baseline,o.interval.result].map(x=>reading(Array.isArray(x)?x.join('–')+'%':'± '+num(o,x))),ref(o)]))}<p>Separate conditions only.</p></details>`;
- if(other.length)h+='<h3>Additional observations</h3>'+table(['Measure','Scope','Value','Source'],other.map(o=>[E(o.metric),E(o.metric_code==='match_rate'?'Records matched to roads':o.subgroup),reading(num(o,o.result)),ref(o)]));
- return h;
+ const models=c.study_id==='disasterlex';
+ const up=o.better==='higher',metric=reading(o.metric+(up?' ↑':' ↓'));
+ const rank=i=>'<span class="rankTag rank'+i+'">'+(i===0?'Best':c.id==='traffic-assistant--api'?'Joint second':'Runner-up')+'</span>';
+ const system=c.tested==='Expert graph'?'DisasterLex':c.tested;
+ const scope=reading(c.rank_scope)+'<span>'+(up?'Higher':'Lower')+' is better</span>';
+ let h='<div class="miniKey rankScope">'+scope+'</div>';
+ if(models){
+  const format=(r,k)=>reading(num(r,r[k]).replace(/ points$/,'')+' ± '+num(r,r.interval[k]));
+  h+=table(['Rank','Model',reading(c.baseline),reading(system+' · Overall ↑'),'Difference','Source'],ranked.map((entry,i)=>{
+   const r=rows(c).find(x=>x.metric_code===c.key_metric&&x.subgroup===entry.name);
+   return [rank(i),reading(entry.name),format(r,'baseline'),'<strong>'+format(r,'result')+'</strong>',reading(num(r,r.delta,true)),ref(r)];
+  }));
+  h+='<div class="miniKey">'+reading('Overall · 0–5 points')+reading('Mean ± SD · 3 seeds')+'<span>Ranked by '+E(system)+' mean</span>'+(o.delta_origin?.startsWith('Author')?'<span>Author-reported differences</span>':'')+'</div>';
+ }else{
+  h+=table(['Rank','System',metric,'Source'],ranked.map((entry,i)=>[
+   rank(i),reading(entry.name),'<strong>'+reading(num(o,entry.value))+'</strong>',ref(o)
+  ]));
+  if(c.study_id==='traffic-assistant')h+='<div class="miniKey">Counted from Table IV, including retries.</div>';
+ }
+ return '<div class="rankedResults">'+h+'</div>';
 }
 function metadata(c,s){
  const info=[['Comparison',c.type],['Graph use',c.stage],['Model',c.model?.startsWith('Seven models')?'7 paired models':c.model],['Evaluation',c.test_set],['Sample',c.sample_size],['Geography',c.geography],['Seeds',c.seeds]];
  if(s.benchmark?.size)info.push(['Benchmark size',s.benchmark.size.toLocaleString('en-US')+' '+s.benchmark.unit]);
  const more=[c.changed,c.matching,c.prompt_match,c.budget_match,c.extra_note,s.benchmark?.basis,...(c.primary?[s.setup,s.stats,s.scope]:[])].filter(v=>v&&v!=='N/A');
- return '<dl>'+info.filter(([k,v])=>v!=null&&v!=='N/A').map(([k,v])=>`<dt>${k}</dt><dd>${k==='Model'?reading(v):E(v)}</dd>`).join('')+'</dl><details><summary>Full study notes</summary>'+more.map(v=>'<p>'+E(v)+'</p>').join('')+'</details>';
+ return '<dl>'+info.filter(([k,v])=>v!=null&&v!=='N/A').map(([k,v])=>`<dt>${k}</dt><dd>${k==='Model'?reading(v):E(v)}</dd>`).join('')+'</dl><details><summary>Full study notes</summary>'+more.map(v=>'<p>'+brief(v)+'</p>').join('')+'</details>';
 }
 function bilingual(en,zh){
- return `<span class="reading notranslate" translate="no" data-en="${E(en)}" data-zh="${E(zh)}">${E(chineseUnits()?zh:en)}</span>`;
+ return `<span class="reading notranslate" translate="no" data-en="${E(en)}" data-zh="${E(zh)}">${E(chineseLabels()?zh:en)}</span>`;
 }
 function brief(t){
- const rx=/([+−]?\d+(?:[,.]\d+)*(?:%| pp)?|GPT-4o|GeoKG|R1 API|o3\b|Gemini|Graph ReAct|SPARQL|Wikidata|SpatialKG|USGS|CGS|CI\b|RMSE|STA\b|NR\b|N\/A|↑↓|↑|↓|↕|≈)/g;
+ const rx=/([+−]?\d+(?:[,.]\d+)*(?:%| (?:pp|percentage points|overall points|points|min|s\/text|s|h|tokens)\b)?|GPT-4o|GeoKG|R1 API|o3\b|Gemini|Graph ReAct|SPARQL|Wikidata|SpatialKG|USGS|CGS|CI\b|RMSE|STA\b|NR\b|N\/A|↑↓|↑|↓|↕|≈)/g;
  return t.split(rx).map((v,i)=>i%2?reading(v):E(v)).join('');
 }
 const sourceTypes={M:'直接测量',P:'间接指标',C:'案例',B:'基准',N:'未测试',R:'未报告',A:'不适用',F:'方法说明'};
@@ -181,7 +175,7 @@ const directionNames={U:'↑ 改善',D:'↓ 下降',X:'↕ 混合',P:'≈ 间接
 const statusNames={Q:'已量化',C:'案例',P:'部分证据',NR:'未报告',NE:'未测试',NA:'不适用',Y:'受控',N:'多因素变化',B:'基准',S:'描述性'};
 const sourceType=k=>bilingual(D.compact_source[k],sourceTypes[k]);
 const effect=k=>bilingual(D.compact_effect[k],directionNames[k]);
-const gradeKey=()=>`<div class="miniKey">${bilingual('pp = percentage points','pp = 百分点')}${bilingual('NR = not reported','NR = 未报告')}${bilingual('N/A = not applicable','N/A = 不适用')}</div>`;
+const gradeKey=()=>`<div class="miniKey">${reading('pp = percentage points')}${bilingual('NR = not reported','NR = 未报告')}${bilingual('N/A = not applicable','N/A = 不适用')}</div>`;
 function criteriaPanel(s){
  const codes=s.codes;
  const lines=D.criterion_titles.map((name,i)=>{
@@ -233,11 +227,11 @@ function radar(s){
  }).join('');
  const dots=v.map((n,i)=>{
   const [x,y]=points[i]||coords(i,114),[tx,ty]=tags[i];
-  const labels=en[i].map((t,j)=>`<text x="${tx}" y="${ty+j*17}" font-size="15" font-weight="600" class="reading" data-en="${E(t)}" data-zh="${cn[i][j]}">${E(chineseUnits()?cn[i][j]:t)}</text>`).join('');
+  const labels=en[i].map((t,j)=>`<text x="${tx}" y="${ty+j*17}" font-size="15" font-weight="600" class="reading" data-en="${E(t)}" data-zh="${cn[i][j]}">${E(chineseLabels()?cn[i][j]:t)}</text>`).join('');
   return `<g>${labels}<rect x="${x-(n>=10?20:17)}" y="${y-12}" width="${n>=10?40:34}" height="24" rx="11" fill="${n==null?'white':'#105e52'}" stroke="${n==null?'#a3b2ac':'white'}" stroke-width="2"/><text x="${x}" y="${y+5}" fill="${n==null?'#536969':'white'}" font-weight="700" font-size="14">${n??'—'}</text></g>`;
  }).join('');
  const accessible=D.claims.map((k,i)=>k+' '+(v[i]??'unscored')).join(', ');
- return `<div class="radarFigure"><svg class="notranslate" translate="no" viewBox="0 0 460 344" role="img" aria-label="${E(accessible)}" text-anchor="middle" fill="#203e37">${layer}${axes}${lines}${dots}</svg><div class="scorekey">${['0–20 per axis','— Unscored'].map(x=>'<span>'+x+'</span>').join('')}</div></div>`;
+ return `<div class="radarFigure"><svg class="notranslate" translate="no" viewBox="0 0 460 344" role="img" aria-label="${E(accessible)}" text-anchor="middle" fill="#203e37">${layer}${axes}${lines}${dots}</svg><div class="scorekey">${['0–20 points per axis','— Unscored'].map(x=>reading(x)).join('')}</div></div>`;
 }
 function capability(s){
  let k=0;
@@ -253,31 +247,13 @@ function capability(s){
  return `<div class="capheading"><h2>Capability scores</h2>${scoreSummary(s)}</div>
  <div class="capgrid">${radar(s)}<div class="caplist">${blocks}</div></div>${scoreGuide()}${gradeKey()}`;
 }
-function taskText(c){
- const special={
-  'addressrag--sta':'Address retrieval · text augmentation',
-  'addressrag--prompt':'Address retrieval · prompt tuning',
-  'addressrag--dense':'Address retrieval + hierarchy verification',
-  'peace--expert':'Geologic mapping · expert knowledge',
-  'peace--qa':'Geologic mapping · QA module',
-  'georisk-rag--policy':'Location-aware wildfire advice',
-  'gnlm--spatial':'Road address reasoning',
-  'geoqamap--maps':'Map queries via Wikidata',
-  'disasterlex--substitution':'Disaster analysis across tables',
-  'geohalubench--alignment':'Geographic QA with abstention',
-  'stark--direct':'Localization + tracking'
- };
- return special[c.id]||c.scope;
-}
+function taskText(c){return c.task_sentence}
 function headline(c){
  const o=first(c);
- if(o.observation)return reading('Wikidata')+' · '+rows(c).length+' queries';
- if(c.aggregation)return reading(c.higher+'/'+c.models)+' models '+reading('↑');
- if(c.id==='disasterlex--edge-types')return 'Edge labels · '+reading('2/2 ↓');
- const label=c.type==='Case'?'Correct answers':o.metric;
- const delta=asPercent(o)?displayNum(o,o.delta,true)+' pp':displayNum(o,o.delta,true);
- if(o.metric_code==='training_time')return 'Training · '+reading('+'+o.delta+' s');
- return brief(label)+' · '+reading(delta);
+ if(o.observation)return reading('Wikidata · '+rows(c).length+' map queries');
+ if(c.aggregation)return reading(countHigher(c))+' · Overall vs. '+reading(c.baseline);
+ if(c.id==='disasterlex--edge-types')return 'Untyped edges · '+reading('2/2 models ↓');
+ return reading(o.metric)+' · '+reading(num(o,o.delta,true))+' <small>'+reading(c.baseline+' → '+c.tested)+'</small>';
 }
 
 function detail(s,c,tab){
@@ -292,7 +268,7 @@ function detail(s,c,tab){
  h+=`<div class="tabset">${tabs.map(([id,t])=>`<a href="${url}/${id}" ${id===tab?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;
  if(tab==='capabilities')h+=capability(s);
  else if(tab==='criteria')h+=criteriaPanel(s);
- else if(tab==='paper')h+=`<h2>${E(s.title)}</h2><p>${E(s.authors)} · ${E(s.venue)} · ${s.year}</p>${src(s.url,'Original publication')} <button data-cite="${s.id}">Copy citation</button>`+[['Method','method'],['Example','case'],['Efficiency','cost'],['Graph construction','build'],['Limitations','limits']].map(([title,k])=>'<details><summary>'+title+'</summary><p>'+E(s[k])+'</p></details>').join('')+src(s.url,s.source);
+ else if(tab==='paper')h+=`<h2>${E(s.title)}</h2><p>${E(s.authors)} · ${E(s.venue)} · ${s.year}</p>${src(s.url,'Original publication')} <button data-cite="${s.id}">Copy citation</button>`+[['Method','method'],['Example','case'],['Efficiency','cost'],['Graph construction','build'],['Limitations','limits']].map(([title,k])=>'<details><summary>'+title+'</summary><p>'+brief(s[k])+'</p></details>').join('')+src(s.url,s.source);
  else{
   h+=`<section><h2>Task</h2><p>${E(taskText(c))}</p>
    <p class="findingLine">${headline(c)}</p>
@@ -311,10 +287,10 @@ function methods(){
  ['E2','A numerical comparison measures a system, training or module change. Several factors can vary together.'],
  ['E1','A trace, worked query or correction demonstrates graph use. An illustrative example cannot quantify the benefit of graph access.']];
  const findings=[
- ['Geographic grounding','Top-1 +12 pp','Recall −2 pp','addressrag'],
- ['Hallucination reduction','Rate −54.3 pp','35 queries','gnlm'],
- ['Multi-table reasoning','Gemini +1.157','Llama 3.3 −0.128','disasterlex'],
- ['Explainability & control','Decisions +12.7 pp','Location-dependent questions','georisk-rag'],
+ ['Geographic grounding','Top-1 Acc +0.12','CR −0.02','addressrag'],
+ ['Hallucination reduction','HR −54.3 pp','35 queries','gnlm'],
+ ['Multi-table reasoning','Gemini +1.157 points','Llama 3.3 −0.128 points','disasterlex'],
+ ['Explainability & control','Good Decision Quality Rate +0.127','Location-dependent questions','georisk-rag'],
  ['Adaptation & efficiency','Retrieval +1.82 s','Tokens +27,894','carag--cost']];
  root.innerHTML=`<h1>Methods &amp; Findings</h1><p class="lead">${finding}</p>
  <div class="jump"><a href="#methods/matrix">Capability matrix ↓</a><a href="#methods/rules">Grading rules ↓</a><a href="#methods/downloads">Downloads ↓</a></div>
@@ -326,10 +302,10 @@ function methods(){
  table(['Study',...D.claims],byEvidence([...pilot],s=>comp(s.primary)).map(s=>[`<a href="${anchor(s)}">${reading(s.name)}</a>`+scoreSummary(s,true),...s.brief_labels.map((v,i)=>`<a class="matrixLink" href="${anchor(s,comp(s.primary))}/capabilities/${i}">${scoreBadge(s,i)}<span class="effectMark">${effect(s.effects[i])}</span><small>${brief(v)}</small></a>`)]))+
  `${gradeKey()}</section>
  <section id="rules"><h2>Grading rules</h2>`+
- table(['Grade','Type','Design'],rules.map(([g])=>[`<span class="badge ${g}">${g}</span>${tier[g]}`,E(D.grades[g]),{E4:'E3 + uncertainty or replication',E3:'Controlled graph intervention',E2:'Quantitative comparison · multiple changes',E1:'Graph use + worked example'}[g]]))+
+ table(['Grade','Type','Design'],rules.map(([g])=>[gradePill(g),E(D.grades[g]),{E4:'E3 + uncertainty or replication',E3:'Controlled graph intervention',E2:'Quantitative comparison · multiple changes',E1:'Graph use + worked example'}[g]]))+
  '<div class="miniKey"><span>Benchmark · outside scale</span><span>Pending · unreviewed</span><span>Direction ≠ significance</span></div><details><summary>Full grading notes</summary>'+
  rules.map(([g,t])=>`<article><h3>${g} · ${D.grades[g]}</h3><div>${E(t)}</div></article>`).join('')+
- `<p>One primary comparison per study. Filtering shows the first matching comparison. Studies are ordered by the displayed evidence grade, highest first. Ties and ungraded studies keep their catalogue order. The capability matrix uses primary grades. Numeric differences use the two underlying values unless the authors give a more precise change. Scores bounded by 0 and 1 appear as percentages. The original scale is available under each table. The capability scores are a trial review rubric, independent of the authors’ performance metrics.</p></details></section>`+downloads();
+ `<p>One primary comparison per study. Filtering shows the first matching comparison. Studies are ordered by the displayed evidence grade, highest first. Ties and ungraded studies keep their catalogue order. The capability matrix uses primary grades. Numeric differences use the two underlying values unless the authors give a more precise change. Results retain the paper’s metric and scale. Only differences between percentages use pp (percentage points). The summary compares the named baseline and tested system. Rankings show the two best values for one metric within the stated evaluation. Secondary comparisons rank the selected pair or model group. Ties share a rank. Examples without scores remain unranked. The capability scores are a trial review rubric, independent of the authors’ performance metrics.</p></details></section>`+downloads();
 }
 let lastList=0;
 function route(){
