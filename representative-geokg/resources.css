@@ -118,10 +118,30 @@ details{border-top:1px solid var(--line)}
 figure{margin:0 0 18px}
 .zoom{width:100%;cursor:zoom-in}
 .zoom img{width:100%;max-height:460px;object-fit:contain;display:block}
-#viewer{width:95vw;max-height:95dvh}
-#dismiss{position:sticky;top:10px;left:10px}
-#large img{display:block;width:100%;max-height:84dvh;object-fit:contain;cursor:zoom-in}
-#large .actual{width:auto;max-height:none;cursor:zoom-out}
+#viewer{width:96vw;height:94vh;height:94dvh;max-height:96dvh;overflow:hidden}
+#viewer[open]{display:flex;flex-direction:column}
+.zoomBar{display:flex;align-items:center;gap:9px;padding:10px 15px;background:#f4f8f5;border-bottom:1px solid #d6e0da;flex-wrap:wrap}
+#viewerTitle{margin-right:auto;overflow-wrap:anywhere}
+.zoomBar button,.zoomBar a{padding:6px 12px;font-size:14px}
+.zoomBar #smaller,.zoomBar #bigger,.zoomBar #dismiss{font-size:21px;line-height:23px;min-width:38px}
+#ratio{text-align:center;font-size:14px;min-width:48px;font-variant-numeric:tabular-nums}
+#large{flex:1;min-height:0;overflow:auto;display:flex;overscroll-behavior:contain}
+#large img{display:block;flex:none;max-width:none;max-height:none;margin:auto;height:auto;user-select:none}
+.loadError{margin:auto;color:var(--gray);padding:20px}
+.reprTop{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.reprTop .pills{display:contents}
+.typeNum{background:var(--deep);color:white;border-radius:5px;padding:2px 8px;font-size:13px;font-weight:600}
+.evidenceItem{display:flex;align-items:baseline;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;margin-top:6px;font-size:13px}
+.evidenceItem>span{color:var(--gray)}
+.evidenceItem b{font-variant-numeric:tabular-nums;font-weight:600}
+.evidenceItem a{text-decoration:none}
+.evidenceItem a:hover{text-decoration:underline}
+@media(max-width:720px){
+ #viewerTitle{width:100%;font-size:13px}
+ .zoomBar{gap:5px;padding:8px}
+ .zoomBar button,.zoomBar a{padding:4px 6px;font-size:13px}
+ #dismiss{margin-left:auto}
+}
 dialog.wide{width:min(1480px,96vw);overflow:hidden}
 .wide #content{padding-bottom:18px}
 .scroll{overflow:auto;max-height:calc(90dvh - 174px);overscroll-behavior:contain}

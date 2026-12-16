@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GeoKG Resource Atlas</title>
 <meta name="description" content="Compare geographic knowledge graphs by entities, spatial and temporal representation, scale and access.">
-<link rel="stylesheet" href="resources.css?v=1216b">
-<script defer src="data.js?v=1216b"></script>
-<script defer src="app.js?v=1216b"></script>
+<link rel="stylesheet" href="resources.css?v=1216c">
+<script defer src="data.js?v=1216c"></script>
+<script defer src="app.js?v=1216c"></script>
 </head>
 <body>
 <a class="skip" href="#catalogue">Skip to resources</a>
@@ -45,7 +45,17 @@
 </main>
 <footer class="wrap"><a href="#catalogue">Back to resources ↑</a><a download="measurements.csv" href="measurements.csv">Graph sizes CSV ↓</a><a download="data.json" href="data.json">Atlas JSON ↓</a></footer>
 <dialog id="dialog" aria-labelledby="dialogTitle"><div class="top"><span id="crumb"></span><button id="prev" aria-label="Previous resource">←</button><button id="next" aria-label="Next resource">→</button><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
-<dialog id="viewer" aria-label="Diagram"><button id="dismiss">Close ×</button><div id="large"></div></dialog>
+<dialog id="viewer" aria-label="Diagram">
+<div class="zoomBar">
+ <strong id="viewerTitle" translate="no"></strong>
+ <button id="smaller" aria-label="Zoom out">−</button>
+ <output id="ratio" translate="no"></output>
+ <button id="bigger" aria-label="Zoom in">+</button>
+ <button id="fit">Fit</button><button id="pixel" translate="no">100%</button>
+ <a id="saveFig">Save ↓</a><button id="dismiss" aria-label="Close figure">×</button>
+</div>
+<div id="large" tabindex="0"></div>
+</dialog>
 <div id="tip" role="tooltip" hidden></div>
 <noscript>Enable JavaScript to use the atlas.</noscript>
 </body>
