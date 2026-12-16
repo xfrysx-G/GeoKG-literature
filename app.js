@@ -147,7 +147,7 @@ document.addEventListener('click',async e=>{
  }
 });
 
-const files={graphs:'graphs.csv',subclaims:'subclaims.csv',pilot:'pilot.csv',catalogue:'catalogue.csv',contrasts:'contrasts.csv'};
+const files={subclaims:'subclaims.csv',pilot:'pilot.csv',catalogue:'catalogue.csv',contrasts:'contrasts.csv'};
 const noteNR='<span class="nr">NR</span> Not reported for this question. Missing evidence cannot establish either a gain or a loss.';
 const costs=['runtime','training','construction','update'];
 const costNames=['Inference or run','Training','Graph construction alone','Graph update'];
@@ -186,32 +186,24 @@ function mainFindings(){
  ['CARAG transfers to a rebuilt database graph with mixed results and higher retrieval costs. DynamicKTO adds 6 min 3 s to training. Graph update costs remain NR in all ten studies.',[3,5]]
  ].map(([t,ids],i)=>'<article><b>'+claims[i]+'</b><p>'+t+'</p>'+ids.map(id=>trigger(id,1,byId(id).name)).join('')+'</article>').join('')+'</div>';
 }
-function atlas(){
- let list=graphs.filter(g=>(!$('kgField').value||g.domains.includes($('kgField').value))&&(!$('kgTopic').value||g.topic===$('kgTopic').value));
- $('kgCount').textContent=list.length+' of 10';
- $('kgList').innerHTML=list.map(g=>'<article><span class="minor">'+esc(g.topic)+'</span><h3>'+esc(g.name)+'</h3><p>'+esc(g.summary)+'</p><div class="hint">'+g.domains.join(' · ')+'</div><a href="'+esc(g.research.url)+'" target="_blank" rel="noopener">Open publication ↗</a></article>').join('')||'<p>No matches. Reset the filters to see all ten graphs.</p>';
-}
-choices('kgField',graphs.flatMap(r=>r.domains));choices('kgTopic',graphs.map(r=>r.topic));
-$('kgField').onchange=$('kgTopic').onchange=atlas;
-$('kgReset').onclick=()=>{$('kgField').value=$('kgTopic').value='';atlas()};
 choices('specific',unique.map(r=>r.domain));
 $('specific').onchange=library;
 function dl(k){let link=document.createElement('a');link.href=files[k];link.download=k+'.csv';link.click()}
 
 function route(){
- const view=location.hash==='#graphs'?'graphs':location.hash==='#catalogue'?'catalogue':location.hash==='#findings'?'findings':'pilot';
- for(const [idx,key] of ['pilot','catalogue','findings','graphs'].entries()){
+ const view=location.hash==='#catalogue'?'catalogue':location.hash==='#findings'?'findings':'pilot';
+ for(const [idx,key] of ['pilot','catalogue','findings'].entries()){
   $('tab'+(idx+1)).classList.toggle('active',key===view);
   $(key).hidden=key!==view;
  }
  if(dlg.open)dlg.close();
- $('over').textContent=view==='graphs'?'Resource atlas   /   Domain pilot   /   10 graphs':view==='catalogue'?'51 papers   /   57 section entries   /   5 research areas':'Pilot assessment   /   First 10 papers   /   Section 5.1';
- document.querySelector('h1').textContent=view==='graphs'?'GeoKG Resource Atlas':view==='catalogue'?'Geospatial applications':'Empirical Evidence of GeoKG-enhanced LLMs';
- $('subtitle').textContent=view==='graphs'?'Explore graph resources by domain and focus.':view==='catalogue'?'Search application studies, benchmarks and methods by domain and research area.':'What has been demonstrated, how has it been evaluated, and what remains uncertain?';
- const file=view==='graphs'?'graphs':view==='catalogue'?'catalogue':'pilot';
+ $('over').textContent=view==='catalogue'?'51 papers   /   57 section entries   /   5 research areas':'Pilot assessment   /   First 10 papers   /   Section 5.1';
+ document.querySelector('h1').textContent=view==='catalogue'?'Geospatial applications':'Empirical Evidence of GeoKG-enhanced LLMs';
+ $('subtitle').textContent=view==='catalogue'?'Search application studies, benchmarks and methods by domain and research area.':'What has been demonstrated, how has it been evaluated, and what remains uncertain?';
+ const file=view==='catalogue'?'catalogue':'pilot';
  $('download').href=files[file];
  $('download').download=file+'.csv';
- if(view==='graphs')atlas();else if(view==='catalogue')library();else if(view==='findings')findings();else matrix();
+ if(view==='catalogue')library();else if(view==='findings')findings();else matrix();
  window.scrollTo(0,0);
 }
 document.querySelector('footer a').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};

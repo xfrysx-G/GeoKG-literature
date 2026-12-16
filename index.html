@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Empirical Evidence of GeoKG-enhanced LLMs</title>
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261215">
-<script defer src="data.js"></script><script defer src="app.js"></script>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css?v=20261216">
+<script defer src="data.js?v=20261216"></script><script defer src="app.js?v=20261216"></script>
 </head>
 <body>
 <header><div class="wrap bar">
 <a class="brand" href="#pilot"><img width="33" height="33" src="favicon.svg" alt=""><strong>Empirical Evidence of <span>GeoKG-enhanced LLMs</span></strong></a>
-<nav><a href="#pilot" id="tab1">Evidence cards</a><a href="#findings" id="tab3">Pilot findings</a><a href="#catalogue" id="tab2">Applications</a><a href="#graphs" id="tab4">KG resources</a></nav>
+<nav><a href="#pilot" id="tab1">Evidence cards</a><a href="#findings" id="tab3">Pilot findings</a><a href="#catalogue" id="tab2">Applications</a></nav>
 <a class="download" href="pilot.csv" download id="download" aria-label="Download CSV" title="Download CSV"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg><span>Download CSV</span></a>
 </div></header>
 <main>
@@ -35,7 +35,7 @@
 <section id="findings" hidden></section><section id="catalogue" hidden>
 <div class="tools"><h2>Application catalogue <small id="total"></small></h2><div class="actions"><input id="search" type="search" aria-label="Search the catalogue" placeholder="Title, author, venue or topic…"><select aria-label="Paper type" id="kind"><option value="">All types</option><option value="method">Method</option><option value="benchmark">Benchmark</option><option value="hybrid">Benchmark + method</option></select><select id="catField" aria-label="Broad domain"><option value="">All domains</option></select><select id="specific" aria-label="Specific application"><option value="">All subdomains</option></select><select id="catOrient" aria-label="Topic orientation"><option value="">All orientations</option></select><button class="reset">Reset filters</button></div></div>
 <div class="library"><aside><div class="over">Review sections</div><div id="sections"></div><p>Each title appears once. Studies that span sections retain all their section labels. Only ten pilot papers have evidence grades. The other 41 have provisional topic labels based on catalogue descriptions. A topic label does not establish GeoKG use.</p></aside><div id="results"></div></div></section>
-<section id="graphs" hidden><div class="tools"><h2>Knowledge graphs <small id="kgCount"></small></h2><div class="actions"><select id="kgField" aria-label="Graph domain"><option value="">All domains</option></select><select id="kgTopic" aria-label="Specific graph topic"><option value="">All subdomains</option></select><button id="kgReset">Reset</button></div></div><p class="hint">The first ten resources in the atlas have specific domain labels. Graphs and application papers have independent catalogue orders.</p><a class="atlasJump" href="representative-geokg/index.html">Browse the full resource atlas ↗</a><div id="kgList"></div></section><footer>Empirical Evidence of GeoKG-enhanced LLMs <a href="#top">Back to top ↑</a></footer>
+<footer>Empirical Evidence of GeoKG-enhanced LLMs <a href="#top">Back to top ↑</a></footer>
 </div></main>
 <dialog aria-labelledby="detail-title"><div class="dialogbar"><div class="over" id="dlabel"></div><button id="close" aria-label="Close">×</button></div><div id="details"></div></dialog>
 </body></html>
