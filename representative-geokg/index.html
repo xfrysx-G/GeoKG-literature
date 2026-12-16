@@ -1,75 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore geographic knowledge graphs by domain, knowledge organization and access.">
-  <title>GeoKG Resource Atlas</title>
-  <link rel="stylesheet" href="resources.css?v=20261211-scholarly-1">
-  <script src="data.js?v=20261211-scholarly-1" defer></script>
-  <script src="app.js?v=20261211-scholarly-1" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoKG Resource Atlas</title>
+<meta name="description" content="Compare geographic knowledge graphs by entities, spatial and temporal representation, scale and access.">
+<link rel="stylesheet" href="resources.css?v=1216a">
+<script defer src="data.js?v=1216a"></script>
+<script defer src="app.js?v=1216a"></script>
 </head>
 <body>
-  <a class="skip" href="#catalogue">Skip to catalogue</a>
-  <header class="site-header">
-    <a class="brand" href="./">GeoKG <span>Resource Atlas</span></a>
-    <nav aria-label="Related resources">
-      <a href="../">Literature catalogue</a>
-      <a href="catalogue.csv" download>Catalogue CSV ↓</a>
-      <a href="measurements.csv" download>Measurements CSV ↓</a>
-    </nav>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">GeoKG Resource Atlas</h1>
-      <p>Geospatial knowledge graphs, research prototypes and data services.</p>
-      <div class="stats" id="stats"></div>
-    </section>
-    <div class="workspace">
-      <aside>
-        <form id="filters">
-          <div class="field">
-            <label for="query">Search</label>
-            <input id="query" type="search" placeholder="Name, institution or topic">
-          </div>
-          <fieldset>
-            <legend>Knowledge organization</legend>
-            <div id="focus"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Application domains</legend>
-            <div id="domains"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Resource availability</legend>
-            <div id="availability"></div>
-          </fieldset>
-          <button type="reset">Clear filters</button>
-        </form>
-        <a class="reference-jump" href="#references">Chapter 2 references ↓</a>
-      </aside>
-      <section id="catalogue" aria-labelledby="catalogue-title">
-        <div class="catalogue-heading">
-          <h2 id="catalogue-title">Browse resources</h2>
-          <p id="count" aria-live="polite"></p>
-        </div>
-        <div class="tabs" role="group" aria-label="Resource type">
-          <button type="button" data-kind="all" aria-pressed="true">All resources</button>
-          <button type="button" data-kind="Research works" aria-pressed="false">Research works</button>
-          <button type="button" data-kind="Data products &amp; platforms" aria-pressed="false">Data products &amp; platforms</button>
-        </div>
-        <div id="results"></div>
-      </section>
-    </div>
-    <section id="references" aria-labelledby="references-title">
-      <h2 id="references-title">Chapter 2 references</h2>
-      <details>
-        <summary>Browse references <span id="reference-count"></span></summary>
-        <div id="reference-list"></div>
-      </details>
-    </section>
-  </main>
-  <footer><a href="#page-title">Back to top ↑</a></footer>
-  <noscript>Enable JavaScript to browse the atlas, or <a href="catalogue.csv">download the catalogue</a>.</noscript>
+<a class="skip" href="#catalogue">Skip to resources</a>
+<header><div class="wrap">
+<a class="brand" href="#catalogue" translate="no"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M20 0L24 16L40 20L24 24L20 40L16 24L0 20L16 16Z"/><path d="M20 7L23 20L20 33L17 20Z" fill="#fff"/><circle cx="20" cy="20" r="3" fill="#bb731d"/></svg>GeoKG</a>
+<nav><a href="#catalogue" class="current">Resources</a><a href="#references">References</a><button id="guide">Field guide</button><a class="export" download="catalogue.csv" href="catalogue.csv">CSV ↓</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<svg aria-hidden="true" class="map" viewBox="0 0 660 210" preserveAspectRatio="xMidYMid slice">
+<defs><pattern id="graticule" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M0 46V0H46" fill="none" stroke="#598977" opacity=".22"/></pattern>
+<path id="curve" d="M-80 202Q40 168 113 168C170 169 209 97 302 125S453 140 471 83S571 15 756 60" fill="none" stroke="#6d9c83" stroke-width="1.1"/>
+<g id="ridge"><use href="#curve"/><use href="#curve" y="7"/><use href="#curve" y="14"/><use href="#curve" y="21"/><use href="#curve" y="28"/></g>
+</defs>
+<rect width="660" height="210" fill="url(#graticule)"/>
+<g opacity=".35" transform="rotate(-5 330 100)"><use href="#ridge" y="-105"/><use href="#ridge" y="-70"/><use href="#ridge" y="-35"/><use href="#ridge"/><use href="#ridge" y="35"/><use href="#ridge" y="70"/><use href="#ridge" y="105"/><use href="#ridge" y="140"/></g>
+<g fill="#286657" stroke="#f0f6ef" stroke-width="3">
+<path stroke="#417964" stroke-width="1.45" fill="none" d="M122 168L240 55L376 108L533 33L611 139L478 174L376 108L226 160L240 55M122 168L226 160M478 174L533 33M376 108L611 139"/>
+<circle cx="122" cy="168" r="6"/><circle cx="240" cy="55" r="8"/><circle cx="376" cy="108" r="12" fill="#c7852e"/><circle cx="533" cy="33" r="8"/><circle cx="611" cy="139" r="7"/><circle cx="478" cy="174" r="6"/><circle cx="226" cy="160" r="7"/></g>
+</svg>
+<div class="heroText"><div class="eyebrow" id="stats"></div>
+<h1>GeoKG Resource Atlas</h1>
+<p>Explore geographic knowledge graphs by domain, representation and scale.</p></div>
+</div></section>
+<section id="catalogue" class="wrap">
+<div class="tools"><div id="types" role="group" aria-label="GeoKG Type"></div>
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Search resources" placeholder="Search resources or entities"></label>
+<button id="filterBtn" aria-expanded="false" aria-controls="filters"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 7H8M12 7H22M2 17H14M18 17H22"/><circle cx="10" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></svg>Filters <span id="nfilter"></span></button>
+<button id="compare" disabled>Compare</button></div>
+<div id="filters" hidden></div>
+<div class="bar"><strong id="status" aria-live="polite"></strong><button id="reset" hidden>Clear filters ×</button><span id="hint">Select 2–4 resources to compare</span><button id="unselect" hidden>Clear selection ×</button></div>
+<div id="results"></div>
+</section>
+<section id="references" class="wrap"><details id="refs"><summary>References <span id="refcount"></span></summary><ol id="bibliography"></ol></details></section>
+</main>
+<footer class="wrap"><a href="#catalogue">Back to resources ↑</a><a download="measurements.csv" href="measurements.csv">Graph sizes CSV ↓</a><a download="data.json" href="data.json">Atlas JSON ↓</a></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="top"><span id="crumb"></span><button id="prev" aria-label="Previous resource">←</button><button id="next" aria-label="Next resource">→</button><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+<dialog id="viewer" aria-label="Diagram"><button id="dismiss">Close ×</button><div id="large"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<noscript>Enable JavaScript to use the atlas.</noscript>
 </body>
 </html>

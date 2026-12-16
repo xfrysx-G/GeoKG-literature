@@ -1,878 +1,223 @@
-(() => {
-  'use strict';
-  const { resources, references, domains, availability } = window.GEOKG;
-  const kinds = ['Research works', 'Data products & platforms'];
-  const organizationTypes = ['Fact-oriented', 'Scene-oriented', 'Process-oriented'];
-  const figureRoles = { schema: 'Schema', instance: 'Instance graph', conceptual: 'Conceptual diagram',
-    'schema-table': 'Schema table' };
-  const PILOT_IDS = ['strakg', 'tourism-kg-for-interpretable-recommendation',
-    'tourism-spatial-competitive-intelligence', 'maritime-element-knowledge-graph',
-    'ship-collision-accident-knowledge-graph', 'scenekg'];
-  const PILOT_FIELDS = [
-    ['object', 'Modelling object', 'What real-world phenomena the graph formalises'],
-    ['reuse', 'Ontology reuse', 'Established vocabularies reused, or a project-specific schema'],
-    ['spatial', 'Spatial primitives', 'Geometry types, place references and spatial relations'],
-    ['temporal', 'Temporal model', 'Instants, intervals, sequences or named periods'],
-    ['linking', 'External links', 'Connections to Wikidata, GeoNames, OSM or other graphs'],
-    ['construction', 'Construction method', 'Manual curation, rule extraction, models or LLMs'],
-    ['evaluation', 'Evaluation', 'Tasks, baselines and reported metrics'],
-    ['scale', 'Scale and coverage', 'Graph size with its stated basis'],
-    ['access', 'Access and reuse', 'Download, query endpoint, code or paper only'],
-    ['evidence', 'Primary evidence', 'Citation and the figure or table behind each row'],
-  ];
-  const PILOT_TRIPLES = [
-    ['schema', 'Schema triples', 'Class-level relations that define the graph shape'],
-    ['spatial', 'Spatial triples', 'How entities are tied to geometry or place'],
-    ['instance', 'Instance example', 'One instantiated triple from the published data'],
-  ];
-  const PILOT = {
-    strakg: {
-      object: 'Lithostratigraphic units, rocks, geologic time and Chinese provinces.',
-      reuse: 'Project-specific property-graph schema; no GeoSPARQL or schema.org reuse reported. Schema and instance layers are kept separate.',
-      spatial: 'Province-level place references and location codes; no coordinate geometry.',
-      temporal: 'Named geologic periods and chronostratigraphic unit codes, not calendar time.',
-      linking: 'None reported; instances are stored as CSV and Turtle without external URI alignment.',
-      construction: 'Open-text extraction with rules and deep-learning models, followed by expert manual verification.',
-      evaluation: 'Three exploration experiments on stratigraphic correlation; no comparative baseline or benchmark score reported.',
-      scale: '2 model layers; 3 evaluation experiments; instance counts not stated in the reviewed source.',
-      access: 'GitHub CSV and Turtle files, Zenodo archive and MIT-licensed code.',
-      evidence: 'Li et al. (2024) · Fig. 1, Fig. 2 and Table 1',
-      triples: {
-        schema: [
-          ['Strata', 'contain', 'Rock'],
-          ['Strata', 'hasGeotime', 'Geotime'],
-          ['Strata', 'islocation', 'Province'],
-        ],
-        spatial: [
-          ['Strata', 'islocation', 'Province'],
-        ],
-        instance: [
-          ['Strata', 'cn', '@Chinese name'],
-          ['Strata', 'yn', '@English name'],
-          ['Strata', 'code', '@Unit code'],
-        ],
-      },
-      figure: {
-        file: 'figures/published/strakg-fig2.jpg',
-        label: 'Fig. 2',
-        title: 'Fig. 2 · StraKG schema and instance layers',
-        credit: 'Li et al. (2024), Applied Computing and Geosciences.',
-        source: 'https://doi.org/10.1016/j.acags.2024.100164',
-        rights: 'CC BY 4.0.',
-        license: 'CC BY 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      },
-    },
-    'tourism-kg-for-interpretable-recommendation': {
-      object: 'Tourist attractions, cities and functional destination attributes.',
-      reuse: 'Project-specific tourism ontology; relation groups are geographic and functional, with no reuse of an existing geographic ontology.',
-      spatial: 'City membership and relative spatial relations between attractions; no coordinate or geometry representation.',
-      temporal: 'Snapshot model; temporal scope is bounded by travel ratings and descriptions, with no time representation in the schema.',
-      linking: 'None reported.',
-      construction: 'Travel data and MaFengWo ratings are curated into entities and relations; construction is described as data integration rather than automated extraction.',
-      evaluation: 'Recommendation interpretability tasks against a disentangled decision process; no public benchmark.',
-      scale: '1,114,345 triples; 23 entity types; 37 relation types; 340 Chinese cities.',
-      access: 'Paper only; no downloadable graph or code.',
-      evidence: 'Gao et al. (2023) · Fig. 3 and Table 6',
-      triples: {
-        schema: [
-          ['Attraction', 'located_in', 'City'],
-          ['City', 'adjoint', 'City'],
-          ['Attraction', 'Activity_supported', 'Activity category'],
-          ['Attraction', 'Amenity_type', 'Amenity type'],
-        ],
-        spatial: [
-          ['Attraction', 'located_in', 'City'],
-          ['Attraction', 'near_by', 'Attraction'],
-          ['City', 'adjoint', 'City'],
-        ],
-        instance: [
-          ['Attraction', 'cooperate', 'Attraction'],
-          ['Attraction', 'compete', 'Attraction'],
-        ],
-      },
-      figure: {
-        file: 'figures/published/tourism-kg-fig3-original.jpg',
-        label: 'Fig. 3',
-        title: 'Fig. 3 · Geographic and functional Tourism-KG schema',
-        credit: 'Gao et al. (2023), Information Processing & Management.',
-        source: 'https://doi.org/10.1016/j.ipm.2023.103369',
-        rights: 'Elsevier copyright; all rights reserved.',
-      },
-    },
-    'tourism-spatial-competitive-intelligence': {
-      object: 'Tourist attractions, spatial context and functional tourism semantics.',
-      reuse: 'Project-specific tourism ontology with behavioral, geographic and semantic relation groups.',
-      spatial: 'Sector-level spatial context and attraction density by sector, expressed as graph attributes rather than geometries.',
-      temporal: 'MaFengWo behaviour records from January 2013 to April 2019.',
-      linking: 'None reported.',
-      construction: 'Attraction data and MaFengWo behaviour are integrated into relation groups for competitive-pair analysis.',
-      evaluation: 'Spatial competitive-intelligence case study; 16,000 candidate pairs screened for attraction competition.',
-      scale: '832 Beijing attractions; 496 Shanghai attractions; 16,000 candidate pairs.',
-      access: 'Paper only; no downloadable graph or code.',
-      evidence: 'Gao et al. (2024) · Fig. 2 and §4',
-      triples: {
-        schema: [
-          ['Attraction', 'described by', 'Functional characteristic'],
-          ['Functional characteristic', 'relS · hypernym–hyponym', 'Functional characteristic'],
-        ],
-        spatial: [
-          ['Attraction', 'relG · spatial context', '@Tourist density by sector'],
-          ['Attraction', 'relG · spatial context', '@Attraction density by sector'],
-        ],
-        instance: [
-          ['Attraction', 'relB · tourist visitation intensity', 'Attraction'],
-        ],
-      },
-      figure: {
-        file: 'figures/published/tourism-spatial-competitive-intelligence.webp',
-        label: 'Fig. 2',
-        title: 'Fig. 2 · Ontology of the tourism knowledge graph',
-        credit: 'Gao et al. (2024), Transactions in GIS.',
-        source: 'https://doi.org/10.1111/tgis.13145',
-        rights: 'Wiley copyright; reuse terms not confirmed.',
-      },
-    },
-    'maritime-element-knowledge-graph': {
-      object: 'Vessels, navigation spaces, berths and vessel descriptors.',
-      reuse: 'Project-specific typed triplet patterns for maritime elements; no reuse of an existing maritime or geographic ontology.',
-      spatial: 'Berth areas, anchorage and channel areas as named spatial resources; AIS trajectories supply the vessel positions.',
-      temporal: 'Tianjin AIS from January to May 2022; Shanghai berth data from 2021.',
-      linking: 'None reported.',
-      construction: 'AIS and berth records are mapped onto typed triplet patterns; the schema is designed for automated decision-making.',
-      evaluation: 'Construction over two port case studies; no public benchmark or comparative baseline.',
-      scale: '21,374 Tianjin triplets and 12,885 Shanghai triplets; 45,648 vessel entry/exit records.',
-      access: 'Paper only; original figures available under CC BY 4.0.',
-      evidence: 'Li et al. (2024) · Table 3, Fig. 7 and §3.2',
-      triples: {
-        schema: [
-          ['Vessel', 'Moor at', 'Berth'],
-          ['Vessel', 'Anchor at', 'Anchorage'],
-          ['Vessel', 'Sail', 'Channel'],
-          ['Berth', 'Port_Subjection', 'Port'],
-        ],
-        spatial: [
-          ['Vessel', 'Sail', 'Channel'],
-          ['Vessel', 'Anchor at', 'Anchorage'],
-          ['Berth', 'Port_Subjection', 'Port'],
-        ],
-        instance: [
-          ['Vessel', 'identified by', '@MMSI'],
-          ['Berth', 'Usage', 'Berth usage'],
-          ['Berth', 'Berthed', 'Ship type'],
-        ],
-      },
-      figure: {
-        file: 'figures/published/maritime-typed-triplets.webp',
-        label: 'Table 3',
-        title: 'Table 3 · Published typed triplet patterns for vessels and berths',
-        credit: 'Li et al. (2024), Frontiers in Marine Science.',
-        source: 'https://doi.org/10.3389/fmars.2024.1390931',
-        rights: 'CC BY 4.0.',
-        license: 'CC BY 4.0',
-        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-      },
-    },
-    'ship-collision-accident-knowledge-graph': {
-      object: 'Ship-collision cases and accident-causing factors.',
-      reuse: 'Accident ontology derived from investigation reports; reuse of an existing upper ontology is not stated in the accessible material.',
-      spatial: 'Accident location is recorded as part of each case, expressed through the administering MSA area rather than coordinate geometry.',
-      temporal: 'Investigation reports from 2018 to 2021; each case carries its accident time.',
-      linking: 'None reported.',
-      construction: 'Ontology and entities are extracted from 241 collision investigation reports, with expert validation of the case graph.',
-      evaluation: 'Case retrieval for maritime safety investigation; two retrieval cases are described in the publisher preview.',
-      scale: '910 nodes and 1,920 relationships built from 241 reports.',
-      access: 'Paper only; no verifiable schema figure is available in the reviewed material.',
-      evidence: 'Gan et al. (2023) · publisher abstract and article preview',
-      triples: {
-        schema: [
-          ['Collision case', 'has factor', 'Accident factor'],
-          ['Accident factor', 'leads to', 'Accident consequence'],
-          ['Collision case', 'involves', 'Vessel'],
-        ],
-        spatial: [
-          ['Collision case', 'occurred in', 'MSA area'],
-        ],
-        instance: [
-          ['Collision case', 'occurred at', '@Accident time'],
-        ],
-      },
-      figure: {
-        file: '',
-        label: 'No verified original figure',
-        title: 'Original schema figure unavailable',
-        credit: 'Gan et al. (2023), Ocean & Coastal Management.',
-        source: 'https://doi.org/10.1016/j.ocecoaman.2023.106660',
-        rights: 'Publisher preview does not expose a verifiable schema figure.',
-        note: 'No original schema figure is shown because the accessible publisher material does not provide one. The graph size and conceptual triples come from the abstract and preview.',
-      },
-    },
-    scenekg: {
-      object: 'Geo-scenes, geographic events, processes, states and entities.',
-      reuse: 'Project-specific geo-scene ontology organised around events, processes and states; no reuse of an existing event or geographic ontology.',
-      spatial: 'Scene composition and nested sub-scenes tied to Beijing districts; spatial extent is expressed through scene membership rather than coordinates.',
-      temporal: 'Process-centred time: events, ordered state sequences and their associated entities.',
-      linking: 'None reported.',
-      construction: 'Weather-station records and event reports are organised into a scene hierarchy with formal event–process–state relations.',
-      evaluation: 'Three example query result sets for the July 2023 Beijing rainstorm; no comparative benchmark.',
-      scale: '3 example query result sets; graph size is not reported as entity or triple counts.',
-      access: 'Paper only; no downloadable graph or code.',
-      evidence: 'He et al. (2025) · Fig. 13 and Tables 5–7',
-      triples: {
-        schema: [
-          ['Geo-scene', 'contains sub-scene', 'Geo-scene'],
-          ['Geo-scene', 'contains', 'Geographic event'],
-          ['Geo-scene', 'contains', 'Geographic process'],
-          ['Geographic event', 'is detailed by', 'Geographic process'],
-          ['Geographic process', 'contains a sequence of', 'State'],
-        ],
-        spatial: [
-          ['Geo-scene', 'contains sub-scene', 'Geo-scene'],
-        ],
-        instance: [
-          ['Geo-scene', 'scene type', '@Type label'],
-          ['State', 'associated with', 'Geographic entity'],
-        ],
-      },
-      figure: {
-        file: 'figures/published/scenekg.webp',
-        label: 'Fig. 13',
-        title: 'Fig. 13 · Event- and process-centred scene knowledge model',
-        credit: 'He et al. (2025), Transactions in GIS.',
-        source: 'https://doi.org/10.1111/tgis.13270',
-        rights: 'Wiley copyright; reuse terms not confirmed.',
-      },
-    },
-  };
-  const $ = id => document.getElementById(id);
-  let currentKind = 'all';
-  let activePreview;
-
-  function element(tag, className, text) {
-    const result = document.createElement(tag);
-    if (className) result.className = className;
-    if (text) result.textContent = text;
-    return result;
+'use strict';
+const $=id=>document.getElementById(id);
+const {resources:R,references,domains,spatial,temporal,extent}=window.ATLAS;
+const E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,t)=>`<a target="_blank" rel="noopener noreferrer" href="${E(url)}">${E(t)} ↗</a>`;
+const dash=t=>`<button class="dash" data-tip="${E(t)}" aria-label="${E(t)}">—</button>`;
+const pills=v=>`<div class="pills">${v.map(t=>`<span>${E(t)}</span>`).join('')}</div>`;
+const type=t=>`<span class="type ${t}">${t}</span>`;
+const labels=['Resource','GeoKG Type','Domain','Core Entities','Graph Size','Access'];
+const distinct=a=>[...new Set(a)];
+const groups=[
+ ['domain','Domain',Object.keys(domains)],['access','Access',['Download','API','Query','Code','Paper']],
+ ['spatial','Spatial Representation',spatial],['temporal','Temporal Representation',temporal],
+ ['extent','Spatial Extent',extent],['kind','Resource Type',distinct(R.map(r=>r.kind))],
+ ['size','Graph Size',['Entities / Nodes','Triples','Entity Types','Relation Types']]
+];
+const selected=new Set(), filters={};
+let active='All', matches=R, current=null, lastFocus=null;
+const dialog=$('dialog'), viewer=$('viewer');
+const imgSrc=file=>window.IMAGES?.[file]||file;
+const exact=v=>v.toLocaleString('en-US');
+function compact(n){
+ const power=n>=1e9?1e9:n>=1e6?1e6:n>=1e3?1e3:1;
+ const v=n/power;
+ return (power===1?exact(n):Number(v.toFixed(v<10?2:1))+({1000:'K',1000000:'M',1000000000:'B'}[power]));
+}
+function scale(r){
+ const items=r.size.filter(x=>['Nodes','Entities','Triples'].includes(x.field));
+ if(!items.length)return dash(r.sizeNote);
+ return items.filter(m=>r.id!=='uukg'||m.field==='Triples').map(m=>{
+  const region=r.id==='uukg'?' · '+m.scope.split(' ')[0]:'';
+  const v=(m.qualifier||'')+compact(m.value);
+  return `<span class="amount" data-tip="${E((m.qualifier||'')+exact(m.value)+' '+m.metric+' · '+m.scope)}" tabindex="0"><b translate="no">${v}</b> ${m.field.toLowerCase()}${region}</span>`;
+ }).join('');
+}
+function access(r){
+ return r.access.map(k=>link(r.links.find(v=>v.mode===k).url,k)).join(' ');
+}
+function fields(r,k){
+ if(k==='extent')return [r.coverage.extent];
+ if(k==='size')return r.size.map(m=>['Nodes','Entities'].includes(m.field)?'Entities / Nodes':m.field);
+ return [].concat(r[k]);
+}
+function setup(){
+ document.querySelectorAll('[download]').forEach(a=>{if(window.FILES)a.href=window.FILES[a.download]});
+ $('stats').textContent=R.length+' resources  ·  '+Object.keys(domains).length+' domains';
+ $('types').innerHTML=['All','Fact','Scene','Process'].map(k=>`<button data-type="${k}" aria-pressed="${k===active}">${k} <small>${k==='All'?R.length:R.filter(r=>r.type===k).length}</small></button>`).join('');
+ $('filters').innerHTML=groups.map(([k,label,opts])=>`<fieldset><legend>${label}</legend>${opts.map(v=>`<label><input type="checkbox" name="${k}" value="${E(v)}">${E(v)}</label>`).join('')}</fieldset>`).join('')+'<p>Match any value within a group and all selected groups.</p>';
+ $('bibliography').innerHTML=references.map(x=>`<li>${link(x.url,x.title)} <small>${E(x.authors)} · ${E(x.year)} · ${E(x.venue)}</small></li>`).join('');
+ $('refcount').textContent=references.length;
+}
+function filterRows(q){
+ const tokens=q.toLowerCase().trim().split(/\s+/);
+ return R.filter(r=>{
+  if(active!=='All'&&r.type!==active)return false;
+  for(const [k,values] of Object.entries(filters)){
+   if(values.size&&!fields(r,k).some(t=>values.has(t)))return false;
   }
+  const s=[r.name,r.full,r.id,r.type,r.kind,r.summary,r.team,...r.domain,...r.domain.map(d=>domains[d]),...r.entities,...r.relations.flat(),...r.spatial,...r.temporal,...r.coverage.area,...r.access,r.license].join(' ').toLowerCase();
+  return tokens.every(t=>s.includes(t));
+ });
+}
+function selection(){
+ $('compare').disabled=selected.size<2;
+ $('compare').textContent='Compare'+(selected.size?' ('+selected.size+')':'');
+ $('unselect').hidden=!selected.size;
+ $('hint').textContent=selected.size?selected.size+' / 4 selected':'Select 2–4 resources to compare';
+ document.querySelectorAll('[data-pick]').forEach(el=>{
+  el.checked=selected.has(el.dataset.pick);
+  el.disabled=!el.checked&&selected.size>=4;
+  el.closest('tr').classList.toggle('chosen',el.checked);
+ });
+}
+function render(){
+ matches=filterRows($('query').value);
+ const n=Object.values(filters).reduce((s,v)=>s+v.size,0);
+ $('nfilter').textContent=n?'('+n+')':'';
+ $('reset').hidden=!(n||active!=='All'||$('query').value);
+ $('status').textContent=matches.length+' of '+R.length+' resources';
+ document.querySelectorAll('[data-type]').forEach(el=>el.setAttribute('aria-pressed',String(active===el.dataset.type)));
+ $('results').innerHTML=matches.length?`<table class="catalog"><thead><tr>${labels.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${matches.map(r=>`<tr data-id="${r.id}"><th scope="row"><div class="name"><input type="checkbox" aria-label="Compare ${E(r.name)}" data-pick="${r.id}"><a translate="no" href="#resource-${r.id}" title="${E(r.full)}">${E(r.name)}</a></div></th><td data-field="GeoKG Type">${type(r.type)}</td><td data-field="Domain">${r.domain.map(E).join(' · ')}</td><td data-field="Core Entities">${pills(r.entities)}</td><td data-field="Graph Size">${scale(r)}</td><td data-field="Access"><div class="access">${access(r)}</div></td></tr>`).join('')}</tbody></table>`:'<p class="empty">No resources match these filters. Try a broader search or clear the filters.</p>';
+ selection();
+}
+function sizeDetail(r){
+ if(!r.size.length)return dash(r.sizeNote);
+ return r.size.map(m=>`<div class="metric"><b translate="no">${m.qualifier||''}${exact(m.value)}</b> ${E(m.metric)}<small>${E(m.scope)} · ${link(m.url,m.locator)}</small></div>`).join('');
+}
+function dateSpan(t){
+ if(t.period)return t.period;
+ const dates=!t.start?'Through '+t.end:!t.end?'From '+t.start:t.start===t.end?t.start:t.start+' – '+t.end;
+ return (t.area?t.area+' · ':'')+dates;
+}
+function coverage(r){
+ const c=r.coverage;
+ return `<div class="coverage"><div><small>Spatial Extent</small>${c.extent||dash('The source does not establish one spatial extent across collections.')}</div><div><small>Geographic Area</small>${c.area.map(E).join(', ')||dash('Area varies by dataset or collection.')}</div><div><small>Temporal Extent</small>${c.time.map(x=>E(dateSpan(x))).join('<br>')||dash('The reviewed source gives no common date range or named period. A publication date alone cannot establish coverage.')}</div></div><p class="note">${E(c.note)}</p>`;
+}
+function relations(r,side){
+ if(!r.relations.length)return dash('The publisher preview does not expose verifiable subject–predicate–object triples.');
+ const rows=r.relations.map(tr=>tr.map(s=>E(s.replace(/^@/,''))));
+ if(side)return rows.map(tr=>`<div class="triple">${tr[0]} <em>→ ${tr[1]} →</em> ${tr[2]}</div>`).join('');
+ return `<table class="relations"><thead><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead><tbody>${rows.map(tr=>'<tr>'+tr.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>${r.relationKind} · ${link(r.sources[1].url,r.sources[1].title)}</small>`;
+}
+const sections=[
+ ['Basic Information',[
+  ['Resource Name',r=>`<strong translate="no">${E(r.full)}</strong>`],
+  ['Resource Type',r=>r.kind==='Research works'?'Research work':'Data product / platform'],
+  ['GeoKG Type',r=>type(r.type)],['Domain',r=>pills(r.domain)]]],
+ ['Knowledge Representation',[
+  ['Core Entities',r=>pills(r.entities)],['Core Relations',relations],
+  ['Spatial Representation',r=>r.spatial.length?pills(r.spatial):dash('The reviewed schema does not specify one of the eight spatial representations. A study area alone is insufficient.')],
+  ['Temporal Representation',r=>r.temporal.length?pills(r.temporal):dash('No explicit time representation was verified in the graph. Input dates and release dates are recorded separately.')]]],
+ ['Scale & Coverage',[['Graph Size',sizeDetail],['Coverage',coverage]]],
+ ['Access & Reference',[
+  ['Availability',(r,side)=>side?access(r):r.links.map(v=>`<div class="source"><b>${v.mode}</b> ${link(v.url,v.title)}</div>`).join('')],
+  ['Source & License',(r,side)=>`<div class="license">${r.license?E(r.license):dash('The reviewed sources do not establish a license for this resource. Check the provider before reuse.')}${!side&&r.licenseNote?'<small>'+E(r.licenseNote)+'</small>':''}</div>${(side?r.sources.slice(0,1):r.sources).map(s=>'<div class="citation">'+link(s.url,s.title)+'</div>').join('')}`]]]
+];
+function details(r){
+ const body=sections.map(([title,items])=>`<section><h3>${E(title)}</h3><dl>${items.map(([name,f])=>`<div><dt>${name}</dt><dd>${f(r,false)}</dd></div>`).join('')}</dl></section>`).join('');
+ const diagrams=r.figures.map((f,i)=>`<figure><button class="zoom" data-zoom="${i}" aria-label="Enlarge diagram"><img src="${imgSrc(f.file)}" alt="${E(f.title)}"></button><figcaption>${link(f.source,f.title)} · ${E(f.credit)} ${f.license?link(f.licenseUrl||'https://creativecommons.org/licenses/by/4.0/',f.license):''}</figcaption></figure>`).join('');
+ return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p>${body}${diagrams?'<details><summary>Diagrams · '+r.figures.length+'</summary>'+diagrams+'</details>':''}<details><summary>Research notes</summary><dl><div><dt>Team</dt><dd>${E(r.team)}</dd></div><div><dt>Version</dt><dd>${E(r.release)}</dd></div>${Object.entries(r.more).map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
+}
+function comparison(){
+ const rows=[...selected].map(k=>R.find(r=>r.id===k));
+ return `<h2 id="dialogTitle">Compare resources</h2><div class="scroll"><table class="side"><thead><tr><th>Field</th>${rows.map(r=>`<th scope="col"><a href="#resource-${r.id}" translate="no">${E(r.name)} →</a></th>`).join('')}</tr></thead><tbody>${sections.map(([title,items])=>`<tr><th colspan="${rows.length+1}" class="group">${E(title)}</th></tr>`+items.map(([label,f])=>`<tr><th scope="row">${label}</th>${rows.map(r=>'<td>'+f(r,true)+'</td>').join('')}</tr>`).join('')).join('')}</tbody></table></div>`;
+}
+function guide(){
+ return `<h2 id="dialogTitle">Field guide</h2>
+ <p>Open a resource to inspect its sources. Select two to four rows to compare all twelve fields. Hover over a dash or tap it to see why a value is missing.</p>
+ <h3>GeoKG Type</h3><p>${type('Fact')} Places, entities and attributes. &nbsp; ${type('Scene')} Objects in a shared context. &nbsp; ${type('Process')} Events, changes and causal sequences.</p>
+ <h3>Graph Size</h3><p>Counts refer to a named graph snapshot or a shared schema. The catalogue rounds large numbers. Open a record for exact values and qualifiers. K, M and B mean thousand, million and billion. The symbol ≈ indicates an estimate and &gt; a lower bound. A dash leaves the value unknown.</p>
+ <p>Input samples, papers, paths, experiments and selected node classes are excluded. The catalogue preserves the authors’ use of entities or nodes. Edge counts are never converted into triples.</p>
+ <h3>Knowledge Representation</h3><p>Tags describe documented modelling choices. Dates of input collection appear in Coverage. Core relations include original predicates and short descriptions of published links. Instances are marked separately.</p>
+ <dl>${[...spatial,...temporal].map((v,i)=>`<div><dt>${v}</dt><dd>${['Names, addresses and administrative codes','Point coordinates','Linear geometry','Area geometry','Index cells and regular grids','Containment, intersection or adjacency','Relative position, bearing or distance','Connectivity and paths','Dates and instants','Start and end times or validity','Order, duration or overlap','Measurements or observations over time','Historical versions or states','Changes between states','Named historical or geological periods'][i]}</dd></div>`).join('')}</dl>
+ <h3>Domain</h3><p>Short names map to the subject fields used in the empirical evidence catalogue. Search accepts either label.</p><dl>${Object.entries(domains).map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+ <h3>Access</h3><p>Download links include documented access instructions. API and Query cover services and query endpoints. Code links to project repositories. Paper indicates that the catalogue only identifies a publication. Check the terms for the specific dataset and version. Diagram licenses are separate.</p>`;
+}
 
-  function external(label, url) {
-    const anchor = element('a', '', label + ' ↗');
-    anchor.href = url;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
-    return anchor;
-  }
-
-  function checkboxes(id, values, count, labelFor = value => value) {
-    $(id).append(...values.map(value => {
-      const label = element('label', 'option');
-      const input = element('input');
-      input.type = 'checkbox';
-      input.name = id;
-      input.value = value;
-      const tally = element('span', 'tally', String(count(value)));
-      tally.setAttribute('aria-hidden', 'true');
-      label.append(input, element('span', '', labelFor(value)), tally);
-      return label;
-    }));
-  }
-
-  function tags(resource, includeDomains) {
-    const list = element('ul', 'tags');
-    const modes = [...new Set(resource.access.map(item => item.type))];
-    const items = [resource.focus, ...(includeDomains ? resource.domains : []),
-      ...(modes.length ? modes : ['Availability unconfirmed'])];
-    list.append(...items.map(value => element('li', 'tag', value)));
-    return list;
-  }
-
-  function applyPilotProfiles() {
-    for (const id of PILOT_IDS) {
-      const resource = resources.find(item => item.id === id);
-      const pilot = PILOT[id];
-      if (!resource || !pilot) continue;
-      resource.pilot = pilot;
-      resource.graph.kind = 'schema';
-      resource.graph.edges = [...(pilot.triples.schema || []), ...(pilot.triples.spatial || []),
-        ...(pilot.triples.instance || [])];
-      resource.graph.originalFigure = null;
-      resource.graph.sourceTable = null;
-      resource.graph.publishedFigure = pilot.figure.file
-        ? { ...pilot.figure, license: pilot.figure.license, licenseUrl: pilot.figure.licenseUrl }
-        : null;
-      resource.evidence.locator = pilot.evidence;
-      resource.evidence.url = pilot.figure.source;
-      resource.graph.figureAudit = [{
-        title: pilot.figure.title,
-        role: 'schema',
-        credit: pilot.figure.credit,
-        source: pilot.figure.source,
-        rightsSource: pilot.figure.source,
-        display: 'embedded',
-        rights: pilot.figure.rights,
-        licenseUrl: pilot.figure.licenseUrl,
-      }];
-    }
-  }
-
-  function quickFacts(resource, article) {
-    const panel = element('div', 'quick-facts');
-    panel.id = 'quick-facts-' + resource.id;
-    panel.hidden = true;
-    const { graph } = resource;
-    const { file, title } = primaryDiagram(graph);
-    const caption = element('p', 'quick-facts-title',
-      file ? (graph.kind === 'schema' ? 'Schema' : 'Instance graph') : 'No diagram available');
-    const heading = element('div', 'quick-facts-heading');
-    heading.append(caption);
-    const origin = file ? element('span', 'quick-facts-origin',
-      graph.publishedFigure ? 'Source figure' : 'Redrawn') : null;
-    if (origin) heading.append(origin);
-    const header = element('div', 'quick-facts-header');
-    header.append(heading);
-    if (resource.previewMetrics?.length) {
-      const facts = element('dl', 'quick-facts-list');
-      for (const [label, value] of resource.previewMetrics) {
-        const row = element('div');
-        row.append(element('dt', '', label), element('dd', '', value));
-        facts.append(row);
-      }
-      header.append(facts);
-    }
-    panel.append(header);
-    if (resource.previewContext) {
-      const context = element('dl', 'quick-facts-context');
-      for (const [key, label] of [['coverage', 'Coverage'], ['source', 'Source']]) {
-        const row = element('div');
-        row.append(element('dt', '', label), element('dd', '', resource.previewContext[key]));
-        context.append(row);
-      }
-      panel.append(context);
-    }
-    const image = file ? element('img') : null;
-    let thumbnail;
-    if (image) {
-      image.alt = title;
-      thumbnail = element('a', 'quick-facts-figure');
-      thumbnail.href = '#resource-' + resource.id;
-      thumbnail.setAttribute('aria-label', 'View diagram: ' + resource.name);
-      thumbnail.append(image);
-      panel.append(thumbnail);
-    }
-
-    const toggle = element('button', 'quick-facts-toggle', 'Quick facts');
-    toggle.type = 'button';
-    toggle.setAttribute('aria-controls', panel.id);
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Quick facts: ' + resource.name);
-
-    let pinned = false;
-    const hide = () => {
-      pinned = false;
-      panel.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
-      if (activePreview === hide) activePreview = undefined;
-    };
-    const show = () => {
-      if (activePreview && activePreview !== hide) activePreview();
-      panel.hidden = false;
-      toggle.setAttribute('aria-expanded', 'true');
-      if (image && !image.src) {
-        setDiagramSource(image, file, () => {
-          thumbnail.hidden = true;
-          caption.textContent = 'Image unavailable';
-          if (origin) origin.hidden = true;
-        });
-      }
-      const bounds = article.getBoundingClientRect();
-      const spaceBelow = innerHeight - bounds.bottom;
-      const spaceAbove = bounds.top;
-      panel.classList.toggle('above', spaceBelow < panel.offsetHeight && spaceAbove > spaceBelow);
-      activePreview = hide;
-    };
-
-    article.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') show();
-    });
-    article.addEventListener('pointerleave', () => {
-      if (!pinned) hide();
-    });
-    toggle.addEventListener('click', () => {
-      if (pinned) hide();
-      else {
-        pinned = true;
-        show();
-      }
-    });
-    return { toggle, panel };
-  }
-
-  function card(resource) {
-    const article = element('article', 'resource');
-    article.id = 'card-' + resource.id;
-    const title = element('h3', '', resource.name);
-    const open = element('a', 'profile-link', 'View profile →');
-    open.href = '#resource-' + resource.id;
-    open.setAttribute('aria-label', 'View profile: ' + resource.name);
-    const metadata = element('p', 'domains', resource.domains.join(' · '));
-    const links = element('div', 'card-links');
-    const preview = quickFacts(resource, article);
-    links.append(preview.toggle, open, external('Reference', resource.research.url));
-    article.append(tags(resource, false), title, element('p', 'team', resource.team),
-      element('p', 'description', resource.summary), metadata, links, preview.panel);
-    return article;
-  }
-
-  function render() {
-    if (activePreview) activePreview();
-    const data = new FormData($('filters'));
-    const selectedFocus = data.getAll('focus');
-    const selectedDomains = data.getAll('domains');
-    const selectedModes = data.getAll('availability');
-    const query = $('query').value.trim().toLowerCase();
-    const matches = resources.filter(resource => {
-      const searchable = [resource.name, resource.team, resource.summary,
-        resource.research.title, resource.graph.topic, resource.evidence.locator,
-        ...resource.domains, ...Object.values(resource.fields),
-        ...resource.profile.measurements.flatMap(measure => [measure.metric, measure.scope, formatCount.format(measure.value)])
-      ].join(' ').toLowerCase();
-      return (currentKind === 'all' || resource.kind === currentKind)
-        && (!selectedFocus.length || selectedFocus.includes(resource.focus))
-        && (!selectedDomains.length || selectedDomains.some(domain => resource.domains.includes(domain)))
-        && (!selectedModes.length || resource.access.some(item => selectedModes.includes(item.type)))
-        && query.split(/\s+/).every(term => searchable.includes(term));
-    });
-
-    $('count').textContent = matches.length + (matches.length === 1 ? ' resource' : ' resources');
-    const results = $('results');
-    results.replaceChildren();
-    if (!matches.length) results.append(element('p', 'empty', 'No resources match these filters.'));
-    for (const kind of kinds) {
-      const group = matches.filter(resource => resource.kind === kind);
-      if (!group.length) continue;
-      const section = element('section', 'resource-group');
-      const grid = element('div', 'grid');
-      grid.append(...group.map(card));
-      section.append(element('h3', 'group-title', kind), grid);
-      results.append(section);
-    }
-  }
-
-  function primaryDiagram(graph) {
-    return graph.publishedFigure || { file: graph.file, title: graph.topic };
-  }
-
-  function setDiagramSource(image, file, onError) {
-    const inline = window.GEOKG_DIAGRAMS?.[file];
-    let triedFile = !inline;
-    image.addEventListener('error', () => {
-      if (!triedFile) {
-        triedFile = true;
-        image.src = file;
-        return;
-      }
-      onError();
-    });
-    image.src = inline || file;
-  }
-
-  function diagram(graph, evidence) {
-    const figure = element('figure', 'diagram diagram-' + graph.kind);
-    const published = graph.publishedFigure;
-    const { file, title } = primaryDiagram(graph);
-    const edges = graph.edges || [];
-    figure.append(element('p', 'diagram-topic', title));
-    if (file) {
-      const image = element('img');
-      image.alt = title;
-      const large = element('button', 'diagram-fullsize', 'Open full-size diagram');
-      large.type = 'button';
-      large.disabled = true;
-      large.addEventListener('click', () => showFullSize(image, title));
-      const legend = element('ul', 'diagram-legend');
-      const notation = [
-        [graph.kind === 'schema' ? 'type' : 'instance', graph.kind === 'schema' ? 'Entity type' : 'Published instance'],
-        ['relation', 'Relationship'],
-      ];
-      if (edges.some(([, , to]) => to.startsWith('@'))) {
-        notation.push(['attribute', 'Attribute or value']);
-      }
-      if (edges.some(([, rel]) => rel === 'rdfs:subClassOf')) {
-        notation.push(['subclass', 'Subclass']);
-      }
-      for (const [kind, label] of notation) {
-        legend.append(element('li', 'legend-' + kind, label));
-      }
-      const viewer = element('div', 'diagram-image');
-      viewer.append(image);
-      const notice = element('p', 'diagram-error', 'Image unavailable. The relationships are listed below.');
-      notice.hidden = true;
-      notice.setAttribute('role', 'status');
-      const toolbar = element('div', 'diagram-toolbar');
-      toolbar.append(published ? element('span', '', 'Original publication figure') : legend, large);
-      const text = element('details', 'diagram-text');
-      const rows = element('ul');
-      for (const [subject, relation, object] of edges) {
-        rows.append(element('li', '', subject + ' → ' + relation + ' → ' + object.replace(/^@/, '')));
-      }
-      text.append(element('summary', '', published ? 'Source-based structure notes' : 'Diagram as text'), rows);
-      image.addEventListener('load', () => { large.disabled = false; });
-      setDiagramSource(image, file, () => {
-        viewer.hidden = true;
-        notice.hidden = false;
-        large.disabled = true;
-        text.open = true;
-      });
-      figure.append(viewer, notice, toolbar, text);
-    }
-    const caption = element('figcaption');
-    if (published) {
-      const locator = element('p', 'diagram-source',
-        published.credit + (published.page ? ' PDF p. ' + published.page : '') + ' · ');
-      locator.append(external('View original publication', published.source));
-      if (published.licenseUrl) locator.append(document.createTextNode(' · '),
-        external(published.license || 'Licence', published.licenseUrl));
-      const notes = element('p', 'diagram-source', 'Structure notes · ' + evidence.locator + ' · ');
-      notes.append(external('View source', evidence.url));
-      caption.append(locator, notes);
-    } else {
-      if (graph.file) caption.append(element('p', 'diagram-source', 'Source-based overview · redrawn'));
-      if (graph.note) caption.append(element('p', 'diagram-note', graph.note));
-      const locator = element('p', 'diagram-source', evidence.locator + ' · ');
-      locator.append(external('View source', evidence.url));
-      caption.append(locator);
-    }
-    figure.append(caption);
-    for (const original of [graph.originalFigure, graph.sourceTable].filter(Boolean)) {
-      const disclosure = element('details', 'original-figure');
-      const image = element('img');
-      image.alt = original.title;
-      image.loading = 'lazy';
-      const fullSize = element('button', 'figure-link');
-      fullSize.type = 'button';
-      fullSize.disabled = true;
-      fullSize.setAttribute('aria-label', 'Open full-size figure: ' + original.title);
-      fullSize.append(image);
-      fullSize.addEventListener('click', () => showFullSize(image, original.title));
-      const attribution = element('p', 'figure-credit', original.credit + ' ');
-      attribution.append(external('Publication', original.publication),
-        document.createTextNode(' · '), external(original.license, original.licenseUrl));
-      const notice = element('p', 'figure-credit', 'Original figure unavailable here. See the publication below.');
-      notice.hidden = true;
-      image.addEventListener('load', () => { fullSize.disabled = false; });
-      setDiagramSource(image, original.file, () => {
-        fullSize.hidden = true;
-        notice.hidden = false;
-      });
-      disclosure.append(element('summary', '', figureRoles[original.role] + ' · ' + original.title), fullSize, notice, attribution);
-      figure.append(disclosure);
-    }
-    if (graph.figureAudit?.length) {
-      const sources = element('details', 'figure-rights');
-      sources.append(element('summary', '', 'Original figures and reuse terms'));
-      const entries = element('ul');
-      for (const record of graph.figureAudit) {
-        const item = element('li');
-        item.append(element('span', 'figure-role', figureRoles[record.role]),
-          external(record.title, record.source),
-          element('span', 'figure-rights-text', record.credit + ' ' + record.rights + ' · '
-            + (record.display === 'embedded' ? 'Displayed in atlas' : 'Source link')));
-        if (record.licenseUrl) item.append(external('Licence', record.licenseUrl));
-        else if (record.rightsSource !== record.source) item.append(external('Rights reference', record.rightsSource));
-        entries.append(item);
-      }
-      sources.append(entries);
-      figure.append(sources);
-    }
-    return figure;
-  }
-
-  function profileSection(title, ...children) {
-    const section = element('section', 'profile-section');
-    section.append(element('h3', '', title), ...children);
-    return section;
-  }
-
-  function profileFields(rows) {
-    const fields = element('dl', 'fields');
-    for (const [label, value] of rows) {
-      if (!value || (Array.isArray(value) && !value.length)) continue;
-      const field = element('div');
-      const definition = element('dd');
-      if (Array.isArray(value)) {
-        const list = element('ul', 'tags profile-values');
-        list.append(...value.map(item => element('li', 'tag', item)));
-        definition.append(list);
-      } else {
-        definition.textContent = value;
-      }
-      field.append(element('dt', '', label), definition);
-      fields.append(field);
-    }
-    return fields;
-  }
-
-  const formatCount = new Intl.NumberFormat('en-US');
-
-  function measurementTable(measures) {
-    const wrapper = element('div', 'measurement-scroll');
-    const table = element('table', 'measurement-table');
-    const headings = element('tr');
-    for (const heading of ['Metric', 'Value', 'Scope', 'Source']) {
-      const cell = element('th', '', heading);
-      cell.scope = 'col';
-      headings.append(cell);
-    }
-    const header = element('thead');
-    header.append(headings);
-    const body = element('tbody');
-    for (const measure of measures) {
-      const row = element('tr');
-      const label = element('th', '', measure.metric);
-      label.scope = 'row';
-      const value = element('td', 'measurement-value', (measure.qualifier || '') + formatCount.format(measure.value));
-      const scope = element('td', '', measure.scope);
-      scope.append(element('span', 'measurement-basis', measure.basis));
-      const citation = element('td');
-      citation.append(external(measure.locator, measure.url));
-      row.append(label, value, scope, citation);
-      body.append(row);
-    }
-    table.append(header, body);
-    wrapper.append(table);
-    return wrapper;
-  }
-
-  function normalizedTripleTable(pilot) {
-    const wrapper = element('div', 'measurement-scroll');
-    const table = element('table', 'measurement-table triple-pattern-table');
-    const header = element('thead');
-    const headings = element('tr');
-    for (const label of ['Subject', 'Predicate', 'Object / value']) {
-      const cell = element('th', '', label);
-      cell.scope = 'col';
-      headings.append(cell);
-    }
-    header.append(headings);
-    const body = element('tbody');
-    for (const [key, label, note] of PILOT_TRIPLES) {
-      const group = pilot.triples[key] || [];
-      if (!group.length) continue;
-      const groupRow = element('tr', 'triple-group');
-      const groupCell = element('th');
-      groupCell.scope = 'rowgroup';
-      groupCell.colSpan = 3;
-      groupCell.append(element('span', 'triple-pattern-role', label),
-        element('span', 'triple-pattern-note', note));
-      groupRow.append(groupCell);
-      body.append(groupRow);
-      for (const [subject, predicate, object] of group) {
-        const row = element('tr');
-        const subjectCell = element('th', '', subject);
-        subjectCell.scope = 'row';
-        row.append(subjectCell,
-          element('td', 'triple-pattern-predicate', predicate), element('td', '', object));
-        body.append(row);
-      }
-    }
-    table.append(header, body);
-    wrapper.append(table);
-    return wrapper;
-  }
-
-  function pilotProfile(resource) {
-    const content = $('profile-content');
-    const pilot = resource.pilot;
-    const overview = profileSection('Standardized comparison profile',
-      profileFields(PILOT_FIELDS.map(([key, label]) => [label, pilot[key]])));
-    const patterns = profileSection('Core triples by role',
-      element('p', 'profile-note', 'Predicates are given as published. Schema rows define the graph shape; '
-        + 'spatial rows tie an entity to a place or area; instance rows show one populated example.'),
-      normalizedTripleTable(pilot));
-    const structure = profileSection('Original schema figure',
-      element('p', 'profile-note', 'Published source: ' + pilot.figure.label
-        + '. Displayed as published when a verifiable original figure is available.'),
-      diagram(resource.graph, resource.evidence));
-    const sources = element('div', 'access-links');
-    for (const item of resource.access) {
-      if (item.url) sources.append(external(item.label, item.url));
-    }
-    if (resource.project && !resource.access.some(item => item.url === resource.project)) {
-      sources.append(external('Project', resource.project));
-    }
-    const access = profileSection('Access and citation', profileFields([
-      ['Access modes', [...new Set(resource.access.map(item => item.type))]],
-    ]), sources);
-    const citation = element('p', 'citation', resource.fields.citation);
-    citation.append(document.createTextNode(' '), external('Reference page', resource.research.url));
-    access.append(citation);
-    content.replaceChildren(tags(resource, true), element('h2', 'profile-title', resource.name),
-      element('p', 'team', resource.team), element('p', 'profile-summary', resource.summary),
-      overview, patterns, structure, access);
-    content.querySelector('h2').id = 'profile-title';
-  }
-
-  function profile(resource) {
-    if (resource.pilot) {
-      pilotProfile(resource);
-      return;
-    }
-    const content = $('profile-content');
-    const record = resource.profile;
-    const overview = profileSection('Overview and coverage', profileFields([
-      ['Reference edition', record.release], ['Resource category', resource.kind],
-      ['Spatial coverage', record.coverage], ['Time coverage', record.temporalCoverage],
-      ['Data sources', record.dataSources], ['Update schedule', record.updates], ['Profile reviewed', record.reviewed],
-    ]));
-    const scale = profileSection('Measurements and comparison references', measurementTable(record.measurements));
-    if (!record.measurements.some(measure => measure.basis === 'Graph snapshot')) {
-      scale.append(element('p', 'profile-note', 'Whole-graph totals unavailable in the reviewed source.'));
-    }
-    const structure = profileSection('Knowledge structure',
-      element('h4', 'structure-kind', {schema: 'Schema', abstract: 'Instance graph · Graph Abstract',
-        unavailable: 'Diagram availability'}[resource.graph.kind]),
-      diagram(resource.graph, resource.evidence));
-    if (record.classes.length || record.predicates.length) {
-      const vocabulary = element('details', 'structure-vocabulary');
-      vocabulary.append(element('summary', '', 'Types and relationships shown'), profileFields([
-        ['Classes and record types', record.classes], ['Relationships and fields', record.predicates],
-      ]));
-      structure.append(vocabulary);
-    }
-    const sources = element('div', 'access-links');
-    for (const item of resource.access) {
-      if (item.url) sources.append(external(item.label, item.url));
-    }
-    if (resource.project && !resource.access.some(item => item.url === resource.project)) {
-      sources.append(external('Project', resource.project));
-    }
-    for (const reference of resource.extra_papers) {
-      if (!resource.access.some(item => item.url === reference.url)) {
-        sources.append(external(reference.title, reference.url));
-      }
-    }
-    if (resource.source && !resource.access.some(item => item.url === resource.source)) {
-      sources.append(external('Resource source', resource.source));
-    }
-    const access = profileSection('Access and citation', profileFields([
-      ['Access modes', [...new Set(resource.access.map(item => item.type))]],
-      ['Data and code terms', record.dataTerms?.labels],
-    ]), sources);
-    if (record.dataTerms) sources.append(external('Data and code terms', record.dataTerms.url));
-    const citation = element('p', 'citation', resource.fields.citation);
-    citation.append(document.createTextNode(' '), external('Reference page', resource.research.url));
-    access.append(citation);
-    content.replaceChildren(tags(resource, true), element('h2', 'profile-title', resource.name),
-      element('p', 'team', resource.team), element('p', 'profile-summary', resource.summary),
-      overview, scale, structure, access);
-    content.querySelector('h2').id = 'profile-title';
-  }
-
-  const dialog = element('dialog', 'profile-dialog');
-  dialog.setAttribute('aria-labelledby', 'profile-title');
-  const close = element('button', 'close', 'Close');
-  close.type = 'button';
-  const profileContent = element('div', 'profile-content');
-  profileContent.id = 'profile-content';
-  close.addEventListener('click', () => { location.hash = 'catalogue'; });
-  dialog.append(close, profileContent);
-  document.body.append(dialog);
-  dialog.addEventListener('cancel', event => {
-    event.preventDefault();
-    location.hash = 'catalogue';
-  });
-
-  const fullSizeDialog = element('dialog', 'figure-dialog');
-  fullSizeDialog.setAttribute('aria-labelledby', 'figure-dialog-title');
-  const fullSizeTitle = element('h2');
-  fullSizeTitle.id = 'figure-dialog-title';
-  const sizeToggle = element('button', '', 'Actual size');
-  sizeToggle.type = 'button';
-  const closeFullSize = element('button', '', 'Close figure');
-  closeFullSize.type = 'button';
-  const fullSizeImage = element('img');
-  const figureViewport = element('div', 'figure-viewport');
-  figureViewport.tabIndex = 0;
-  figureViewport.setAttribute('aria-label', 'Diagram image');
-  figureViewport.append(fullSizeImage);
-  const fullSizeOptions = element('div', 'figure-dialog-options');
-  fullSizeOptions.append(sizeToggle, closeFullSize);
-  const fullSizeHeader = element('div', 'figure-dialog-header');
-  fullSizeHeader.append(fullSizeTitle, fullSizeOptions);
-  fullSizeDialog.append(fullSizeHeader, figureViewport);
-  document.body.append(fullSizeDialog);
-  closeFullSize.addEventListener('click', () => fullSizeDialog.close());
-  sizeToggle.addEventListener('click', () => {
-    setActualSize(sizeToggle.getAttribute('aria-pressed') !== 'true');
-  });
-
-  function setActualSize(actual) {
-    figureViewport.classList.toggle('actual-size', actual);
-    sizeToggle.setAttribute('aria-pressed', String(actual));
-    sizeToggle.textContent = actual ? 'Fit to window' : 'Actual size';
-    figureViewport.scrollTop = 0;
-    figureViewport.scrollLeft = 0;
-  }
-
-  function showFullSize(image, title) {
-    fullSizeTitle.textContent = title;
-    fullSizeImage.alt = title;
-    fullSizeImage.src = image.currentSrc || image.src;
-    setActualSize(false);
-    if (!fullSizeDialog.open) fullSizeDialog.showModal();
-  }
-
-  function openFromHash() {
-    if (fullSizeDialog.open) fullSizeDialog.close();
-    const id = location.hash.slice(1).replace(/^resource-/, '');
-    const resource = resources.find(item => item.id === id);
-    if (!resource) {
-      if (dialog.open) dialog.close();
-      return;
-    }
-    profile(resource);
-    if (activePreview) activePreview();
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-  }
-
-  function setKind(kind) {
-    currentKind = kind;
-    for (const button of document.querySelectorAll('[data-kind]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
-    }
-    render();
-  }
-
-  applyPilotProfiles();
-  checkboxes('focus', organizationTypes, value => resources.filter(r => r.focus === value).length,
-    value => value + ' GeoKGs');
-  checkboxes('domains', domains, value => resources.filter(r => r.domains.includes(value)).length);
-  checkboxes('availability', availability, value => resources.filter(r => r.access.some(a => a.type === value)).length);
-  for (const [label, count] of [['resources', resources.length],
-    ...kinds.map(kind => [kind, resources.filter(resource => resource.kind === kind).length])]) {
-    const stat = element('div', 'stat');
-    stat.append(element('strong', '', String(count)), element('span', '', label));
-    $('stats').append(stat);
-  }
-  $('reference-count').textContent = '(' + references.length + ')';
-  $('reference-list').append(...references.map(reference => {
-    const article = element('article', 'reference');
-    article.append(element('h3', '', reference.title),
-      element('p', '', [reference.authors, reference.year, reference.venue].filter(Boolean).join(' · ')),
-      external(reference.link_label, reference.url));
-    return article;
-  }));
-  $('filters').addEventListener('submit', event => event.preventDefault());
-  $('filters').addEventListener('input', render);
-  $('filters').addEventListener('reset', () => requestAnimationFrame(() => setKind('all')));
-  for (const button of document.querySelectorAll('[data-kind]')) {
-    button.addEventListener('click', () => setKind(button.dataset.kind));
-  }
-  window.addEventListener('hashchange', openFromHash);
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && activePreview) activePreview();
-  });
-  render();
-  openFromHash();
-})();
+function hideTip(){ $('tip').hidden=true; }
+function tip(el){
+ const node=$('tip');(dialog.open?dialog:document.body).append(node);
+ node.textContent=el.dataset.tip;node.hidden=false;
+ const p=el.getBoundingClientRect(),margin=12;
+ node.style.left=Math.max(margin,Math.min(p.left,innerWidth-node.offsetWidth-margin))+'px';
+ node.style.top=(p.bottom+node.offsetHeight+margin<innerHeight?p.bottom+6:Math.max(margin,p.top-node.offsetHeight-6))+'px';
+}
+function route(){
+ hideTip();
+ const page=location.hash.slice(1);
+ current=R.find(r=>page==='resource-'+r.id);
+ const side=page==='compare'&&selected.size>=2;
+ if(!current&&!side&&page!=='guide'){
+  if(dialog.open){dialog.close();document.body.classList.remove('locked');lastFocus?.focus({preventScroll:true})}
+  if(page==='references')$('refs').open=true;
+  return;
+ }
+ if(!dialog.open)lastFocus=document.activeElement;
+ const idx=matches.indexOf(current);
+ $('prev').hidden=$('next').hidden=idx<0||matches.length<2;
+ $('crumb').textContent=current?(idx>=0?'Resource '+(idx+1)+' / '+matches.length:'Resource'):'GeoKG Resource Atlas';
+ dialog.classList.toggle('wide',side);
+ $('content').innerHTML=current?details(current):side?comparison():guide();
+ document.body.classList.add('locked');
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ $('close').focus({preventScroll:true});
+}
+function leave(){
+ history.replaceState(null,'',location.href.split('#')[0]+'#catalogue');route();
+}
+function step(n){
+ const r=matches[(matches.indexOf(current)+n+matches.length)%matches.length];
+ history.replaceState(null,'','#resource-'+r.id);route();
+}
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('close').onclick=leave;
+dialog.oncancel=e=>{e.preventDefault();leave()};
+dialog.onclick=e=>{if(e.target===dialog){const p=dialog.getBoundingClientRect();if(e.clientX<p.left||e.clientX>p.right||e.clientY<p.top||e.clientY>p.bottom)leave()}};
+$('dismiss').onclick=()=>viewer.close();
+viewer.onclose=()=>{$('large').replaceChildren()};
+$('large').onclick=e=>{if(e.target.tagName==='IMG')e.target.classList.toggle('actual')};
+$('guide').onclick=()=>location.hash='#guide';
+$('compare').onclick=()=>location.hash='#compare';
+$('unselect').onclick=()=>{selected.clear();selection()};
+$('filterBtn').onclick=()=>{
+ $('filters').hidden=!$('filters').hidden;
+ $('filterBtn').setAttribute('aria-expanded',String(!$('filters').hidden));
+};
+$('types').onclick=e=>{const btn=e.target.closest('[data-type]');if(btn){active=btn.dataset.type;render()}};
+$('query').oninput=render;
+$('filters').onchange=e=>{
+ const f=e.target, values=filters[f.name]??=new Set();
+ if(f.checked)values.add(f.value);else values.delete(f.value);
+ render();
+};
+$('results').onchange=e=>{
+ const el=e.target,k=el.dataset.pick;if(!k)return;
+ if(el.checked&&selected.size<4)selected.add(k);else selected.delete(k);
+ selection();
+};
+$('reset').onclick=()=>{
+ active='All';$('query').value='';
+ for(const v of Object.values(filters))v.clear();
+ document.querySelectorAll('#filters input').forEach(x=>x.checked=false);render();
+};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-tip]');
+ if(el){tip(el);return}hideTip();
+ const row=e.target.closest('[data-id]');
+ if(row&&!e.target.closest('a,button,input')&&!window.getSelection().toString())location.hash='#resource-'+row.dataset.id;
+ const zoom=e.target.closest('[data-zoom]');
+ if(zoom&&current){
+  const f=current.figures[zoom.dataset.zoom];
+  $('large').innerHTML=`<img src="${imgSrc(f.file)}" alt="${E(f.title)}">`;
+  viewer.showModal();
+ }
+});
+for(const event of ['mouseover','focusin'])document.addEventListener(event,e=>{const v=e.target.closest('[data-tip]');if(v)tip(v)});
+for(const event of ['mouseout','focusout'])document.addEventListener(event,e=>{if(e.target.closest('[data-tip]'))hideTip()});
+document.addEventListener('scroll',hideTip,true);
+window.addEventListener('resize',hideTip);
+window.addEventListener('hashchange',route);
+setup();render();route();
