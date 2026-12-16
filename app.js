@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id), dlg=document.querySelector('dialog');
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const byId=id=>studies.find(s=>s.id===Number(id));
 const sections=['Geographic question answering','Automated spatial analysis','Geospatial recommendation','Spatiotemporal forecasting','Decision support'];
-const scale=['Not evaluated','Qualitative evidence','Quantitative comparison','Controlled attribution','Robust validation'];
+const scale=['No GeoKG test','Demonstration','Quantitative comparison','Controlled attribution','Robust validation'];
 function map(){
  let art='';
  for(let [x,y,n] of [[385,45,25],[170,196,15],[570,250,17]]){
@@ -23,8 +23,8 @@ function map(){
 }
 map();
 const {directions,sources,criteria,groups,status}=config;
-const color={U:'up',D:'down',X:'mix','?':'unclear','-':'none'};
-const icon={U:'↑',D:'↓',X:'↕','?':'?','-':'–'};
+const color={U:'up',D:'down',X:'mix',P:'unclear',C:'example',B:'bench',S:'observed',N:'none'};
+const icon={U:'↑',D:'↓',X:'↕',P:'≈',C:'C',B:'B',S:'•',N:'–'};
 const rules=[
 'The study provides context but does not test an explicit GeoKG intervention. An unreviewed paper receives no grade.',
 'A graph is used and examples show what the system can do. No relevant quantitative contrast tests the enhancement. Counts for the graph system alone do not establish a gain.',
@@ -57,7 +57,7 @@ function matrix(){
  let q=$('query').value.trim().toLowerCase();
  let list=studies.filter(s=>{let r=papers[s.id-1];return (!chosen||s.grade===+chosen)&&(!$('orientation').value||s.orientation===$('orientation').value)&&(!$('domain').value||s.domain===$('domain').value)&&[r.title,r.authors,s.name,s.author,r.venue,s.field,s.domain,s.what,s.kind,r.year].join(' ').toLowerCase().includes(q)});
  $('count').textContent=list.length+' of 10';
- $('grades').innerHTML=['','0','1','2','3','4'].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(g===chosen)+'">'+(g===''?'All grades':grade(g)+' '+['No test','Case evidence','Quantitative','Controlled','Robust'][g])+' <span class="num">'+(g===''?10:studies.filter(s=>s.grade===+g).length)+'</span></button>').join('');
+ $('grades').innerHTML=['','0','1','2','3','4'].map(g=>'<button data-filter="'+g+'" aria-pressed="'+(g===chosen)+'">'+(g===''?'All grades':grade(g)+' '+['No GeoKG test','Demonstration','Quantitative','Controlled','Robust'][g])+' <span class="num">'+(g===''?10:studies.filter(s=>s.grade===+g).length)+'</span></button>').join('');
  $('cards').innerHTML=list.map(s=>{
  let r=papers[s.id-1];
  return '<button class="card" data-open="'+s.id+'" aria-haspopup="dialog"><span class="top"><span class="index">'+String(s.id).padStart(2,'0')+'</span><span class="typ">'+s.contrast+'</span>'+grade(s.grade)+'</span><strong class="name" translate="no">'+s.name+'</strong><span class="by">'+s.author+' · '+r.year+'</span><span class="title">'+esc(r.title)+'</span><span class="metric"><span>'+s.what+'</span><strong>'+s.stat+'</strong><span>'+s.compare+'</span><small>'+s.note+'</small></span><span class="summary">'+s.summary+'</span><span class="bottom">'+orient(s)+'<span class="domain">'+s.domain+'</span><span class="arr">↗</span></span></button>'
@@ -81,7 +81,7 @@ function openStudy(id,selected=0){
  h+='<div class="rationale"><b>Why this grade?</b> '+s.reason+'</div><div class="switch" role="group" aria-label="Evidence details">'+['Experiments','Five capabilities','12 criteria'].map((t,i)=>'<button data-view="'+i+'" aria-pressed="'+(i===+selected)+'">'+t+'</button>').join('')+'</div>';
  let panels=[];
  panels.push(experiment(s),capabilityPanel(s));
- let checks='<h3>Assessment against the 12 criteria</h3><p>Each row describes the available evidence for this study. NR means not reported for the specific comparison. N/A indicates a design without a GeoKG condition. Neither counts as zero.</p>';
+ let checks='<h3>Assessment against the 12 criteria</h3><p>Each row describes the study’s evidence for one criterion. Benchmarks give context only. '+missingKey+'</p>';
  s.checks.forEach((text,i)=>{
  const g=[0,4,7,9,11].indexOf(i);
  if(g>=0)checks+='<h4>'+groups[g]+'</h4>';
@@ -99,19 +99,7 @@ $('details').onclick=e=>{
  if(top<dlg.getBoundingClientRect().top+100)dlg.scrollTop=parent.offsetTop-60;
 };
 $('guide').onclick=()=>show('Pilot methods','<h2 id="detail-title">One final grade per paper</h2><p>We grade the evidence for a GeoKG contribution to the main result. We do not average capability scores. A paper may have good task results and weak attribution, or strong controls and mixed results.</p><h3>Evidence strength</h3>'+scale.map((v,i)=>'<div class="claim">'+grade(i)+'<div><b>'+v+'</b><p>'+rules[i]+'</p></div></div>').join('')+
-'<h3>Reading the pentagon</h3>'+legend()+'<p>All vertices have the same radius. A direct measure addresses one part of the claim. A proxy measures a related outcome. Examples and proxy measures alone leave the direction inconclusive. NR means the requested result was not reported. A benchmark may test a task without reporting a graph effect. A measured zero is retained. Mixed indicates different directions across reported outcomes or models. No arrow implies statistical significance.</p><h3>Reading the criteria</h3><p>Partial covers a related result, such as a module ablation or a timing measurement without a comparator. Not reported means that the relevant value was not found in the reviewed experiment. Not evaluated means the applicable question was not tested. N/A means the design has no relevant intervention. The status describes availability, not a new grade.</p><h3>Topic labels</h3><p>Fact concerns entities and relations, scene concerns a specific setting or set of constraints, and process concerns change over time. These are editorial topic labels. They do not imply that every study uses a graph. Broad domains follow the GeoKG resource catalogue.</p><h3>Scope and units</h3><p>Results are reported in their original units. Changes equal result minus reference. Percentage differences are expressed in percentage points. PDF page numbers count from the supplied file’s first page. These ten studies appear in Section 5.1. All classifications are provisional.</p>');
-function findings(){
- let h='<div class="tools"><h2>Pilot findings</h2><button id="contrastDownload">Download comparisons ↓</button><button id="subDownload">Download 190 checks ↓</button></div><p class="lead2">Six papers compare a graph-based system or training method with a numerical baseline. Two provide cases and two provide benchmark context. Only DisasterLex directly substitutes text for the graph under matched conditions. Its overall score rises on five of seven models.</p>';
- h+='<div class="takeaways"><article><h3>Data availability</h3><p>All ten PDFs were available. Across 19 questions per paper, 117 of 190 checks are NR. Other entries include examples, proxies and benchmarks. A filled entry alone does not prove improvement.</p></article><article><h3>Comparability</h3><p>Address accuracy, faithfulness, false confidence and hallucination rates answer different questions. Compare matched rows within a paper. Pooling their changes would give a misleading average.</p></article><article><h3>Grade separation</h3><p>Five studies reach E2. Two receive E0 and two E1. No paper stops at E3. The only matched graph substitution also has statistical analysis. This sample cannot establish how well E3 and E4 separate in other tasks. Test the E3 boundary on a matched ablation without replication before fixing the rubric.</p></article></div>';
- h+='<h3>Claim–evidence comparison</h3><p class="hint">Select any outcome to open its evidence. Arrows describe observed changes in the tested system, regardless of whether a graph caused them.</p>'+legend();
- h+='<div class="gridwrap"><table class="overview"><thead><tr><th>Study</th>'+claims.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+studies.map(s=>'<tr><th>'+trigger(s.id,0,s.name)+'</th>'+[...s.effects].map((v,i)=>'<td data-cap="'+claims[i]+'"><button aria-label="'+s.name+' · '+claims[i]+' · '+directions[v]+'" data-open="'+s.id+'" data-panel="1" data-focus="'+i+'">'+labelEffect(v)+'</button></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
- h+='<h3>Where evidence is missing</h3><p class="hint">NR means the requested value was not reported. N/A means a graph comparison does not apply. The table counts the ten assessments for each criterion. A quantitative result can still have a weak control. Select a study in the table above to inspect its 12 criteria.</p><div class="coverage">'+criteria.map((t,i)=>{
- let codes=studies.map(s=>s.codes[i]);return '<div><b>'+t+'</b><span>'+[...new Set(codes)].map(c=>status[c]+' '+codes.filter(x=>x===c).length).join(' · ')+'</span></div>'
- }).join('')+'</div><div class="rationale"><b>Scope.</b> The first ten entries all appear in Section 5.1. They do not represent the balance of evidence across spatial analysis, recommendation, forecasting and decision support.</div>';
- $('findings').innerHTML=h.replace('<h3>Where evidence is missing',mainFindings()+'<h3>Where evidence is missing');$('subDownload').onclick=()=>dl('subclaims');
- $('contrastDownload').onclick=()=>{const a=document.createElement('a');a.href=files.contrasts;a.download='contrasts.csv';a.click()};
-}
-
+'<h3>Reading the pentagon</h3>'+legend()+'<p>All vertices have the same radius. A direct measure addresses one part of the claim. Case examples illustrate feasibility. Indirect measures address a related outcome. Descriptive results have no matched comparison for the claimed gain. NR means the requested result was not reported. A benchmark may test a task without reporting a graph effect. A measured zero is retained. Mixed indicates different directions across reported outcomes or models. Arrows indicate the observed direction only. Statistical support is listed separately.</p><h3>Reading the criteria</h3><p>Partial covers a related result, such as a module ablation or a timing measurement without a comparator. Not reported means that the relevant value was not found in the reviewed experiment. Not tested means the applicable question was not tested. N/A means the design has no relevant intervention. The status describes availability, not a new grade.</p><h3>Topic labels</h3><p>Fact concerns entities and relations, scene concerns a specific setting or set of constraints, and process concerns change over time. These are editorial topic labels. They do not imply that every study uses a graph. Broad domains follow the GeoKG resource catalogue.</p><h3>Scope and units</h3><p>We report effects in the units of each comparison. Benchmark values describe differences between models or modules. The reviewer selected these contrasts from the reported experiments. Changes equal result minus reference. Percentage differences are expressed in percentage points. PDF page numbers count from the supplied file’s first page. These ten studies appear in Section 5.1. All classifications are provisional.</p>');
 let checked=new Set();
 function library(){
  let q=$('search').value.trim().toLowerCase(),kind=$('kind').value;
@@ -148,44 +136,70 @@ document.addEventListener('click',async e=>{
 });
 
 const files={subclaims:'subclaims.csv',pilot:'pilot.csv',catalogue:'catalogue.csv',contrasts:'contrasts.csv'};
-const noteNR='<span class="nr">NR</span> Not reported for this question. Missing evidence cannot establish either a gain or a loss.';
-const costs=['runtime','training','construction','update'];
-const costNames=['Inference or run','Training','Graph construction alone','Graph update'];
-function cells(s,keys,titles){
- return '<div class="facts">'+keys.map((k,i)=>'<div><small>'+titles[i]+'</small><b>'+ (s[k]==='NR'?'<span class="nr">NR</span>':esc(s[k]))+'</b></div>').join('')+'</div>';
-}
+const missingKey='NR means the paper did not report the requested value. “Not tested” means the reviewed experiment did not evaluate that question. N/A means the question falls outside the design. None counts as zero.';
 function evidenceRows(s,i){
- let start=config.questions.slice(0,i).flat().length;
- return '<div class="subchecks">'+config.questions[i].map((q,j)=>{
- let v=s.evidence[start+j];
- return '<div><b>'+q+'</b>'+(v==='NR'?'<span class="nr">NR</span>':'<p><em>'+sources[v[0]]+'</em> '+esc(v.slice(2))+'</p>')+'</div>'
- }).join('')+'</div>'
+ const start=config.questions.slice(0,i).flat().length;
+ const items=config.questions[i].map((q,j)=>[q,s.evidence[start+j]]);
+ const grouped=new Map();
+ for(const [q,v] of items)grouped.set(v,[...(grouped.get(v)||[]),q]);
+ return '<div class="subchecks">'+[...grouped].map(([v,qs])=>'<div><b>'+esc(qs.join(' · '))+'</b><p><em>'+sources[v[0]]+'</em> '+esc(v.slice(2))+'</p></div>').join('')+'</div>';
 }
 function subPanel(s,i){
  const t=s.caps[i];
- return '<div class="cap '+color[s.effects[i]]+'"><div><b>'+claims[i]+'</b>'+labelEffect(s.effects[i])+'</div><p><strong>'+sources[t[0]]+' · </strong>'+esc(t.slice(2))+'</p><details><summary>Inspect '+config.questions[i].length+' checks</summary>'+evidenceRows(s,i)+'</details></div>'
+ return '<div class="cap '+color[s.effects[i]]+'"><div><b>'+claims[i]+'</b>'+labelEffect(s.effects[i])+'</div><p>'+(t[0]==='N'?'':'<strong>'+sources[t[0]]+' · </strong>')+esc(t.slice(2))+'</p><details><summary>Inspect '+config.questions[i].length+' checks</summary>'+evidenceRows(s,i)+'</details></div>';
+}
+function rowsTable(heads,rows){
+ return '<table class="resultsTable"><thead><tr>'+heads.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,j)=>'<td data-head="'+heads[j]+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 function experiment(s){
- let heads=['Measure','Comparison','Reference','Result','Change','Source'];
- return '<h3>How the method works</h3><p>'+s.method+'</p><h3>Experimental setup</h3><p>'+s.setup+'</p>'+cells(s,['ref','result','difference','removed'],['Reference','Tested system','Observed change','Graph removed or replaced'])+
- '<p class="notice">'+noteNR+' Changes are calculated from the displayed values unless the paper gives a more precise difference. The reference may include retrieval or training.</p>'+
- '<h3>Results and baselines</h3><table class="resultsTable"><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map((r,i)=>'<tr>'+[...r,s.rowSources[i]].map((v,j)=>'<td data-head="'+heads[j]+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
- '<h3>What can the comparison establish?</h3>'+['Reference condition','Observed change','Graph ablation','Statistical evidence','Geographic scope'].map((x,i)=>detail(x,[s.baseline,s.gain,s.ablation,s.stats,s.scope][i])).join('')+
- '<h3>Efficiency and cost</h3>'+cells(s,costs,costNames)+'<p>'+s.build+'</p>'+(s.id===7?'<p>'+s.cost+'</p>':'')+
- '<h3>Case or task example</h3><p>'+s.case+'</p><h3>Discussion and limitations</h3><p>'+s.limits+'</p>'
+ const ex=s.id===6,bench=s.grade===0;
+ const cards=ex?[['Model','GPT-3.5'],['Data source','Wikidata'],['Query language','SPARQL'],['Output','Three map examples']]:
+ [[bench?'Starting condition':'Comparator',s.ref],['Tested condition',s.result],['Observed change',s.difference],['What varied?',s.contrast]];
+ const heads=ex?['Task','Query','What the example shows','Source']:['Measure','Comparison','Starting value','Result','Change','Source'];
+ const title=ex?'What the three examples show':bench?'Benchmark results':s.id===10?'Correct answers by model':'Results and baselines';
+ const limit=ex?'The authors show how to construct the queries. Three illustrations cannot establish an accuracy or an improvement rate.':
+ bench?'These numbers compare '+(s.id===2?'models':'agent modules')+'. Neither condition tests a GeoKG contribution.':
+ s.id===10?'Each count comes from the check marks in Table IV. All models have graph access. The additional observations below have different denominators.':
+ 'The first row gives the highlighted comparison. Each change uses the two values in its row. Differences between percentages are in percentage points.'+(s.id===4?' The marked changes use the authors’ unrounded values.':'');
+ return '<h3>How the method works</h3><p>'+s.method+'</p><h3>Experimental setup</h3><p>'+s.setup+'</p><div class="facts">'+cards.map(([x,y])=>'<div><small>'+x+'</small><b>'+esc(y)+'</b></div>').join('')+'</div>'+
+ '<h3>'+title+'</h3>'+rowsTable(heads,s.rows.map((r,i)=>[...r,s.rowSources[i]]))+'<p class="notice">'+limit+'</p>'+
+ (s.observations?(s.id===7?'<h3>Human evaluation</h3><p>Two annotators reviewed blinded responses for 50 sampled location-dependent questions. The reported preferences exclude cases where all methods abstained. Usefulness, clarity and geographic risk transparency were evaluated together.</p>':'<h3>Coverage and input data</h3>')+rowsTable(['Measure','Scope','Value','Source'],s.observations):'')+
+ '<h3>What can the study establish?</h3>'+detail('Observed result',s.gain)+detail('Comparison design',s.control)+detail('GeoKG contribution',s.ablation)+
+ (ex?'':detail('Statistical evidence',s.stats))+detail('Scope',s.scope)+
+ '<h3>Efficiency and cost</h3><p>'+s.cost+'</p>'+(bench?'':'<p>'+s.build+'</p>')+
+ '<h3>'+(ex?'Why user input matters':'Case or task example')+'</h3><p>'+s.case+'</p><h3>Discussion and limitations</h3><p>'+s.limits+'</p><p class="hint">'+missingKey+'</p>';
 }
 function capabilityPanel(s){
- return '<h3>Which capabilities does this study support?</h3><p>'+s.summary+'</p>'+legend()+'<div class="notice">'+noteNR+' Arrows show observed system outcomes. Proxies and examples alone leave a claim inconclusive. Only the final grade describes attribution.</div><div class="caps"><div class="figure">'+pentagon(s)+'<p class="hint">The five vertices represent claims in Section 2.5. Open each set of checks to inspect specific evidence.</p></div><div>'+claims.map((q,i)=>subPanel(s,i)).join('')+'</div></div>';
+ return '<h3>Which capabilities does this study support?</h3><p>'+s.summary+'</p>'+legend()+'<div class="notice">Arrows describe the observed comparison. Only the final evidence grade addresses attribution to GeoKG. Indirect evidence measures a related outcome. Descriptive results lack a matched test of the claimed gain.</div><div class="caps"><div class="figure">'+pentagon(s)+'<p class="hint">Each vertex represents one capability. Open the checks to see what was measured and what remains untested.</p></div><div>'+claims.map((q,i)=>subPanel(s,i)).join('')+'</div></div><p class="hint">'+missingKey+'</p>';
 }
+const focusLink=(s,i,t)=>'<button data-open="'+s.id+'" data-panel="1" data-focus="'+i+'">'+t+'</button>';
 function mainFindings(){
- return '<h3>Evidence by capability</h3><p class="hint">These conclusions cover the ten papers in Section 5.1. Each link opens the supporting study. A direct system result may still depend on other changes.</p><div class="answers">'+[
- ['AddressRAG improves administrative accuracy. GeoHaluBench improves entity and relation accuracy. DisasterLex varies by model. GNLM and GeoRisk-RAG depend on coverage and context.',[1,4,5,7,8]],
- ['GNLM reports 60.0% → 5.7% on 35 factual checks. Accuracy with abstention, context faithfulness and false confidence measure related outcomes. Their changes cannot be pooled as hallucination reductions.',[8,5,3,7]],
- ['GNLM improves spatial QA with graph execution. DisasterLex has mixed multi-table results. Both CityEval reasoning measures fall after alignment. Multi-hop retrieval alone cannot establish inference accuracy.',[8,4,5,3]],
- ['DisasterLex improves missing-data disclosure. GeoRisk-RAG improves decisions to answer, warn or abstain. GeoQAMap and Traffic Assistant expose query steps. Comparative explanation quality is NR across the pilot.',[4,7,6,10]],
- ['CARAG transfers to a rebuilt database graph with mixed results and higher retrieval costs. DynamicKTO adds 6 min 3 s to training. Graph update costs remain NR in all ten studies.',[3,5]]
- ].map(([t,ids],i)=>'<article><b>'+claims[i]+'</b><p>'+t+'</p>'+ids.map(id=>trigger(id,1,byId(id).name)).join('')+'</article>').join('')+'</div>';
+ const entries=[
+ ['Better address matching, variable grounding','AddressRAG raises top-1 accuracy from 51% to 63% and administrative accuracy from 69% to 73%. In DisasterLex, grounding rises by 0.917 on Gemini and falls by 0.779 on Llama 3.3 70B. The benchmark uses graph-derived reference terms.',[1,4]],
+ ['Fewer factual errors on a small test','GNLM reduces the measured rate from 60.0% to 5.7% on 35 checks. It also changes the reasoning engine. GeoRisk-RAG measures false confidence and GeoHaluBench measures accuracy with abstention. These outcomes cannot be pooled as hallucination rates.',[8,7,5]],
+ ['System gains depend on the task','GNLM raises spatial QA accuracy from 30.0% to 85.7% using graph execution. In the matched DisasterLex comparison, multi-table scores rise by 1.157 on Gemini and fall by 0.128 on Llama 3.3 70B. CityGPT route reasoning declines after alignment.',[8,4,5]],
+ ['Response control has measurable results','GeoRisk-RAG raises appropriate decisions from 81.9% to 94.6%. DisasterLex improves missing-data disclosure on Gemini. GNLM displays traversal paths. GeoRisk-RAG also collected human preferences covering clarity, usefulness and risk transparency together. The study gives no separate explanation score.',[7,4,8]],
+ ['Higher costs in two comparisons','CARAG takes 5.08 s per retrieval versus 3.26 s for LightRAG. On a rebuilt database graph it has higher faithfulness and lower recall. DynamicKTO takes 6 min 3 s longer to train than KTO. These experiments do not establish general cost savings.',[3,5]]];
+ return '<h3>Findings by capability</h3><div class="answers">'+entries.map(([title,t,ids],i)=>'<article><div class="eyeline">'+claims[i]+'</div><b>'+title+'</b><p>'+t+'</p>'+ids.map(id=>focusLink(byId(id),i,byId(id).name+' ↗')).join('')+'</article>').join('')+'</div>';
 }
+function findings(){
+ const ev=studies.flatMap(s=>s.evidence),num=k=>ev.filter(v=>k.includes(v[0])).length;
+ const count=g=>studies.filter(s=>g.includes(s.grade)).length;
+ let h='<div class="tools"><h2>Pilot findings</h2><button id="contrastDownload">Download results ↓</button><button id="subDownload">Download '+ev.length+' checks ↓</button></div>';
+ h+='<div class="rationale findingIntro"><b>How much of the change can we attribute to GeoKG?</b><p>Only '+trigger(4,0,'DisasterLex')+' directly compares the expert graph with text from the same corpus under matched conditions. Overall scores are higher on five of seven models. The two small declines fall within the reported variation across runs.</p></div>';
+ h+='<div class="takeaways"><article><h3>'+count([2,3,4])+' quantitative comparisons</h3><p>Five change several factors together. A better system score alone cannot identify the graph’s contribution.</p></article><article><h3>'+count([1])+' demonstrations</h3><p>'+trigger(6,0,'GeoQAMap')+' shows three worked queries. '+trigger(10,0,'Traffic Assistant')+' compares four models with graph access on 13 questions.</p></article><article><h3>'+count([0])+' benchmarks</h3><p>'+trigger(2,0,'STARK')+' compares models. '+trigger(9,0,'PEACE')+' compares map-agent modules. Both report quantitative results without a GeoKG intervention.</p></article></div>';
+ h+=mainFindings()+'<h3>Compare the ten studies</h3><p class="hint">Choose a result to inspect the supporting checks. Use the study name for its experimental setup. “pp” means percentage points. Each change refers to that paper’s own comparison.</p>';
+ h+='<div class="gridwrap"><table class="overview"><thead><tr><th>Study</th>'+claims.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+studies.map(s=>'<tr><th scope="row">'+trigger(s.id,0,s.name)+'</th>'+[...s.effects].map((v,i)=>'<td data-cap="'+claims[i]+'">'+focusLink(s,i,labelEffect(v)+'<small>'+esc(s.labels[i])+'</small>')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ h+='<h3>What evidence is available?</h3><p class="hint">The '+ev.length+' checks cover 19 questions per paper. Each check has one primary evidence type. These counts describe coverage. They do not count improvements.</p><div class="takeaways"><article><h3>'+num('M')+' direct measures</h3><p>These assess a specific question. A direct system measure can still involve several changes.</p></article><article><h3>'+num('PCBF')+' related observations</h3><p>'+num('P')+' proxies, '+num('C')+' examples, '+num('B')+' benchmark results and '+num('F')+' method descriptions.</p></article><article><h3>'+num('NRA')+' without a specific result</h3><p>'+num('N')+' untested, '+num('A')+' outside the design and '+num('R')+' unreported values (NR).</p></article></div>';
+ h+='<h3>Coverage of the 12 criteria</h3><p class="hint">Each line covers all ten papers. '+missingKey+'</p><div class="coverage">'+criteria.map((t,i)=>{
+ const codes=studies.map(s=>s.codes[i]);
+ return '<div><b>'+(i+1)+'. '+t+'</b><span>'+Object.keys(status).filter(k=>codes.includes(k)).map(k=>status[k].split(' · ')[0]+' '+codes.filter(v=>v===k).length).join(' · ')+'</span></div>';
+ }).join('')+'</div><p class="hint">These findings cover only the first ten studies in Section 5.1. The remaining catalogue entries are outside this pilot. No cross-study average is calculated.</p>';
+ $('findings').innerHTML=h;
+ $('subDownload').onclick=()=>dl('subclaims');
+ $('contrastDownload').onclick=()=>dl('contrasts');
+}
+
 choices('specific',unique.map(r=>r.domain));
 $('specific').onchange=library;
 function dl(k){let link=document.createElement('a');link.href=files[k];link.download=k+'.csv';link.click()}
