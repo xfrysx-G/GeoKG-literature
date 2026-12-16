@@ -10,6 +10,12 @@ const anchor=(s,c)=>'#study/'+s.id+(c?'/'+c.id.split('--')[1]:'');
 const ref=o=>src(o.url,o.source);
 const first=c=>rows(c)[0];
 const grade=c=>c?.grade||(c?'context':'pending');
+const gradeRank={E4:4,E3:3,E2:2,E1:1};
+// Sort display rows only. Stable ties preserve the catalogue order, including ungraded studies.
+function byEvidence(studies,selected){
+ const rank=s=>gradeRank[selected(s)?.grade]??0;
+ return studies.sort((a,b)=>rank(b)-rank(a));
+}
 const tier={E4:'Diamond',E3:'Platinum',E2:'Silver',E1:'Bronze'};
 const arrow={Improved:'↑',Declined:'↓',Mixed:'↕',Unchanged:'=', 'Cannot determine':'–'};
 function badge(c){
@@ -116,6 +122,7 @@ function list(){
    if(!c)return false;
    chosen.set(s.id,c);return true;
   });
+  byEvidence(data,s=>chosen.get(s.id));
   const active=Object.values(st).some(Boolean);
   const headings=['Study and task','Comparison','Key outcome','Evidence'];
   const count=active?data.length+' '+(data.length===1?'study':'studies'):S.length+' studies · '+pilot.length+' reviewed';
@@ -316,13 +323,13 @@ function methods(){
   return [E(t),`<a href="${anchor(s,c)}">${reading(s.name)} →</a>`,brief(text),brief(note),ref(first(c))];
  }))+
  `<section id="matrix"><h2>Capability matrix</h2>${scoreGuide()}`+
- table(['Study',...D.claims],pilot.map(s=>[`<a href="${anchor(s)}">${reading(s.name)}</a>`+scoreSummary(s,true),...s.brief_labels.map((v,i)=>`<a class="matrixLink" href="${anchor(s,comp(s.primary))}/capabilities/${i}">${scoreBadge(s,i)}<span class="effectMark">${effect(s.effects[i])}</span><small>${brief(v)}</small></a>`)]))+
+ table(['Study',...D.claims],byEvidence([...pilot],s=>comp(s.primary)).map(s=>[`<a href="${anchor(s)}">${reading(s.name)}</a>`+scoreSummary(s,true),...s.brief_labels.map((v,i)=>`<a class="matrixLink" href="${anchor(s,comp(s.primary))}/capabilities/${i}">${scoreBadge(s,i)}<span class="effectMark">${effect(s.effects[i])}</span><small>${brief(v)}</small></a>`)]))+
  `${gradeKey()}</section>
  <section id="rules"><h2>Grading rules</h2>`+
  table(['Grade','Type','Design'],rules.map(([g])=>[`<span class="badge ${g}">${g}</span>${tier[g]}`,E(D.grades[g]),{E4:'E3 + uncertainty or replication',E3:'Controlled graph intervention',E2:'Quantitative comparison · multiple changes',E1:'Graph use + worked example'}[g]]))+
  '<div class="miniKey"><span>Benchmark · outside scale</span><span>Pending · unreviewed</span><span>Direction ≠ significance</span></div><details><summary>Full grading notes</summary>'+
  rules.map(([g,t])=>`<article><h3>${g} · ${D.grades[g]}</h3><div>${E(t)}</div></article>`).join('')+
- `<p>One primary comparison per study. Filtering shows the first matching comparison. The main table retains the catalogue order. Numeric differences use the two underlying values unless the authors give a more precise change. Scores bounded by 0 and 1 appear as percentages. The original scale is available under each table. The capability scores are a trial review rubric, independent of the authors’ performance metrics.</p></details></section>`+downloads();
+ `<p>One primary comparison per study. Filtering shows the first matching comparison. Studies are ordered by the displayed evidence grade, highest first. Ties and ungraded studies keep their catalogue order. The capability matrix uses primary grades. Numeric differences use the two underlying values unless the authors give a more precise change. Scores bounded by 0 and 1 appear as percentages. The original scale is available under each table. The capability scores are a trial review rubric, independent of the authors’ performance metrics.</p></details></section>`+downloads();
 }
 let lastList=0;
 function route(){
