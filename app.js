@@ -17,6 +17,23 @@ function badge(c){
  if(!c?.grade)return `<span class="neutral">${D.grades[g]}</span>`;
  return `<span class="badge ${g}" title="${tier[g]} · ${D.grades[g]}">${g}</span><span class="direction ${c.effect.split(' ')[0]}">${arrow[c.effect]} ${c.effect}</span>`;
 }
+// Translate measurement units explicitly and keep decimal separators out of machine translation.
+const translateUnits=text=>text.replace(/ percentage points/g,' 个百分点').replace(/ (?:overall )?points/g,' 分');
+const chineseUnits=()=>/^zh\b/i.test(document.documentElement?.lang||'')||/^zh\b/i.test(globalThis.navigator?.language||'');
+function reading(value){
+ const zh=translateUnits(value);
+ const attrs=zh===value?'':' data-en="'+E(value)+'" data-zh="'+E(zh)+'"';
+ return '<span class="notranslate reading" translate="no"'+attrs+'>'+E(chineseUnits()?zh:value)+'</span>';
+}
+function measuredText(text){
+ return E(text).replace(/[+−]?\d+(?:\.\d+)? (?:percentage |overall )?points\b/g,reading);
+}
+if(typeof MutationObserver!=='undefined'){
+ new MutationObserver(()=>{
+  const lang=chineseUnits()?'zh':'en';
+  root.querySelectorAll('.reading[data-zh]').forEach(el=>{el.textContent=el.dataset[lang]});
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+}
 function num(o,v,delta=false){
  if(v==null)return '—';
  const sign=delta?(v>0?'+':v<0?'−':''):'',a=Math.abs(v);
@@ -28,7 +45,20 @@ function num(o,v,delta=false){
  const unit=o.unit==='%'?(delta?' percentage points':'%'):['score','RMSE','κ'].includes(o.unit)?'':' '+(delta&&a===1&&o.unit==='answers'?'answer':o.unit);
  return sign+value+unit;
 }
-function pair(o){return o.baseline==null?num(o,o.result):num(o,o.baseline)+' → '+num(o,o.result)}
+const isScaled=o=>o.unit==='score'&&DB.metrics[o.metric_code]?.minimum===0&&DB.metrics[o.metric_code]?.maximum===1;
+const asPercent=o=>o.unit==='%'||isScaled(o);
+function displayNum(o,v,delta=false){
+ if(v==null)return '—';
+ if(!asPercent(o))return num(o,v,delta);
+ const scaled=isScaled(o),decimal=scaled?Math.max(0,o.precision-2):o.precision;
+ const mag=(Math.abs(v)*(scaled?100:1)).toFixed(decimal);
+ return (delta?(v>0?'+':v<0?'−':''):'')+mag+(delta?'':'%');
+}
+function relativeChange(o){
+ if(o.baseline==null||o.baseline===0||o.delta==null)return '—';
+ return (o.delta>0?'+':o.delta<0?'−':'')+(Math.abs(o.delta/o.baseline)*100).toFixed(2)+'%';
+}
+function pair(o){return o.baseline==null?displayNum(o,o.result):displayNum(o,o.baseline)+' → '+displayNum(o,o.result)}
 function countHigher(c){
  const focus=rows(c).filter(r=>c.focus.includes(r.id));
  return focus.filter(o=>o.result>o.baseline).length+' of '+focus.length+' models scored higher';
@@ -38,7 +68,7 @@ function key(c){
  if(c.grade&&!c.primary&&c.effect==='Mixed')return [pair(o),o.metric+' · other outcomes differ'];
  if(!c.grade)return ['—','No GeoKG intervention'];
  if(c.aggregation)return [countHigher(c),'Overall score'];
- if(c.id==='disasterlex--edge-types')return ['−0.16 and −0.14 points','Overall score · two models'];
+ if(c.id==='disasterlex--edge-types')return [rows(c).map(r=>num(r,r.delta,true)).join(' / '),'Overall score · two models'];
  if(o.observation)return ['Queries mapped after refinement','Case examples · no rate'];
  if(c.type==='Case')return [pair(o),'Correct answers including retries'];
  return [pair(o),o.metric+(o.better==='lower'?' · lower is better':'')];
@@ -46,9 +76,9 @@ function key(c){
 const pairName=c=>c.baseline?E(c.baseline)+' <span class="flow">→</span> '+E(c.tested):E(c.tested);
 function result(c){
  const [v,m]=key(c);
- return `<strong class="mainval" translate="no">${E(v)}</strong><small>${E(m)}</small>`;
+ return `<strong class="mainval">${first(c).result!=null&&!c.aggregation?reading(v):E(v)}</strong><small>${E(m)}</small>`;
 }
-const dataFiles={'studies.csv':'Studies','comparisons.csv':'Comparisons','outcomes.csv':'Outcomes','metrics.csv':'Metric definitions','subclaims.csv':'Capability checks','criteria.csv':'Criteria','evidence.json':'Complete JSON'};
+const dataFiles={'studies.csv':'Studies','comparisons.csv':'Comparisons','outcomes.csv':'Outcomes','metrics.csv':'Metric definitions','capabilities.csv':'Capability scores','subclaims.csv':'Capability checks','criteria.csv':'Criteria','evidence.json':'Complete JSON'};
 function downloads(){
  return `<section id="downloads"><h2>Data downloads</h2><p>Join studies to comparisons by study_id and comparisons to outcomes by comparison_id. Empty numeric cells in CSV correspond to null in JSON. The original readings and the calculation basis accompany each result.</p><div class="downloads">`+Object.entries(dataFiles).map(([name,title])=>`<a download="${name}" href="${typeof embedded==='undefined'?name:embedded[name]}">${title} · ${name.split('.')[1].toUpperCase()} ↓</a>`).join('')+'</div></section>';
 }
@@ -110,13 +140,17 @@ function table(headers,body){
 function outcomeTable(c){
  const list=rows(c),main=list.filter(o=>!o.secondary),other=list.filter(o=>o.secondary);
  if(main[0].observation)return table(['Task','Query','Observed example','Source'],main.map(o=>[E(o.metric),E(o.subgroup),E(o.observation),ref(o)]));
- let h=table(['Measure','Baseline','Tested','Difference','Source'],main.map(o=>[
-  E(o.metric)+(o.subgroup?'<small>'+E(o.subgroup)+'</small>':'')+'<small>'+E(o.evidence_type)+(o.better==='lower'?' · lower is better':o.better?' · higher is better':'')+'</small>',
-  num(o,o.baseline),num(o,o.result),num(o,o.delta,true)+(o.delta_origin.startsWith('Author')?' †':''),ref(o)]));
- h+='<p class="note">'+(c.type==='Case'?'Counts are derived from Table IV check marks, including corrections on retry. Differences compare models with graph access.':main.some(o=>o.delta_origin.startsWith('Author'))?'† The authors calculated changes from unrounded means. Displayed means are rounded.':'The authors report the underlying scores. Differences are calculated here as tested minus baseline. Percentage changes use percentage points.')+'</p>';
+ const percent=main.every(asPercent);
+ let h=table(['Measure','Baseline','Tested',percent?'Difference (percentage points)':'Difference','Source'],main.map(o=>[
+  E(o.metric)+(o.subgroup?'<small class="notranslate" translate="no">'+E(o.subgroup)+'</small>':'')+'<small>'+E(o.evidence_type)+(o.better==='lower'?' · lower is better':o.better?' · higher is better':'')+'</small>',
+  reading(displayNum(o,o.baseline)),reading(displayNum(o,o.result)),reading(displayNum(o,o.delta,true))+(o.delta_origin.startsWith('Author')?' †':''),ref(o)]));
+ h+='<p class="note">'+(c.type==='Case'?'Counts are derived from Table IV check marks, including corrections on retry. Differences compare models with graph access.':percent?'Differences are absolute changes in percentage points. '+(main.some(isScaled)?'Scores on a 0–1 scale are displayed as percentages. The original scores appear below.':''):main.some(o=>o.delta_origin.startsWith('Author'))?'† The authors calculated changes from unrounded means. Displayed means are rounded.':'The authors report the underlying scores. Differences are calculated here as tested minus baseline.')+'</p>';
+ if(percent){
+  h+='<details class="relative"><summary>Relative change (%) and original scale</summary><p class="note">Relative change divides the difference by the baseline and multiplies by 100. A dash marks a zero baseline because division by zero has no defined result.</p>'+table(['Measure','Baseline','Tested','Relative change (%)'],main.map(o=>[E(o.metric),reading(num(o,o.baseline)),reading(num(o,o.result)),reading(relativeChange(o))]))+'</details>';
+ }
  const withCI=main.filter(o=>o.interval);
- if(withCI.length)h+=`<details><summary>${withCI[0].interval.type}</summary>${table(['Measure or model','Baseline','Tested','Source'],withCI.map(o=>[E(o.subgroup||o.metric),...[o.interval.baseline,o.interval.result].map(x=>Array.isArray(x)?x.join('–')+'%':'± '+x),ref(o)]))}<p>These values describe the individual conditions. No interval for a paired difference is inferred here.</p></details>`;
- if(other.length)h+='<h3>Additional observations</h3><p>'+E(c.extra_note)+'</p>'+table(['Measure','Scope','Value','Source'],other.map(o=>[E(o.metric),E(o.subgroup),num(o,o.result),ref(o)]));
+ if(withCI.length)h+=`<details><summary>${withCI[0].interval.type}</summary>${table(['Measure or model','Baseline','Tested','Source'],withCI.map(o=>[o.subgroup?reading(o.subgroup):E(o.metric),...[o.interval.baseline,o.interval.result].map(x=>reading(Array.isArray(x)?x.join('–')+'%':'± '+num(o,x))),ref(o)]))}<p>These values describe the individual conditions. No interval for a paired difference is inferred here.</p></details>`;
+ if(other.length)h+='<h3>Additional observations</h3><p>'+E(c.extra_note)+'</p>'+table(['Measure','Scope','Value','Source'],other.map(o=>[E(o.metric),E(o.subgroup),reading(num(o,o.result)),ref(o)]));
  return h;
 }
 function metadata(c,s){
@@ -124,12 +158,71 @@ function metadata(c,s){
  if(c.primary)info.push(['Study setup',s.setup],['Statistical evidence',s.stats],['Scope',s.scope]);
  return '<dl>'+info.filter(([k,v])=>v!=null&&v!=='N/A').map(([k,v])=>`<dt>${k}</dt><dd>${E(v)}</dd>`).join('')+'</dl>';
 }
+function scoreBadge(s,i){
+ const v=s.capability_scores[i];
+ return `<span class="capscore notranslate s${v??'NA'}" translate="no">${v==null?'—':v+' / 3'}</span>`;
+}
+const rubric='Trial scoring uses the main evidence type for each capability across the study. Direct measurement earns 3, a proxy 2, and a worked example 1. A dash means unscored. These scores describe how evidence was collected. A high score can accompany a decline or a mixed result.';
+function radar(s){
+ const v=s.capability_scores,coords=(i,r)=>[230+r*Math.sin(i*Math.PI*2/5),184-r*Math.cos(i*Math.PI*2/5)].map(n=>+n.toFixed(2));
+ const rim=r=>v.map((_,i)=>coords(i,r).join(',')).join(' ');
+ const points=v.map((n,i)=>n==null?null:coords(i,114*n/3));
+ const en=[['Geographic','grounding'],['Hallucination','reduction'],['Geographic','reasoning'],['Explainability','& control'],['Adaptation','& efficiency']];
+ const cn=[['地理事实','与定位'],['幻觉','减少'],['地理','推理'],['可解释性','与控制'],['领域适应','与效率']];
+ const tags=[[230,20],[396,91],[328,310],[132,310],[64,91]];
+ const layer=[3,2,1].map(n=>`<polygon points="${rim(38*n)}" fill="${n===2?'#f5f9f6':'#eaf2ed'}" stroke="#b9d0c7" stroke-width="1.25"/>`).join('');
+ const axes=v.map((n,i)=>`<path d="M230 184 L${coords(i,114).join(' ')}" stroke="#9cbcb3" stroke-dasharray="4 3"/>`).join('');
+ const lines=points.every(Boolean)?`<polygon class="scorearea" points="${points.map(p=>p.join(',')).join(' ')}" fill="#268572" fill-opacity=".17" stroke="#117361" stroke-width="3"/>`:points.map((p,i)=>{
+  const q=points[(i+1)%5];
+  return p&&q?`<path d="M${p.join(' ')} L${q.join(' ')}" stroke="#117361" stroke-width="3"/>`:'';
+ }).join('');
+ const dots=v.map((n,i)=>{
+  const [x,y]=points[i]||coords(i,114),[tx,ty]=tags[i];
+  const labels=en[i].map((t,j)=>`<text x="${tx}" y="${ty+j*17}" font-size="15" font-weight="600" class="reading" data-en="${E(t)}" data-zh="${cn[i][j]}">${E(chineseUnits()?cn[i][j]:t)}</text>`).join('');
+  return `<g>${labels}<circle cx="${x}" cy="${y}" r="13" fill="${n==null?'white':'#105e52'}" stroke="${n==null?'#a3b2ac':'white'}" stroke-width="2"/><text x="${x}" y="${y+5}" fill="${n==null?'#536969':'white'}" font-weight="700" font-size="16">${n??'—'}</text></g>`;
+ }).join('');
+ const accessible=D.claims.map((k,i)=>k+' '+(v[i]??'unscored')).join(', ');
+ return `<div class="radarFigure"><svg class="notranslate" translate="no" viewBox="0 0 460 344" role="img" aria-label="${E(accessible)}" text-anchor="middle" fill="#203e37">${layer}${axes}${lines}${dots}</svg><div class="scorekey">${['3 Direct','2 Proxy','1 Case','— Unscored'].map(x=>'<span>'+x+'</span>').join('')}</div></div>`;
+}
 function capability(s){
  let k=0;
- return '<p>'+E(s.summary)+'</p>'+D.claims.map((name,i)=>{
+ return '<h2>Evidence scores by capability</h2><p>'+E(s.summary)+'</p><div class="capgrid">'+radar(s)+'<div class="caplist">'+D.claims.map((name,i)=>{
   const q=D.questions[i].map(x=>{let v=s.evidence[k++];return [E(x),E(D.sources[v[0]]),E(v.slice(2))]});
-  return `<details id="cap${i}"><summary>${E(name)} <span>${E(D.directions[s.effects[i]])}</span></summary><p>${E(s.caps[i].slice(2))}</p>${table(['Check','Evidence','Interpretation'],q)}${src(s.url,s.source)}</details>`;
- }).join('')+'<p class="note">'+sourceNote+'</p>';
+  return `<details id="cap${i}"><summary><span class="caplabel">${E(name)}<small>${E(D.sources[s.caps[i][0]])} · ${E(D.directions[s.effects[i]])}</small></span>${scoreBadge(s,i)}</summary><p>${E(s.caps[i].slice(2))}</p>${table(['Check','Evidence','Interpretation'],q)}${src(s.url,s.source)}</details>`;
+ }).join('')+'</div></div><p class="ruleNote">'+rubric+' Benchmark-only results, method descriptions and missing evidence are left unscored.</p><p class="note">'+sourceNote+'</p>';
+}
+
+const taskDescriptions={
+ 'Address retrieval':'Find the requested address and verify its administrative hierarchy.',
+ 'Spatiotemporal reasoning':'Estimate and track positions from sensor observations and identify spatial relationships.',
+ 'Railway question answering':'Retrieve relevant evidence to answer railway operations and maintenance questions.',
+ 'Source faithfulness':'Check whether railway answers are supported by the retrieved documents.',
+ 'Multi-hop retrieval':'Retrieve the evidence needed to answer railway questions that combine multiple sources.',
+ 'Retrieval cost':'Measure the time and tokens needed to retrieve evidence for railway questions.',
+ 'Database transfer':'Evaluate answer faithfulness and evidence recall after adapting the system to database questions.',
+ 'Pruning accuracy':'Identify which retrieved passages to keep for answering railway questions.',
+ 'Hierarchy sensitivity':'Test how reducing the depth of the concept hierarchy affects evidence selection.',
+ 'Disaster analytics':'Answer disaster response questions by linking hazards to data tables and identifying missing information.',
+ 'Causal edge labels':'Test how replacing causal labels with a single relation affects disaster analysis.',
+ 'Factual alignment':'Answer questions about geographic entities, relations and attributes with the option to abstain.',
+ 'Alignment method':'Compare geographic factual accuracy under two training methods.',
+ 'Urban reasoning':'Solve route and non-route spatial reasoning tasks on CityEval.',
+ 'Training cost':'Measure the training time required by KTO and DynamicKTO.',
+ 'Map queries':'Turn geographic questions into SPARQL queries and map the results from Wikidata.',
+ 'Wildfire information':'Use the location of a wildfire question to decide whether to answer, warn or abstain.',
+ 'Context-specific correctness':'Check wildfire answers when geographic context matches, conflicts or is missing.',
+ 'Factual QA':'Check answers to factual questions about places, addresses and roads for hallucinations.',
+ 'Spatial QA':'Answer questions about locations and spatial relationships using road addresses.',
+ 'Geologic mapping':'Interpret geologic maps and answer questions about mapped features.',
+ 'Traffic risk queries':'Query traffic records to identify risky driving events, accident locations and time patterns.'
+};
+function taskText(c){
+ if(c.id==='addressrag--sta')return 'Test how semantic text augmentation affects top-1 address retrieval.';
+ if(c.id==='addressrag--prompt')return 'Test how prompt tuning affects top-1 address retrieval.';
+ if(c.id==='addressrag--bm25'||c.id==='addressrag--community')return 'Identify the correct address as the first search result.';
+ if(c.id==='peace--expert')return 'Measure how adding expert knowledge affects geologic map interpretation.';
+ if(c.id==='peace--qa')return 'Test how the final question-answering module affects reasoning on CGS maps.';
+ return taskDescriptions[c.scope]||c.scope;
 }
 function detail(s,c,tab){
  const url=anchor(s,c||null),tabs=[['result','Results'],['capabilities','Five capabilities'],['criteria','12 criteria'],['paper','Paper & method']];
@@ -143,13 +236,14 @@ function detail(s,c,tab){
  if(s.benchmark)h+=`<p class="note">Benchmark design · ${s.benchmark.size?s.benchmark.size.toLocaleString('en-US')+' '+s.benchmark.unit+'. ':''}${E(s.benchmark.basis)} ${src(s.url,s.benchmark.source)}</p>`;
  h+=`<div class="tabset">${tabs.map(([id,t])=>`<a href="${url}/${id}" ${id===tab?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;
  if(tab==='capabilities')h+=capability(s);
- else if(tab==='criteria')h+='<h2>Study-level evidence</h2><p>The twelve criteria describe coverage across this study. The grade above applies to the selected comparison.</p>'+table(['Criterion','Status','Evidence'],D.criteria.map((x,i)=>[E(x),E(D.status[s.codes[i]]),E(s.checks[i])]))+src(s.url,s.source);
+ else if(tab==='criteria')h+='<h2>Study-level evidence</h2><p>The twelve criteria describe coverage across this study. The grade above applies to the selected comparison.</p>'+table(['Criterion','Status','Evidence'],D.criteria.map((x,i)=>[E(x),E(D.status[s.codes[i]]),measuredText(s.checks[i])]))+src(s.url,s.source);
  else if(tab==='paper')h+=`<h2>${E(s.title)}</h2><p>${E(s.authors)} · ${E(s.venue)} · ${s.year}</p>${src(s.url,'Original publication')} <button data-cite="${s.id}">Copy citation</button>`+[['Method','method'],['Example','case'],['Efficiency','cost'],['Graph construction','build'],['Limitations','limits']].map(([title,k])=>'<h3>'+title+'</h3><p>'+E(s[k])+'</p>').join('')+src(s.url,s.source);
  else{
-  h+=`<section><h2>${c.grade?'What supports this grade?':'Why this is a benchmark'}</h2><p>${E(c.reason)} ${src(c.url,c.grade_source)}</p><details><summary>Model, sample and comparison design</summary>${metadata(c,s)}</details>
-   <h2>${c.type==='Case'?'Reported examples':'Results for this comparison'}</h2>${outcomeTable(c)}</section>`;
+  h+=`<section><h2>Task</h2><p>${E(taskText(c))}</p>
+   <h2>Results</h2>${outcomeTable(c)}</section>`;
   const cs=comparisons(s).filter(d=>d!==c);
-  if(cs.length)h+='<h2>Other comparisons in this study</h2><p class="note">Select a comparison to open its results, sources and grading rationale.</p>'+cs.map(d=>`<a class="compareLink" href="${anchor(s,d)}"><div>${pairName(d)}<small>${E(d.scope)}${d.primary?' · Primary comparison':''}</small></div><div>${d.grade?result(d):E(first(d).metric)+' · '+pair(first(d))}</div><div>${badge(d)}</div><span>→</span></a>`).join('');
+  if(cs.length)h+='<details class="others"><summary>Other comparisons ('+cs.length+')</summary>'+cs.map(d=>`<a class="compareLink" href="${anchor(s,d)}"><div>${pairName(d)}<small>${E(d.scope)}${d.primary?' · Primary comparison':''}</small></div><div>${d.grade?result(d):E(first(d).metric)+' · '+reading(pair(first(d)))}</div><div>${badge(d)}</div><span>→</span></a>`).join('')+'</details>';
+  h+=`<details><summary>Setup</summary>${metadata(c,s)}${src(c.url,c.grade_source)}</details>`;
  }
  root.innerHTML=h;
 }
@@ -161,7 +255,7 @@ function methods(){
  ['E2','A numerical comparison measures a system, training or module change. Several factors can vary together.'],
  ['E1','A trace, worked query or correction demonstrates graph use. An illustrative example cannot quantify the benefit of graph access.']];
  const findings=[
- ['Geographic grounding','AddressRAG raises top-1 address accuracy from 51% to 63%. Administrative accuracy rises from 69% to 73%, while context recall falls from 0.37 to 0.35.','addressrag'],
+ ['Geographic grounding','AddressRAG raises top-1 address accuracy from 51% to 63%. Administrative accuracy rises from 69% to 73%, while context recall falls from 37% to 35%.','addressrag'],
  ['Hallucination reduction','GNLM lowers the hallucination rate from 60.0% to 5.7% on 35 factual checks. The system also delegates reasoning to the graph engine.','gnlm'],
  ['Geographic reasoning','DisasterLex multi-table scores rise by 1.157 on Gemini and fall by 0.128 on Llama 3.3 70B. The effect depends on the model.','disasterlex'],
  ['Explainability and control','GeoRisk-RAG increases appropriate response decisions from 81.9% to 94.6%. Human preferences combine clarity, usefulness and risk transparency.','georisk-rag'],
@@ -172,14 +266,14 @@ function methods(){
   const c=comp(id)||comp(study(id).primary),s=study(c.study_id);
   return `<article><h3>${t}</h3><div>${text} <a href="${anchor(s,c)}">${E(s.name)} · ${E(first(c).source)} →</a></div></article>`;
  }).join('')+
- `<section id="matrix"><h2>Capability matrix</h2><p>Open any cell to inspect the paper’s evidence. These descriptions span the study’s comparisons. An arrow on the main table applies only to its selected outcome.</p>`+
- table(['Study',...D.claims],pilot.map(s=>[`<a href="${anchor(s)}">${E(s.name)}</a>`,...s.labels.map((v,i)=>`<a class="matrixLink" href="${anchor(s,comp(s.primary))}/capabilities/${i}">${E(D.directions[s.effects[i]])}<small>${E(v)}</small></a>`)]))+
+ `<section id="matrix"><h2>Capability matrix</h2><p>${rubric} Open any cell to inspect the paper’s evidence. These descriptions span the study’s comparisons. An arrow on the main table applies only to its selected outcome.</p>`+
+ table(['Study',...D.claims],pilot.map(s=>[`<a href="${anchor(s)}">${E(s.name)}</a>`,...s.labels.map((v,i)=>`<a class="matrixLink" href="${anchor(s,comp(s.primary))}/capabilities/${i}">${scoreBadge(s,i)} ${E(D.directions[s.effects[i]])}<small>${E(v)}</small></a>`)]))+
  `<p class="note">pp = percentage points. Indirect evidence measures a proxy. Descriptive evidence gives observations without a matched test of the claimed benefit. ${sourceNote}</p></section>
  <section id="rules"><h2>Grading rules</h2><p>Rule version ${D.version}. Each comparison records the two conditions, what changed, and what was measured. The primary comparison addresses the central claim with the clearest relevant control. The table sorts by grade and then by year, newest first.</p>`+
  rules.map(([g,t])=>`<article><h3><span class="badge ${g}">${g}</span> ${tier[g]}<small>${D.grades[g]}</small></h3><div>${t}</div></article>`).join('')+
  `<p>Benchmark / Context covers work without an explicit GeoKG intervention. Not yet assessed identifies unreviewed publications. Both are outside the grade scale. Fact, Scene and Process are editorial topic tags.</p>
  <h3>Direction and scope</h3><p>Improved, declined and unchanged follow the metric’s preferred direction. Mixed means results differ across the specified models or outcomes. A case without a matched graph comparison receives “Cannot determine”. Direction describes observed values and does not imply statistical significance.</p>
- <p>Scores retain their measurement scales. Percentage values run from 0 to 100. A move from 51% to 63% is a gain of 12 percentage points. The site computes changes from the underlying values unless the authors supply a more precise difference. An interval for one condition is kept separate from an interval for a difference. Benchmark size describes the dataset.</p>
+ <p>The data retain the original score scales. The results table displays bounded 0–1 scores as percentages and provides the original values below it. A move from 51% to 63% is a gain of 12 percentage points. The site computes changes from the underlying values unless the authors supply a more precise difference. An interval for one condition is kept separate from an interval for a difference. Benchmark size describes the dataset.</p>
  <p>Direct geographic outcomes include address accuracy, administrative hierarchy and spatial relations. Retrieval relevance alone is a proxy for geographic grounding. Source links lead to the paper and give the location in the reviewed PDF.</p></section>`+downloads();
 }
 let lastList=0;

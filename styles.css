@@ -136,3 +136,26 @@ footer{font-size:12px}.smallTable{min-width:570px}.smallTable td,.smallTable th{
 .scroll{border-right:1px solid var(--line)}
 }
 @media(max-width:380px){nav{gap:11px}nav a{font-size:12px}.brand{font-size:14px}.tabset{gap:5px 11px}}
+
+.capgrid{display:grid;grid-template-columns:minmax(320px,40%) minmax(0,1fr);gap:clamp(18px,3vw,46px);align-items:start;margin:20px 0}
+.radarFigure{padding:12px 0;border-radius:12px;background:#f5f9f6;border:1px solid var(--line)}
+.radarFigure svg{display:block;width:100%;height:auto;max-width:500px;margin:auto}
+.scorekey{display:flex;gap:5px 15px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--dim);padding:0 10px 8px}
+.caplist details{margin:0;padding:0}
+.caplist summary{display:flex;align-items:center;gap:13px;padding:15px 4px;list-style:none}
+.caplist summary::-webkit-details-marker{display:none}
+.caplist summary::before{content:'›';font-size:22px;transform-origin:center}
+.caplist [open] summary::before{transform:rotate(90deg)}
+.caplist summary span{float:none;margin:0}
+.caplist summary .caplabel{flex:1;font-size:16px;color:var(--ink)}
+.caplabel small{font-size:13px;margin-top:2px}
+.capscore{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;padding:4px 11px;border-radius:6px;background:#e7eeeb;color:#50665e;line-height:1.5;font-size:15px;font-weight:650}
+.capscore.s3{color:white;background:#105e52}
+.capscore.s2{color:#105e52;background:#dceee7}
+.capscore.s1{color:#714814;background:#f5ebd8}
+.caplist details[open]{padding-bottom:14px}
+.caplist table{min-width:min(550px,100%)}
+.caplist td,.caplist th{overflow-wrap:anywhere}
+.ruleNote{max-width:none;background:#f1f5f2;padding:16px 18px;font-size:14px;border-radius:8px}
+.matrixLink .capscore{font-size:12px;padding:1px 6px}
+@media(max-width:880px){.capgrid{grid-template-columns:minmax(0,1fr);gap:16px}.radarFigure{width:100%;max-width:490px;margin:auto}.caplist summary .caplabel{font-size:15px}.caplist table{min-width:480px}}
