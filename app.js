@@ -1,505 +1,379 @@
 'use strict';
-const {definitions:D,studies:S,comparisons:C,outcomes:O}=DB,root=document.getElementById('root');
+const $=id=>document.getElementById(id);
+const {resources:R,references,domains,spatial,temporal,extent}=window.ATLAS;
 const E=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const study=id=>S.find(s=>s.id===id),comp=id=>C.find(c=>c.id===id);
-const rows=c=>O.filter(o=>o.comparison_id===c.id),comparisons=s=>C.filter(c=>c.study_id===s.id);
-const pilot=S.filter(s=>s.primary),matchedCount=new Set(C.filter(c=>c.type==='Controlled graph substitution').map(c=>c.study_id)).size;
-const finding=`Matched graph substitution · ${matchedCount}/${pilot.length} studies`;
-const src=(url,label)=>`<a class="ref" target="_blank" rel="noopener" href="${E(url)}">${E(label)}</a>`;
-const anchor=(s,c)=>'#study/'+s.id+(c?'/'+c.id.split('--')[1]:'');
-const ref=o=>src(o.url,o.source);
-const first=c=>rows(c).find(o=>!o.secondary&&o.metric_code===c.key_metric);
-const grade=c=>c?.grade||(c?'context':'pending');
-const gradeRank={E4:4,E3:3,E2:2,E1:1};
-// Sort display rows only. Sort tied grades by year. Preserve catalogue order for ungraded entries.
-function byEvidence(studies,selected){
- const rank=s=>gradeRank[selected(s)?.grade]??0;
- return studies.sort((a,b)=>rank(b)-rank(a)||(rank(a)?b.year-a.year:0));
+const link=(url,t)=>`<a target="_blank" rel="noopener noreferrer" href="${E(url)}">${E(t)} ↗</a>`;
+const dash=t=>`<button class="dash" data-tip="${E(t)}" aria-label="${E(t)}">—</button>`;
+const pills=v=>`<div class="pills">${v.map(t=>`<span>${E(t)}</span>`).join('')}</div>`;
+const type=t=>`<span class="type ${t}">${t}</span>`;
+const labels=['Resource','GeoKG Type','Domain','Core Entities','Graph Size','Access'];
+const distinct=a=>[...new Set(a)];
+const groups=[
+ ['domain','Domain',Object.keys(domains)],['access','Access',['Download','API','Query','Code','Paper']],
+ ['spatial','Spatial Representation',spatial],['temporal','Temporal Representation',temporal],
+ ['extent','Spatial Extent',extent],['kind','Resource Type',distinct(R.map(r=>r.kind))],
+ ['size','Graph Size · all scopes',['Entities / Nodes','Triples','Entity Types','Relation Types']]
+];
+const selected=new Set(), filters={};
+let active='All', matches=R, current=null, lastFocus=null;
+const dialog=$('dialog'), viewer=$('viewer');
+const imgSrc=file=>window.IMAGES?.[file]||file;
+const exact=v=>v.toLocaleString('en-US');
+function compact(n){
+ const power=n>=1e9?1e9:n>=1e6?1e6:n>=1e3?1e3:1;
+ const v=n/power;
+ return (power===1?exact(n):Number(v.toFixed(v<10?2:1))+({1000:'K',1000000:'M',1000000000:'B'}[power]));
 }
-// Standalone vector emblems. Each image has its own SVG document and gradient IDs.
-const rankIcons=(()=>{
- const metal={
-  bronze:['fff3c2','ffc47d','bd6330','793416','ef9656','ffcd8b'],
-  silver:['ffffff','e4f2ff','8ea6c4','4a607e','afc7de','f7fbff'],
-  platinum:['ffffff','c8fff9','6cc6cb','316b8a','a6e5f1','eefeff'],
-  gold:['fffbd7','ffdf81','dd9334','975221','ffc451','fff1b3'],
-  ice:['f1ffff','7ffaff','24bcff','2542b7','568aff','c8faff']
- };
- const defs=Object.entries(metal).map(([name,colors])=>'<linearGradient id="'+name+'" x1="0" y1="0" x2=".25" y2="1">'+colors.map((hex,i)=>'<stop offset="'+[0,.22,.5,.66,.86,1][i]+'" stop-color="#'+hex+'"/>').join('')+'</linearGradient>').join('');
- function part(d,fill,stroke,width=2){
-  const paint=metal[fill]?'url(#'+fill+')':'#'+fill;
-  return '<path d="'+d+'" fill="'+paint+'"'+(stroke?' stroke="#'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round"':'')+'/>';
+function scale(r){
+ const total=r.size.filter(m=>['Nodes','Entities','Triples'].includes(m.field));
+ const scoped=!total.length&&r.scopedCounts.length>0;
+ const schemaOnly=!total.length&&!scoped&&r.size.length>0;
+ const items=total.length?total:scoped?r.scopedCounts:r.size;
+ if(!items.length)return dash(r.sizeNote);
+ const title=r.sizeLabel||(schemaOnly?'Schema only':'');
+ const tag=title?'<span class="scopeTag '+(scoped||schemaOnly?'part':'')+'">'+E(title)+'</span>':'';
+ const display=(txt,note)=>'<span class="amount" data-tip="'+E(note)+'" tabindex="0">'+txt+'</span>';
+ if(r.id==='glean-dynamic-event-knowledge-graphs'||r.id==='disaster-chain-observation-event-logic-graph'){
+  const k=r.id.startsWith('glean')?'Entities':'Nodes';
+  const values=items.filter(m=>m.field===k).map(m=>m.value);
+  return tag+display('<b translate="no">'+exact(Math.min(...values))+'–'+exact(Math.max(...values))+'</b> '+k.toLowerCase()+(k==='Entities'?' / country':' / snapshot'),r.sizeNote);
  }
- const mirror=side=>side+'<g transform="translate(120 0) scale(-1 1)">'+side+'</g>';
- const star=(x,y,r,color)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')">'+part('M0 -10L2 -2L10 0L2 2L0 10L-2 2L-10 0L-2 -2Z',color)+'</g>';
- const bronze=
-  part('M60 9L96 23L92 57L81 74L60 90L39 74L28 57L24 23Z','bronze','632c19',3)+
-  part('M60 13L60 21L34 31L28 25ZM60 86L80 70L89 55L86 39L73 65Z','ffe5a0')+
-  part('M60 21L86 31L82 55L74 67L60 77L46 67L38 55L34 31Z','572b21','8a401c')+
-  part('M60 25V73L49 64L41 54L38 33Z','87402a')+
-  part('M39 36L60 46L81 36L78 50L60 63L42 50Z','bronze','fbba75',1.6)+
-  part('M39 36L60 46L81 36L78 42L60 53L42 42Z','ffe2a1')+
-  part('M60 46V63L78 50L81 36Z','c16a37')+
-  part('M60 27L68 34L60 41L52 34Z','ffbd69')+part('M60 27L60 41L52 34Z','fff3bf');
- const silver=
-  mirror(part('M34 34L9 25L18 45L13 44L25 60L41 67Z','silver','40526a',2.8)+part('M12 29L31 37L34 45L19 38Z','f1fcff')+part('M17 44L33 50L34 54Z','344963'))+
-  part('M60 5L94 24L90 61L60 93L30 61L26 24Z','silver','364760',3)+
-  part('M60 9L60 19L37 32L30 26ZM60 88L87 59L80 55L60 76Z','f4fcff')+
-  part('M60 9L90 26L83 32L60 19ZM60 88L33 59L40 55L60 76Z','8398b4')+
-  part('M60 18L83 31L80 56L60 77L40 56L37 31Z','263d5a','4e627a',2)+
-  part('M60 21L60 73L43 55L40 33Z','4d6582')+
-  part('M60 24L67 38L82 40L71 51L74 66L60 59L46 66L49 51L38 40L53 38Z','silver','263b55',1.8)+
-  part('M60 24V46L53 38ZM60 46L82 40L67 38ZM60 46L74 66L60 59ZM60 46L46 66L49 51ZM60 46L38 40L53 38Z','f9fdff')+
-  part('M60 46L71 51L82 40ZM60 46L46 66L60 59Z','94aac2');
- const platinum=
-  mirror(part('M43 33L6 13L13 40L22 47L14 46L24 62L46 74Z','platinum','254964',3)+
-   part('M10 19L42 36L38 43L16 30Z','f5ffff')+
-   part('M14 36L35 46L36 54L22 46Z','246080')+
-   part('M20 50L39 57L40 64L26 58Z','d9ffff'))+
-  part('M60 4L72 19L90 26L86 58L60 95L34 58L30 26L48 19Z','silver','213956',3)+
-  part('M60 7L60 18L39 35L34 28L50 21ZM60 90L83 57L75 54L60 74Z','ffffff')+
-  part('M60 16L83 35L80 53L60 81L40 53L37 35Z','123951','496382')+
-  part('M60 21L78 40L60 72L42 40Z','platinum','daffff',2)+
-  part('M60 21L60 46L42 40Z','e2ffff')+part('M60 21L78 40L60 46Z','70f5ef')+
-  part('M60 46L78 40L60 72Z','0a8f9e')+part('M60 46L42 40L60 72Z','22d5ca')+
-  star(60,42,11,'ffffff');
- const diamond=
-  mirror(part('M45 31L3 14L9 33L23 44L10 40L18 56L30 63L22 62L35 77L54 82Z','gold','24395d',3)+
-   part('M8 20L42 34L41 50L13 32Z','ice','9f591f',1.5)+
-   part('M10 22L42 35L40 40L14 28Z','e5ffff')+
-   part('M15 45L39 54L47 68L21 54Z','ice','93551f',1.5)+
-   part('M18 47L39 55L40 59L22 52Z','b8ffff')+
-   part('M30 66L47 72L50 79L38 74Z','234987'))+
-  part('M34 12L51 22L60 3L69 22L86 12L80 34H40Z','gold','73431d',2.5)+
-  part('M60 8L65 21L60 25L55 21Z','fffac9')+
-  part('M39 25H81L96 43L60 96L24 43Z','gold','263452',3)+
-  part('M28 43L40 28H80L90 40L80 35H42ZM60 92L92 44L80 51L60 77Z','ffef9e')+
-  part('M42 32H78L89 44L60 85L31 44Z','142b66','894c1d')+
-  part('M44 35H76L85 45L60 78L35 45Z','ice','b1feff',2)+
-  part('M35 45L44 35L50 45L60 35L71 45L76 35L85 45Z','d3ffff')+
-  part('M35 45L50 45L60 78Z','2766df')+
-  part('M50 45L71 45L60 78Z','36dfff')+
-  part('M60 78L71 45H85Z','3551d6')+
-  part('M60 35L71 45L76 35ZM50 45L60 78V45Z','87f7ff')+
-  star(48,41,13,'ffffff')+star(80,48,6,'ffffff');
- return Object.fromEntries(Object.entries({E1:bronze,E2:silver,E3:platinum,E4:diamond}).map(([key,art])=>{
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100"><defs>'+defs+'</defs>'+art+'</svg>';
-  return [key,'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)];
- }));
-})();
-
-const tier=D.grade_labels;
-function gradePill(g){
- const name=g+' · '+tier[g]+' · '+D.grades[g];
- return '<span class="badge '+g+' notranslate" translate="no" role="img" title="'+E(name)+'" aria-label="'+E(name)+'"><img class="rankEmblem" width="54" height="45" src="'+rankIcons[g]+'" alt=""><span class="rankCode">'+g+'</span></span>';
-}
-const metricArrow=o=>o.better==='lower'?' ↓':o.better==='higher'?' ↑':'';
-const measure=o=>reading(o.metric+metricArrow(o));
-const orderKey='<div class="metricKey">'+reading('↑ Higher is better')+reading('↓ Lower is better')+'<span>Color shows the observed result.</span></div>';
-const observed=id=>O.find(r=>r.id===id);
-function effectTag(label,caption=label){
- const cls=({Improved:'gain',Declined:'loss',Mixed:'varied',Unchanged:'same'})[label]||'unknown';
- return '<span class="outcomeTag '+cls+'">'+E(caption)+'</span>';
-}
-function capStatus(a){
- if(a.evidence_type==='Proxy'&&a.effect)return '<span class="proxyStatus">Proxy '+effectTag(a.effect)+'</span>';
- return effectTag(a.display);
-}
-function measuredEffect(a){
- return a.evidence_type==='Proxy'&&a.effect?effectTag(a.effect,'Proxy '+a.effect.toLowerCase()):effectTag(a.display);
-}
-function badge(c){
- if(!c?.grade)return '<span class="neutral">'+D.grades[grade(c)]+'</span>';
- return '<span class="evidencePair">'+gradePill(c.grade)+effectTag(c.effect)+'</span>';
-}
-function mechanism(s){
- if(!s.primary)return 'Not yet assessed';
- return '<strong>'+E(s.mechanism)+'</strong>'+(s.status==='context'?'':'<small>'+E(s.orientation)+' · '+E(s.mechanism_section.split(' · ').map(k=>k.split(' ')[0]).join(' / '))+'</small>');
-}
-function evaluationLimit(c){
- const notes={
-  'disasterlex':'The overall score combines routing, graph matching, SQL joins and disclosure. It cannot show how well a model understands disaster processes.',
-  'geoqamap':'The paper shows three map queries. It reports no accuracy test for place lookup, population filters or date calculations.',
-  'traffic-assistant':'The total counts correct answers across several tasks, including retries. No separate spatial metric is available.',
-  'peace':'Locating map components tests page layout. The reasoning score combines several tasks without a separate measure of spatial inference.',
-  'georisk-rag':'The authors group answers by geographic context. The comparison does not directly measure the accuracy of spatial relations.'
- };
- if(first(c).unit==='s')return 'Time and resource use describe efficiency. They do not measure geographic accuracy.';
- return notes[c.study_id]||'No separate measure matches the seven categories.';
-}
-function evaluation(c){
- const cats=c.geographic_evaluation;
- if(!cats.length){
-  const id='why-'+E(c.id),name=E(study(c.study_id).name);
-  return '<span class="evalHelp"><button type="button" class="noCategory" aria-label="Why is '+name+' unclassified here?" aria-describedby="'+id+'"><span aria-hidden="true">—</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v1" stroke-linecap="round"/></svg></button>'+
-    '<span id="'+id+'" class="evalTip" role="tooltip" hidden><b>'+name+'</b>'+E(evaluationLimit(c))+'</span></span>';
- }
- const label=filters.geo||cats[0];
- const m=rows(c).find(o=>!o.secondary&&o.geographic_evaluation===label);
- const extra=filters.geo?'':cats.slice(1).join(' · ');
- const detail=m&&m.geographic_evaluation!==first(c).geographic_evaluation?'<small>'+measure(m)+' · '+reading(pair(m))+'</small>':'';
- return '<strong>'+E(label)+'</strong>'+detail+(extra?'<small>'+E(extra)+'</small>':'');
-}
-function summaryMetric(c){
- const o=first(c);
- if(o.observation)return '3 map examples';
- if(c.aggregation)return c.higher+' of '+c.models+' improved';
- if(c.id==='disasterlex--edge-types')return '2 of 2 declined';
- return pair(o);
-}
-function result(c){
- const o=first(c);
- return '<strong class="mainval">'+reading(summaryMetric(c))+'</strong><small>'+(o.observation?'SPARQL · Wikidata':measure(o))+'</small>';
-}
-function headline(c){
- const o=first(c);
- if(o.observation)return reading('Wikidata · 3 map queries');
- const names=reading(c.baseline+' vs. '+c.tested);
- if(c.aggregation||c.id==='disasterlex--edge-types')return measure(o)+' · '+reading(summaryMetric(c))+'<small>'+names+'</small>';
- return measure(o)+' · '+reading(num(o,o.delta,true))+' <small>'+reading(c.baseline+' '+num(o,o.baseline)+' vs. '+c.tested+' '+num(o,o.result))+'</small>';
-}
-function observationList(s,a){
- const records=a.observations.map(observed);
- if(!records.length)return '<div class="noValue">'+brief(a.interpretation)+' '+src(s.url,a.source)+'</div>';
- return records.map(r=>{
-  const c=comp(r.comparison_id);
-  if(r.observation)return '<div>'+E(r.subgroup)+' · '+ref(r)+'</div>';
-  const model=r.subgroup?'<span class="modelName">'+reading(r.subgroup)+'</span>':'';
-  const delta=reading(num(r,r.delta,true));
-  const deltaClass=r.effect==='Improved'?'gain':r.effect==='Declined'?'loss':'same';
-  return '<div class="observation"><div class="metricName">'+measure(r)+model+'</div>'+
-   '<div class="observationPair"><span>'+E(c.baseline)+' <b>'+reading(num(r,r.baseline))+'</b></span> <span class="versus">vs.</span> <span>'+E(c.tested)+' <b>'+reading(num(r,r.result))+'</b></span></div>'+
-   '<div class="obsDelta"><span class="change '+deltaClass+'">'+delta+'</span>'+ref(r)+'</div></div>';
+ return tag+items.filter(m=>r.id!=='uukg'||m.field==='Triples').filter(m=>!r.id.startsWith('dde-')||m.field==='Triples').map(m=>{
+  const region=r.id==='uukg'||r.id.startsWith('maritime-element')?' · '+m.scope.split(' ')[0]:'';
+  const label=m.metric==='Relation groups'?'relation groups':m.metric==='Distinct subjects'?'subjects':m.field.toLowerCase();
+  const value=m.value<100000?exact(m.value):compact(m.value);
+  return display('<b translate="no">'+E((m.qualifier||'')+value)+'</b> '+label+E(region),(m.qualifier||'')+exact(m.value)+' '+m.metric+' · '+m.scope+' · '+m.locator);
  }).join('');
 }
-function axisTable(s,selected){
- const head='<thead><tr><th scope="col">Capability</th><th scope="col">Evidence</th><th scope="col">Metric and comparison</th><th scope="col">Observed effect</th></tr></thead>';
- return '<table class="axisTable">'+head+'<tbody>'+s.capabilities.map((a,i)=>
-  '<tr id="cap'+i+'"'+(i===selected?' class="chosenAxis"':'')+'><th scope="row">'+E(a.capability)+'</th><td><span class="evidenceType">'+E(a.evidence_type)+'</span></td><td>'+observationList(s,a)+(a.observations.length?'<small>'+E(a.interpretation)+'</small>':'')+'</td><td>'+measuredEffect(a)+'</td></tr>').join('')+'</tbody></table>';
+function access(r){
+ return r.access.map(k=>link(r.links.find(v=>v.mode===k).url,k)).join(' ');
 }
-const shorter=['Geographic grounding','Hallucination reduction','Geographic reasoning','Explainability & control','Adaptation & efficiency'];
-function pentagon(s,chosen){
- const a=s.capabilities[chosen];
- const rays=[0,1,2,3,4].map(i=>[50+37*Math.sin(i*Math.PI*2/5),50-37*Math.cos(i*Math.PI*2/5)]);
- const geometry='<svg class="outline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+rays.map(pt=>pt.join(',')).join(' ')+'"/>'+rays.map(([x,y],i)=>'<line x1="50" y1="50" x2="'+x+'" y2="'+y+'" class="'+(i===chosen?'activeLine':'')+'"/>').join('')+'</svg>';
- const nodes=s.capabilities.map((v,i)=>'<button type="button" class="vertex" style="left:'+rays[i][0]+'%;top:'+rays[i][1]+'%" data-axis="'+i+'" aria-controls="axisDetail" aria-pressed="'+(chosen===i)+'"><b>'+E(shorter[i])+'</b><span>'+E(v.evidence_type)+'</span></button>').join('');
- return '<div class="mapWrap"><div class="pentagon" role="group" aria-label="Choose a capability">'+geometry+'<div class="mapCenter">'+reading(s.name)+'<small>Choose a vertex</small></div>'+nodes+'</div>'+
- '<div class="axisDetail" id="axisDetail" aria-live="polite"><div class="axisLead"><span class="evidenceType">'+E(a.evidence_type)+'</span>'+effectTag(a.display)+'</div><h3>'+E(a.capability)+'</h3>'+observationList(s,a)+(a.observations.length?'<p>'+E(a.interpretation)+'</p>':'')+
- '<div class="axisEnd">All five vertices are equally spaced. Distance carries no score.</div></div></div>';
+function fields(r,k){
+ if(k==='extent')return [r.coverage.extent];
+ if(k==='size')return r.size.concat(r.scopedCounts).map(m=>['Nodes','Entities'].includes(m.field)?'Entities / Nodes':m.field);
+ return [].concat(r[k]);
 }
-function evaluationMetrics(c){
- if(!c.geographic_evaluation.length)return '<dt>Geographic evaluation</dt><dd>— '+E(evaluationLimit(c))+'</dd>';
- return c.geographic_evaluation.map(label=>{
-  const metrics=new Set(rows(c).filter(o=>!o.secondary&&o.geographic_evaluation===label).map(measure));
-  return '<dt>'+E(label)+'</dt><dd>'+[...metrics].join(' · ')+'</dd>';
+function setup(){
+ document.querySelectorAll('[download]').forEach(a=>{if(window.FILES)a.href=window.FILES[a.download]});
+ $('stats').textContent=R.length+' resources  ·  '+Object.keys(domains).length+' domains';
+ $('types').innerHTML=['All','Fact','Scene','Process'].map(k=>`<button data-type="${k}" aria-pressed="${k===active}">${k} <small>${k==='All'?R.length:R.filter(r=>r.type===k).length}</small></button>`).join('');
+ $('filters').innerHTML=groups.map(([k,label,opts])=>`<fieldset><legend>${label}</legend>${opts.map(v=>`<label><input type="checkbox" name="${k}" value="${E(v)}">${E(v)}</label>`).join('')}</fieldset>`).join('')+'<p>Match any value within a group and all selected groups.</p>';
+ $('bibliography').innerHTML=references.map(x=>`<li>${link(x.url,x.title)} <small>${[x.authors,x.year,x.venue,x.link_label==='Find publication'?'Search link':''].filter(Boolean).map(E).join(' · ')}</small></li>`).join('');
+ $('refcount').textContent=references.length;
+}
+function filterRows(q){
+ const tokens=q.toLowerCase().trim().split(/\s+/);
+ return R.filter(r=>{
+  if(active!=='All'&&r.type!==active)return false;
+  for(const [k,values] of Object.entries(filters)){
+   if(values.size&&!fields(r,k).some(t=>values.has(t)))return false;
+  }
+  const s=[r.name,r.full,r.id,r.type,r.kind,r.summary,r.team,...r.domain,...r.domain.map(d=>domains[d]),...r.entities,...r.relations.flat(),...r.spatial,...r.temporal,r.coverage.extent,...r.coverage.area,...r.coverage.time.map(dateSpan),...r.access,r.license].join(' ').toLowerCase();
+  return tokens.every(t=>s.includes(t));
+ });
+}
+function selection(){
+ $('compare').disabled=selected.size<2;
+ $('compare').textContent='Compare'+(selected.size?' ('+selected.size+')':'');
+ $('unselect').hidden=!selected.size;
+ $('hint').textContent=selected.size?selected.size+' / 4 selected':'Select 2–4 cards to compare';
+ document.querySelectorAll('[data-pick]').forEach(el=>{
+  el.checked=selected.has(el.dataset.pick);
+  el.disabled=!el.checked&&selected.size>=4;
+  el.closest('[data-id]').classList.toggle('chosen',el.checked);
+ });
+}
+const domainArt={
+ 'General Geography':['#205fbb','#e5efff','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/>'],
+ Geoscience:['#ad5726','#fff0de','<path d="M1 19 9 4l5 9 3-5 6 11ZM6 10l3 1 2-2M12 19l2-6"/>'],
+ Tourism:['#a34172','#fbe6f1','<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'],
+ Urban:['#6846bb','#efeaff','<path d="M2 21h20M4 21V5l10-3v19m0-13h6v13M8 9h2m-2 4h2m-2 4h2m7-5v1m0 3v1"/>'],
+ Environment:['#127765','#dbf5ec','<path d="M3 22 16 9M6 19C-1 4 16 7 21 2c0 13-4 21-15 17Z"/>'],
+ Hydrology:['#08759e','#dcf4ff','<path d="M12 2s-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13ZM8 15q0 3 3 3"/>'],
+ Disaster:['#bb4135','#ffebe7','<path d="M2 20 12 3l10 17ZM12 10v4m0 3v.1"/>'],
+ Geopolitics:['#5142ab','#ebe9ff','<path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/>'],
+ Maritime:['#146993','#e0f3fe','<path d="M12 8v13M3 13q1 8 9 8t9-8M1 15l2-2 2 2m14 0 2-2 2 2M7 10h10"/><circle cx="12" cy="5" r="3"/>']
+};
+function card(r){
+ const [color,tint,art]=domainArt[r.domain[0]]||domainArt.Environment;
+ const anchor='#resource-'+r.id;
+ return '<article class="atlasCard" data-id="'+E(r.id)+'">'+
+ '<div class="cardHead"><svg class="emblem" aria-hidden="true" viewBox="0 0 24 24" style="color:'+color+';background:'+tint+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+art+'</svg>'+
+ '<div class="cardIdentity"><h3><a href="'+anchor+'" translate="no" title="'+E(r.full)+'">'+E(r.name)+'</a></h3><div class="cardMeta">'+type(r.type)+'<span>'+r.domain.map(E).join(' · ')+'</span></div></div>'+
+ '<input type="checkbox" title="Compare '+E(r.name)+'" aria-label="Compare '+E(r.name)+'" data-pick="'+r.id+'"></div>'+
+ '<div class="cardLabel">Core entities</div>'+pills(r.entities)+
+ '<div class="cardSize"><div class="cardLabel">Graph size</div><div class="cardNumbers">'+scale(r)+'</div></div>'+
+ '<div class="cardBottom"><div class="access">'+access(r)+'</div><a class="openCard" href="'+anchor+'" aria-label="Open '+E(r.name)+'">Details <span aria-hidden="true">→</span></a></div></article>';
+}
+function render(){
+ matches=filterRows($('query').value);
+ const n=Object.values(filters).reduce((s,v)=>s+v.size,0);
+ $('nfilter').textContent=n?'('+n+')':'';
+ $('reset').hidden=!(n||active!=='All'||$('query').value);
+ $('status').textContent=matches.length+' of '+R.length+' resources';
+ document.querySelectorAll('[data-type]').forEach(el=>el.setAttribute('aria-pressed',String(active===el.dataset.type)));
+ $('results').innerHTML=matches.length?'<div class="atlasGrid">'+matches.map(card).join('')+'</div>':'<p class="empty">No resources match these filters. Try a broader search or clear the filters.</p>';
+ selection();
+}
+
+function sizes(r,side){
+ const columns=['Entities / Nodes','Triples','Entity Types','Relation Types'];
+ const cards=columns.map(col=>{
+  const rows=r.size.filter(x=>col==='Entities / Nodes'?['Entities','Nodes'].includes(x.field):x.field===col);
+  const label=col===columns[0]&&rows.length?rows[0].field:col;
+  const partial=r.scopedCounts.some(x=>col==='Entities / Nodes'?['Entities','Nodes'].includes(x.field):x.field===col);
+  const missing=partial?'Only scoped counts are available for this field. See the breakdown below.':col==='Triples'&&['ship-collision-accident-knowledge-graph','geospatial-data-retrieval-knowledge-graph'].includes(r.id)?'The source counts edges. A graph-wide triple count is unavailable.':r.sizeNote||('The reviewed source does not give a comparable '+col.toLowerCase()+' count for this graph.');
+  const counts=rows.map(m=>`<div class="statValue"><b translate="no">${E(m.qualifier)}${exact(m.value)}</b><small>${E(m.scope)} · ${link(m.url,m.locator)}</small></div>`).join('');
+  return `<div class="stat ${col==='Triples'?'tripleCount':''}"><span>${label}</span>${counts||dash(missing)}</div>`;
  }).join('');
+ const extra=r.scopedCounts.length?'<div class="subset"><strong>Scoped counts · separate from totals</strong>'+r.scopedCounts.map(m=>'<div><b translate="no">'+E(m.qualifier)+exact(m.value)+'</b> '+E(m.metric)+' · '+E(m.scope)+' · '+link(m.url,m.locator)+'</div>').join('')+'</div>':'';
+ const note=r.sizeNote?'<p class="sizeReason">'+E(r.sizeNote)+'</p>':'';
+ return '<div class="statsGrid">'+cards+'</div>'+extra+note;
 }
-let capView='table',chosenAxis=-1,viewStudy='';
-function capability(s){
- if(viewStudy!==s.id){viewStudy=s.id;chosenAxis=-1}
- const map=capView==='pentagon';
- const controls=['table','pentagon'].map(v=>'<button type="button" data-view="'+v+'" aria-pressed="'+(capView===v)+'">'+(v==='table'?'Table':'Pentagon')+'</button>').join('');
- return '<section class="measured" id="measured"><div class="viewHeader"><h2>Measured capabilities</h2><div class="viewChoice" role="group" aria-label="Presentation">'+controls+'</div></div>'+
- '<p class="viewIntro">Effects refer to the reported metrics. A better proxy alone cannot establish a capability gain.</p>'+
- (map?pentagon(s,Math.max(chosenAxis,0)):axisTable(s,chosenAxis))+orderKey+'</section>';
+function dateSpan(t){
+ if(t.period)return t.period;
+ const dates=!t.start?'Through '+t.end:!t.end?'From '+t.start:t.start===t.end?t.start:t.start+' – '+t.end;
+ return (t.area?t.area+' · ':'')+dates;
 }
-function capabilityMatrix(){
- return table(['Study',...D.claims],byEvidence([...pilot],s=>comp(s.primary)).map(s=>[
-  '<a href="'+anchor(s)+'">'+reading(s.name)+'</a>',...s.capabilities.map((v,i)=>{
-   const r=observed(v.observations[0]);
-   return '<a class="matrixLink" href="'+anchor(s,comp(s.primary))+'/capabilities/'+i+'">'+capStatus(v)+'<small>'+(r?measure(r):v.display===v.evidence_type?'':E(v.source))+'</small></a>';
-  })]));
+function coverage(r){
+ const c=r.coverage;
+ return `<div class="coverage"><div><small>Spatial Extent</small>${c.extent||dash('The source does not establish one spatial extent across collections.')}</div><div><small>Geographic Area</small>${c.area.map(E).join(', ')||dash(r.id==='llm4geopolitics'?'The GPI input spans 163 countries. The individual country names have not been verified.':'Area varies by dataset or collection.')}</div><div><small>Temporal Extent</small>${c.time.map(x=>E(dateSpan(x))).join('<br>')||dash(r.id==='strakg'?'Geologic codes label individual formations. The full time range remains unverified.':'The reviewed source gives no common date range or named period. A publication date alone cannot establish coverage.')}</div></div><p class="note">${E(c.note)}</p>`;
 }
-
-function reading(value){
- return '<span class="notranslate reading" translate="no">'+E(value)+'</span>';
+function relations(r,side){
+ if(!r.relations.length)return dash('The publisher preview does not expose verifiable subject–predicate–object triples.');
+ const rows=r.relations.map(tr=>tr.map(s=>E(s.replace(/^@/,''))));
+ if(side)return rows.map(tr=>`<div class="triple">${tr[0]} <em>→ ${tr[1]} →</em> ${tr[2]}</div>`).join('');
+ return `<table class="relations"><thead><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead><tbody>${rows.map(tr=>'<tr>'+tr.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>${r.relationKind} · ${link(r.sources[1].url,r.sources[1].title)}</small>`;
 }
 
-function num(o,v,delta=false){
- if(v==null)return '—';
- const sign=delta?(v>0?'+':v<0?'−':''):'',a=Math.abs(v);
- if(o.unit==='s'&&o.metric_code==='training_time'){
-  return sign+[Math.floor(a/3600)+' h',Math.floor(a%3600/60)+' min',a%60+' s'].filter(x=>!x.startsWith('0 ')).join(' ');
- }
- const digits=(!delta&&v===o.baseline?o.baseline_precision:null)??o.precision;
- const value=a.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
- if(o.denominator&&!delta)return value+'/'+o.denominator;
- const unit=o.unit==='%'?(delta?' pp':'%'):['score','RMSE','κ'].includes(o.unit)?'':' '+(delta&&a===1&&o.unit==='answers'?'answer':o.unit);
- return sign+value+unit;
+function representation(r,dim){
+ const {count,observations,note}=r.representation[dim];
+ const msg=dim==='spatial'?({'ecolink':'The reviewed ecological associations do not specify a location or geometry field.','glean-dynamic-event-knowledge-graphs':'Country partitions identify the datasets. The event graph has no verified spatial encoding in the reviewed schema.','landslide-susceptibility-knowledge-graph':'Yunnan is the validation area. The available preview does not specify the geometry used in the graph.'}[r.id]||'No spatial type verified in the reviewed model.'):'No time representation verified in the reviewed model. Data collection dates appear under Coverage.';
+ const badge=count?`<strong class="typeNum">${count} ${count===1?'type':'types'}</strong>`:dash(note||msg);
+ const values=observations.map(m=>`<div class="evidenceItem"><span>${E(m.label)}</span><a href="${E(m.url)}" target="_blank" rel="noopener" title="${E(m.source)}"><b translate="no">${E(m.value)}</b> ↗</a></div>`).join('');
+ return `<div class="repr"><div class="reprTop">${badge}${count?pills(r[dim]):''}</div>${values}</div>`;
 }
-function pair(o){return o.baseline==null?num(o,o.result):num(o,o.baseline)+' vs. '+num(o,o.result)}
+const sections=[
+ ['Basic Information',[
+  ['Resource Name',r=>`<strong translate="no">${E(r.full)}</strong>`],
+  ['Resource Type',r=>r.kind==='Research works'?'Research work':'Data product / platform'],
+  ['GeoKG Type',r=>type(r.type)],['Domain',r=>pills(r.domain)],
+  ['Spatial Representation',r=>representation(r,'spatial')],
+  ['Temporal Representation',r=>representation(r,'temporal')]]],
+ ['Scale & Coverage',[['Graph Size',sizes],['Coverage',coverage]]],
+ ['Knowledge Representation',[
+  ['Core Entities',r=>pills(r.entities)],
+  ['Core Relations',(r,side)=>r.relations.length?'<details class="examples"><summary>Relation examples</summary>'+relations(r,side)+'</details>':relations(r,side)]]],
+ ['Access & Reference',[
+  ['Availability',(r,side)=>side?access(r):r.links.map(v=>`<div class="source"><b>${v.mode}</b> ${link(v.url,v.title)}</div>`).join('')],
+  ['Source & License',(r,side)=>`<div class="license">${r.license?E(r.license):dash('The reviewed sources do not establish a license for this resource. Check the provider before reuse.')}${!side&&r.licenseNote?'<small>'+E(r.licenseNote)+'</small>':''}</div>${(side?r.sources.slice(0,1):r.sources).map(s=>'<div class="citation">'+link(s.url,s.title)+'</div>').join('')}`]]]
+];
 
-const pairName=c=>c.baseline?E(c.baseline)+' <span class="flow">vs.</span> '+E(c.tested):E(c.tested);
-
-const dataFiles={'studies.csv':'Studies','comparisons.csv':'Comparisons','outcomes.csv':'Outcomes','metrics.csv':'Metric definitions','capabilities.csv':'Measured capabilities','evidence.json':'Complete JSON'};
-function downloads(){
- return `<section id="downloads"><h2>Data downloads</h2><div class="miniKey"><span>Study · Comparison · Outcome</span><span>CSV blanks = JSON null</span></div><div class="downloads">`+Object.entries(dataFiles).map(([name,title])=>`<a download="${name}" href="${typeof embedded==='undefined'?name:embedded[name]}">${title} · ${name.split('.')[1].toUpperCase()}</a>`).join('')+'</div></section>';
+const graphicLabels={schema:'Original schema',overview:'Atlas overview','schema-table':'Schema table',conceptual:'Conceptual model',instance:'Instance graph',example:'Instance overview'};
+const graphicHeading=f=>({overview:'Schema overview · Atlas diagram',conceptual:'Conceptual model',instance:'Instance graph',example:'Instance graph','schema-table':'Schema table'}[f.role]||'Schema');
+function graphics(r){
+ if(!r.figures.length)return `<section class="visual"><h3>Schema</h3><div class="missingFig">The publisher preview does not show a verifiable schema diagram. ${link(r.sources[1].url,'View source')}</div></section>`;
+ const main=r.figures[0];
+ const titles=r.figures.map(f=>graphicLabels[f.role]);
+ const heading=graphicHeading(main);
+ const switches=r.figures.length>1?`<div class="figTabs" role="group" aria-label="Available figures">${r.figures.map((f,i)=>`<button type="button" data-graphic="${i}" aria-pressed="${i===0}">${titles[i]}</button>`).join('')}</div>`:'';
+ const drawings=r.figures.map((f,i)=>`<figure data-art="${i}" ${i?'hidden':''}><button type="button" class="zoom" translate="no" data-zoom="${i}" aria-label="Enlarge ${E(f.title)}"><img src="${imgSrc(f.file)}" alt="${E(f.title)}"><span>Enlarge ↗</span></button><figcaption><strong>${titles[i]}</strong> · ${link(f.source,f.title)}<small>${E(f.credit)} ${f.license?link(f.licenseUrl||'https://creativecommons.org/licenses/by/4.0/',f.license):E(f.rights)}</small></figcaption></figure>`).join('');
+ return `<section class="visual"><h3>${heading}</h3>${switches}${drawings}</section>`;
 }
-function unique(v){return [...new Set(v.filter(Boolean))].sort()}
-let filters={q:'',level:'',task:'',stage:'',field:'',orientation:'',geo:'',type:'',scope:''},extra=false;
-const scopeLabel={'addressrag':'Full system','disasterlex':'Graph substitution','geohalubench':'Training pipeline','georisk-rag':'Response policy','carag':'Retrieval filter','gnlm':'Full system','geoqamap':'Worked examples','traffic-assistant':'Model comparison'};
-const textId='Empirical Evidence of GeoKG-enhanced LLMs';
-function select(id,title,values,st){
- return `<select name="${id}" aria-label="${title}"><option value="">${title}</option>`+values.map(v=>{const [k,l]=Array.isArray(v)?v:[v,v];return `<option value="${E(k)}" ${st[id]===k?'selected':''}>${E(l)}</option>`}).join('')+'</select>';
+function details(r){
+ const blocks=sections.map(([title,items])=>`<section><h3>${E(title)}</h3><dl>${items.map(([name,f])=>`<div class="${name==='Graph Size'?'sizeField':''}"><dt>${name}</dt><dd>${f(r,false)}</dd></div>`).join('')}</dl></section>`);
+ return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p><div class="profileTop">${blocks[0]}${graphics(r)}</div>${blocks.slice(1).join('')}<details><summary>Research notes</summary><dl><div><dt>Team</dt><dd>${E(r.team)}</dd></div><div><dt>Version</dt><dd>${E(r.release)}</dd></div>${Object.entries(r.more).map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
 }
-function list(){
- const st=filters,groups=['E4','E3','E2','E1','context','pending'].map(g=>[g,tier[g]?g+' · '+tier[g]:D.grades[g]]);
- root.innerHTML=`<h1>${textId}</h1><p class="lead">${E(D.question)}</p>
- <form id="filters" role="search"><div class="filters"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" name="q" aria-label="Search studies" value="${E(st.q)}" placeholder="Search studies, authors or metrics"></label>
- ${select('level','All grades & statuses',groups,st)}${select('task','All applications',D.tasks,st)}
- <button id="more" type="button" aria-controls="moreFilters" aria-expanded="${extra}"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M1 6h5m4 0h9M1 14h10m4 0h4"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>More filters</button></div>
- <div class="more" id="moreFilters" ${extra?'':'hidden'}>${select('field','All domains',unique(S.map(s=>s.field)),st)}${select('orientation','GeoKG type',['Fact','Scene','Process'],st)}${select('stage','Graph use',unique(S.map(s=>s.stage)),st)}${select('type','Comparison type',unique(C.map(c=>c.type)),st)}${select('geo','Geographic evaluation',D.evaluations,st)}${select('scope','Validation scope',['Matched substitution','Component ablation','Multiple models','Case examples','Benchmark only'],st)}</div></form>
- <div id="matches"></div>`;
- const form=document.querySelector('#filters'),box=document.querySelector('#matches');
- form.onsubmit=e=>e.preventDefault();
- form.querySelector('#more').onclick=e=>{extra=!extra;e.currentTarget.setAttribute('aria-expanded',String(extra));document.querySelector('#moreFilters').hidden=!extra};
- form.oninput=e=>{st[e.target.name]=e.target.value;draw()};
- function draw(){
-  const gradeSelect=form.querySelector('select[name="level"]');
-  if(gradeSelect?.style){
-   const icon=rankIcons[st.level];
-   gradeSelect.style.backgroundImage=icon?'url("'+icon+'")':'';
-   gradeSelect.classList.toggle('withEmblem',!!icon);
-  }
-  const chosen=new Map();
-  const data=S.filter(s=>{
-   const cs=comparisons(s);
-   if(st.task&&!s.tasks.includes(st.task)||st.field&&s.field!==st.field||st.orientation&&s.orientation!==st.orientation||st.stage&&s.stage!==st.stage)return false;
-   const q=st.q.trim().toLowerCase(),general=[s.title,s.name,s.authors,s.year,s.domain,s.field,s.mechanism,s.mechanism_section].join(' ').toLowerCase().includes(q);
-   if(!cs.length)return (!st.level||st.level==='pending')&&!st.type&&!st.geo&&!st.scope&&general;
-   const c=cs.find(d=>{
-    if(st.level&&grade(d)!==st.level||st.type&&d.type!==st.type||st.geo&&!d.geographic_evaluation.includes(st.geo))return false;
-    if(st.scope&&!({'Matched substitution':d.type==='Controlled graph substitution','Component ablation':d.type==='Graph ablation','Multiple models':d.models>1||['traffic-assistant','stark','disasterlex'].includes(s.id),'Case examples':d.type==='Case','Benchmark only':s.status==='context'})[st.scope])return false;
-    return general||[d.baseline,d.tested,d.scope,d.task_sentence,d.model,...d.top_results.map(r=>r.name),...rows(d).flatMap(o=>[o.metric,o.subgroup,o.metric_code.replaceAll('_',' ')])].join(' ').toLowerCase().includes(q);
-   });
-   if(!c)return false;
-   chosen.set(s.id,c);return true;
-  });
-  byEvidence(data,s=>chosen.get(s.id));
-  const active=Object.values(st).some(Boolean);
-  const headings=['Study and task','GeoKG mechanism','Comparison','Geographic evaluation','Key outcome','Evidence strength'];
-  const count=active?data.length+' '+(data.length===1?'study':'studies'):S.length+' studies · '+pilot.length+' reviewed';
-  box.innerHTML=`<div class="resetline" aria-live="polite">${count}${active?'<button id="clear">Clear filters ×</button>':''}</div>`+
-   `<table class="mainTable"><thead><tr>${headings.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>`+
-   data.map(s=>{
-    const c=chosen.get(s.id),url=anchor(s,c&&!c.primary?c:null),title=`<a href="${url}" class="studyName">${s.primary?reading(s.name):E(s.name)}</a>`;
-    if(!c)return `<tr class="awaiting" data-url="${url}"><th scope="row" colspan="5">${title}<small>${E(s.year+' · '+s.authors)}</small><small>${E(s.tasks.join(' / '))} · ${E(s.field)} · ${E(s.domain)}</small></th><td data-title="Status">${badge(null)}</td></tr>`;
-    const cells=[title+` <span class="year">${s.year}</span><small>${E(s.domain)} · ${E(s.application==='Geographic question answering'?'Geographic QA':s.application)}</small>`,
-     mechanism(s),pairName(c)+`<small>${E(c.grade?c.type:(s.id==='stark'?'Model comparison':'Agent modules'))}</small>`,
-     evaluation(c),result(c)+ref(first(c)),
-     badge(c)+(c.grade?`<small>${E(c.primary?scopeLabel[s.id]:c.scope)}</small>`:'')];
-    return `<tr data-url="${url}">${cells.map((v,i)=>i?`<td data-title="${headings[i]}"><div>${v}</div></td>`:`<th scope="row">${v}</th>`).join('')}</tr>`;
-   }).join('')+'</tbody></table>'+(data.length?'':'<p class="empty">'+(st.geo==='Geographic process understanding'?'None of the reviewed comparisons directly tests geographic process understanding.':'No comparisons match these filters.')+'</p>');
-   if(data.some(s=>chosen.has(s.id)&&!chosen.get(s.id).geographic_evaluation.length)){
-   box.querySelector('.resetline').insertAdjacentHTML('beforeend','<span class="evalKey">— No separate measure · Hover or tap for details</span>');
-  }
-  if(active)box.querySelector('#clear').onclick=()=>{for(let k in st)st[k]='';list()};
- }
- draw();
+function comparison(){
+ const rows=[...selected].map(k=>R.find(r=>r.id===k));
+ return `<h2 id="dialogTitle">Compare resources</h2><div class="scroll"><table class="side"><thead><tr><th>Field</th>${rows.map(r=>`<th scope="col"><a href="#resource-${r.id}" translate="no">${E(r.name)} →</a></th>`).join('')}</tr></thead><tbody>${sections.map(([title,items])=>`<tr><th colspan="${rows.length+1}" class="group">${E(title)}</th></tr>`+items.map(([label,f])=>`<tr><th scope="row">${label}</th>${rows.map(r=>'<td>'+f(r,true)+'</td>').join('')}</tr>`).join('')).join('')}</tbody></table></div>`;
 }
-const sourceNote='NR means the target value was not reported. Not tested means the applicable question was not evaluated. N/A means it falls outside the design. None of these values counts as zero.';
-function table(headers,body){
- const labels=headers.map(h=>E(h.replace(/<[^>]+>/g,'')));
- return `<div class="scroll"><table class="smallTable"><thead><tr>${headers.map(x=>'<th scope="col">'+x+'</th>').join('')}</tr></thead><tbody>${body.map(r=>'<tr>'+r.map((x,i)=>i?'<td data-label="'+labels[i]+'">'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')}</tbody></table></div>`;
-}
-function outcomeTable(c){
- const o=first(c), ranked=c.top_results;
- if(!ranked.length){
-  return '<p>Worked examples only. No comparable scores.</p><div class="miniKey caseSources">'+rows(c).map(r=>src(r.url,r.subgroup+' · '+r.source)).join('')+'</div>';
- }
- const models=c.study_id==='disasterlex';
- const up=o.better==='higher',metric=reading(o.metric+(up?' ↑':' ↓'));
- const rank=i=>'<span class="rankTag rank'+i+'">'+(i===0?'Best':c.id==='traffic-assistant--api'?'Joint second':'Runner-up')+'</span>';
- const system=c.tested==='Expert graph'?'DisasterLex':c.tested;
- const scope=reading(c.rank_scope)+'<span>'+(up?'Higher':'Lower')+' is better</span>';
- let h='<div class="miniKey rankScope">'+scope+'</div>';
- if(models){
-  const format=(r,k)=>reading(num(r,r[k]).replace(/ points$/,'')+' ± '+num(r,r.interval[k]));
-  h+=table(['Rank','Model',reading(c.baseline),reading(system+' · Overall ↑'),'Difference','Source'],ranked.map((entry,i)=>{
-   const r=rows(c).find(x=>x.metric_code===c.key_metric&&x.subgroup===entry.name);
-   return [rank(i),reading(entry.name),format(r,'baseline'),'<strong>'+format(r,'result')+'</strong>',reading(num(r,r.delta,true)),ref(r)];
-  }));
-  h+='<div class="miniKey">'+reading('Overall · 0–5 points')+reading('Mean ± SD · 3 seeds')+'<span>Ranked by '+E(system)+' mean</span>'+(o.delta_origin?.startsWith('Author')?'<span>Author-reported differences</span>':'')+'</div>';
- }else{
-  h+=table(['Rank','System',metric,'Source'],ranked.map((entry,i)=>[
-   rank(i),reading(entry.name),'<strong>'+reading(num(o,entry.value))+'</strong>',ref(o)
-  ]));
-  if(c.study_id==='traffic-assistant')h+='<div class="miniKey">Counted from Table IV, including retries.</div>';
- }
- return '<div class="rankedResults">'+h+'</div>';
-}
-function metadata(c,s){
- const info=[['Comparison',c.type],['Graph use',c.stage],['Model',c.model?.startsWith('Seven models')?'7 paired models':c.model],['Evaluation',c.test_set],['Sample',c.sample_size],['Geography',c.geography],['Seeds',c.seeds]];
- if(s.benchmark?.size)info.push(['Benchmark size',s.benchmark.size.toLocaleString('en-US')+' '+s.benchmark.unit]);
- if(s.benchmark?.size)info.push(['Benchmark source',s.benchmark.source]);
- if(first(c).interval?.type.startsWith('95%')){
-  const ci=first(c).interval;
-  const bounds=k=>ci[k].map(v=>num(first(c),v)).join('–');
-  info.push(['95% CI per group',c.baseline+' '+bounds('baseline')+' · '+c.tested+' '+bounds('result')]);
- }
- const more=[c.changed,c.matching,c.prompt_match,c.budget_match,c.extra_note,s.benchmark?.basis,...(c.primary?[s.setup,s.stats,s.scope]:[])].filter(v=>v&&v!=='N/A');
- return '<dl>'+info.filter(([k,v])=>v!=null&&v!=='N/A').map(([k,v])=>`<dt>${k}</dt><dd>${['Model','95% CI per group','Benchmark size'].includes(k)?reading(v):E(v)}</dd>`).join('')+'</dl><details><summary>Full study notes</summary>'+more.map(v=>'<p>'+brief(v)+'</p>').join('')+'</details>';
+function guide(){
+ return `<h2 id="dialogTitle">Field guide</h2>
+ <p>Open a resource to inspect its sources. Select two to four cards to compare all twelve fields. Hover over a dash or tap it to see why a value is missing.</p>
+ <h3>GeoKG Type</h3><p>${type('Fact')} Places, entities and attributes. &nbsp; ${type('Scene')} Objects in a shared context. &nbsp; ${type('Process')} Events, changes and causal sequences.</p>
+ <h3>Graph Size</h3><p>Graph totals, subsets and schema counts use separate labels. Amber labels identify partial counts or schema information. Size filters include all scopes. Ranges across samples show the minimum and maximum. Undated LOD Cloud counts describe catalogue entries and may differ from the paper or current release. The catalogue rounds large numbers. Open a record for exact values and qualifiers. K, M and B mean thousand, million and billion. The symbol ≈ indicates an estimate and &gt; a lower bound. Hover over a dash for the reason. A missing value does not imply zero.</p>
+ <p>The Triples field counts statements in the reported graph. Component and sample counts appear separately and do not contribute to graph totals. The catalogue preserves the authors’ use of entities or nodes. Edge counts are never converted into triples.</p>
+ <h3>Coverage</h3><p>Spatial Extent gives the scale, Geographic Area identifies places and Temporal Extent gives a time range or named period. Notes distinguish study samples from graph-wide coverage.</p>
+ <h3>Knowledge Representation</h3><p>Type counts show how many of the eight spatial or seven temporal categories the reviewed evidence supports. Counts refer to the schema. Measurements, case examples and release-specific values have separate labels. Select a linked value to see its source. An Atlas overview is a diagram prepared for this catalogue. Original schema identifies a figure from the cited publication. A dash means the type could not be verified. Dates of input collection appear in Coverage. Core relations include original predicates and short descriptions of published links. Expand Relation examples to see individual triples. </p>
+ <dl>${[...spatial,...temporal].map((v,i)=>`<div><dt>${v}</dt><dd>${['Names, addresses and administrative codes','Point coordinates','Linear geometry','Area geometry','Index cells and regular grids','Containment, intersection or adjacency','Relative position, bearing or distance','Connectivity and paths','Dates and instants','Start and end times or validity','Order, duration or overlap','Measurements or observations over time','Historical versions or states','Changes between states','Named historical or geological periods'][i]}</dd></div>`).join('')}</dl>
+ <h3>Domain</h3><p>Short names map to the subject fields used in the empirical evidence catalogue. Search accepts either label.</p><dl>${Object.entries(domains).map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+ <h3>Access</h3><p>Download links include documented access instructions. API and Query cover services and query endpoints. Code links to project repositories. Paper indicates that the catalogue only identifies a publication. Check the terms for the specific dataset and version. Diagram licenses are separate.</p>`;
 }
 
-function brief(t){
- const rx=/([+−]?\d+(?:[,.]\d+)*(?:%| (?:pp|percentage points|overall points|points|min|s\/text|s|h|tokens)\b)?|GPT-4o|GeoKG|R1 API|o3\b|Gemini|Graph ReAct|SPARQL|Wikidata|SpatialKG|USGS|CGS|CI\b|RMSE|STA\b|NR\b|N\/A|↑↓|↑|↓|↕|≈)/g;
- return t.split(rx).map((v,i)=>i%2?reading(v):E(v)).join('');
+function hideTip(){ $('tip').hidden=true; }
+function tip(el){
+ const node=$('tip');(dialog.open?dialog:document.body).append(node);
+ node.textContent=el.dataset.tip;node.hidden=false;
+ const p=el.getBoundingClientRect(),margin=12;
+ node.style.left=Math.max(margin,Math.min(p.left,innerWidth-node.offsetWidth-margin))+'px';
+ node.style.top=(p.bottom+node.offsetHeight+margin<innerHeight?p.bottom+6:Math.max(margin,p.top-node.offsetHeight-6))+'px';
 }
-
-function taskText(c){return c.task_sentence}
-
-function detail(s,c,tab){
- const url=anchor(s,c||null),tabs=[['result','Overview'],['capabilities','Measured capabilities'],['paper','Paper & method']];
- const top=`<div class="crumb"><a href="#applications">Applications</a><button data-copy>${location.protocol==='file:'?'Copy paper URL':'Copy link'}</button></div>`;
- if(!c){
-  root.innerHTML=top+`<h1>${E(s.title)}</h1>${badge(null)}<p>${E(s.authors)} · ${s.year} · ${E(s.venue)}</p><p>${E(s.tasks.join(' / '))} · ${E(s.domain)}</p>${src(s.url,'Original publication')}`;return;
- }
- let h=top+`<div class="studyHeader"><h1>${reading(s.name)}</h1><div>${badge(c)}</div></div><p class="subtitle">${s.year} · ${E(s.application)} · ${E(s.domain)}${s.orientation?' · <span class="orientation">'+E(s.orientation)+'</span>':''}</p>
-`;
- if(!c.primary)h+='<p class="note">Other comparison · <a href="'+anchor(s)+'">View primary comparison</a></p>';
- h+=`<div class="tabset">${tabs.map(([id,t])=>`<a href="${url}/${id}" ${id===tab?'aria-current="page"':''}>${t}</a>`).join('')}</div>`;
- if(!c.primary&&tab==='capabilities')h+='<p class="note">Study-wide evidence · the badge above applies to the selected comparison.</p>';
- if(tab==='capabilities')h+=capability(s);
-
- else if(tab==='paper')h+=`<h2>${E(s.title)}</h2><p>${E(s.authors)} · ${E(s.venue)} · ${s.year}</p>${src(s.url,'Original publication')} <button data-cite="${s.id}">Copy citation</button>`+[['Method','method'],['Example','case'],['Efficiency','cost'],['Graph construction','build'],['Limitations','limits']].map(([title,k])=>'<details><summary>'+title+'</summary><p>'+brief(s[k])+'</p></details>').join('')+src(s.url,s.source);
- else{
-  h+=`<section><h2>Task</h2><p>${E(taskText(c))}</p>
-   <p class="findingLine">${headline(c)}</p>
-   <h2>Results</h2>${outcomeTable(c)}</section>`;
-  h+='<div class="attribution"><strong>Evidence and limits</strong><p>'+E(c.reason)+'</p>'+src(c.url,c.grade_source)+'</div>';
-  const cs=comparisons(s).filter(d=>d!==c);
-  if(cs.length)h+='<details class="others"><summary>Other comparisons ('+cs.length+')</summary>'+cs.map(d=>`<a class="compareLink" href="${anchor(s,d)}"><div>${pairName(d)}<small>${E(d.scope)}${d.primary?' · Primary comparison':''}</small></div><div>${d.grade?result(d):E(first(d).metric)+' · '+reading(pair(first(d)))}</div><div>${badge(d)}</div><span aria-hidden="true">›</span></a>`).join('')+'</details>';
-  h+='<details class="mechanism"><summary>Mechanism and evaluation</summary><p>'+E(s.mechanism_note)+' '+src(s.url,s.mechanism_source)+'</p><dl><dt>Review mapping</dt><dd>'+E((s.orientation?'§2.2 '+s.orientation+' · ':'')+s.mechanism_section)+'</dd>'+evaluationMetrics(c)+'</dl></details>';
-  h+=`<details><summary>Setup</summary>${metadata(c,s)}${src(c.url,c.grade_source)}</details>`;
- }
- root.innerHTML=h;
-}
-
-function methods(){
- const rules=[
- ['E4','A controlled comparison also reports checkable uncertainty for the difference or repeats the contrast independently. State what was replicated.'],
- ['E3','Remove or replace the graph, or isolate a component. Check the base model, test cases, input scope, prompts and inference budget. Flag unverified matching.'],
- ['E2','A numerical comparison measures a system, training or module change. Several factors can vary together.'],
- ['E1','A trace, worked query or correction demonstrates graph use. An illustrative example cannot quantify the benefit of graph access.']];
- const findings=[
- ['Geographic grounding','Address hierarchy','addressrag',2],
- ['Hallucination reduction','Full system','gnlm',0],
- ['Geographic reasoning','Route reasoning','geohalubench--cityeval',0],
- ['Explainability & control','Response policy','georisk-rag',1],
- ['Adaptation & efficiency','Slower retrieval','carag--cost',0]];
- root.innerHTML='<h1>Methods &amp; Findings</h1><p class="lead">'+finding+'</p>'+
- '<div class="jump"><a href="#methods/matrix">Capability matrix</a><a href="#methods/mapping">Review mapping</a><a href="#methods/rules">Grading rules</a><a href="#methods/downloads">Downloads</a></div>'+
- '<h2>Findings by capability</h2>'+table(['Capability','Study','Metric','Difference','Scope','Source'],findings.map(([t,note,id,index])=>{
-  const c=comp(id)||comp(study(id).primary),s=study(c.study_id);
-  const r=rows(c)[index];
-  return [E(t),'<a href="'+anchor(s,c)+'">'+reading(s.name)+'</a>',measure(r),'<span class="change '+(r.effect==='Improved'?'gain':'loss')+'">'+reading(num(r,r.delta,true))+'</span>',E(note),ref(r)];
- }))+orderKey+
- '<section id="matrix"><h2>Capability matrix</h2><p class="note">Each cell opens the supporting comparison. Proxy effects apply only to the indicator. Case examples and benchmarks do not establish graph gains.</p>'+capabilityMatrix()+'<p class="note">'+E(sourceNote)+'</p></section>'+
- '<h2>Geographic evaluation</h2><p>Each label describes a measured outcome in the selected comparison. A dash (—) means no separate measure fits these seven categories. The original results remain available. A benchmark alone cannot establish a GeoKG benefit.</p>'+
- table(['Category','What the metric tests','Studies'],D.evaluations.map((label,i)=>[E(label),[
- 'Whether retrieval finds relevant evidence.',
- 'Whether the answer addresses the question or agrees with its sources.',
- 'Whether places, attributes or location-specific facts are correct.',
- 'Whether a direction, hierarchy or other spatial relation is correct.',
- 'Whether a system can infer positions or solve spatial problems.',
- 'Whether a position or fact is correct for the specified time.',
- 'Whether a system explains or predicts how a geographic process unfolds.'
- ][i],String(new Set(C.filter(c=>c.geographic_evaluation.includes(label)).map(c=>c.study_id)).size)]))+
- '<p class="note">Counts include all reviewed comparisons, including benchmarks. A study can appear in more than one category. Zero means no qualifying measure was found.</p>'+
- '<section id="mapping"><h2>Review mapping</h2>'+
- '<p>Sections 2.2, 3 and 4 of the review inform the graph type, retrieval and knowledge alignment labels. These are editorial mappings. The five capabilities organize the evidence without assigning scores or weights.</p>'+
- '<details><summary>GeoKG mechanisms by study</summary>'+table(['Study','§2.2 Graph type','Retrieval or alignment','Graph use','Source'],byEvidence([...pilot],s=>comp(s.primary)).map(s=>[
- '<a href="'+anchor(s)+'">'+reading(s.name)+'</a>',s.orientation?E(s.orientation)+'-oriented':'Benchmark',E(s.mechanism_section),E(s.mechanism_note),src(s.url,s.mechanism_source)
- ]))+'</details></section>'+
- `
- <section id="rules"><h2>Grading rules</h2>`+
- table(['Grade','Type','Design'],rules.map(([g])=>[gradePill(g)+'<span class="rankName">'+tier[g]+'</span>',E(D.grades[g]),{E4:'E3 + uncertainty or replication',E3:'Controlled graph intervention',E2:'Quantitative comparison · multiple changes',E1:'Graph use + worked example'}[g]]))+
- '<div class="miniKey"><span>Benchmark · outside scale</span><span>Pending · unreviewed</span><span>Direction ≠ significance</span></div><details><summary>Full grading notes</summary>'+
- rules.map(([g,t])=>`<article><h3>${g} · ${D.grades[g]}</h3><div>${E(t)}</div></article>`).join('')+
- `<p>One primary comparison per study. Filtering shows the first matching comparison. Studies are ordered by the displayed evidence grade, highest first. Within a grade, newer studies appear first. Ungraded studies keep their catalogue order. The capability matrix uses primary grades. Numeric differences use the two underlying values unless the authors give a more precise change. Results retain the paper’s metric and scale. Only differences between percentages use pp (percentage points). The summary compares the named baseline and tested system. Rankings show the two best values for one metric within the stated evaluation. Secondary comparisons rank the selected pair or model group. Ties share a rank. Examples without scores remain unranked. Evidence strength describes the comparison design. Metric direction and observed effect are separate.</p></details></section>`+downloads();
-}
-let lastList=0;
 function route(){
- const [view,id,slug,tab,idx]=location.hash.slice(1).split('/');
- const s=view==='study'&&study(id);
- const active=['methods','findings'].includes(view)?'methods':'applications';
- document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=(s?s.name+' · ':active==='methods'?'Methods & Findings · ':'')+textId;
- let target;
- if(s){
-  const c=comp(id+'--'+slug)||comp(s.primary);
-  if(tab==='capabilities'&&idx!==undefined){viewStudy=id;chosenAxis=/^[0-4]$/.test(idx)?Number(idx):0;capView='table'}
-  detail(s,c,tab==='criteria'?'capabilities':tab||'result');
-  if(tab==='capabilities'&&idx!==undefined){target=document.getElementById('cap'+idx);if(target)target.classList.add('chosenAxis')}
- }else if(active==='methods'){methods();if(['matrix','downloads','rules','mapping'].includes(id))target=document.getElementById(id)}
- else list();
- if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,!s&&active==='applications'?lastList:0);
- if(!s)lastList=0;
-}
-// Keep the explanation attached to its own table cell, including after filtering.
-function hideReason(){
- const tip=root.querySelector('.evalTip:not([hidden])');
- if(tip)tip.hidden=true;
-}
-function positionReason(tip){
- const r=tip.parentElement.getBoundingClientRect(),width=tip.offsetWidth;
- const left=Math.max(12,Math.min(r.left+(r.width-width)/2,document.documentElement.clientWidth-width-12));
- tip.style.left=(left-r.left)+'px';
- tip.style.setProperty('--pin',(r.left+r.width/2-left)+'px');
- tip.classList.toggle('below',r.top<tip.offsetHeight+15&&innerHeight-r.bottom>r.top);
-}
-function showReason(wrap){
- const tip=wrap.querySelector('.evalTip');
- if(!tip.hidden)return;
- hideReason();
- tip.hidden=false;
- positionReason(tip);
-}
-root.addEventListener('pointerover',e=>{
- const wrap=e.target.closest('.evalHelp');
- if(wrap&&e.pointerType==='mouse')showReason(wrap);
-});
-root.addEventListener('pointerout',e=>{
- const wrap=e.target.closest('.evalHelp');
- if(wrap&&e.pointerType==='mouse'&&!wrap.contains(e.relatedTarget))wrap.querySelector('.evalTip').hidden=true;
-});
-root.addEventListener('focusin',e=>{
- if(e.target.matches('.noCategory:focus-visible'))showReason(e.target.parentElement);
-});
-root.addEventListener('focusout',e=>{
- if(e.target.matches('.noCategory'))e.target.nextElementSibling.hidden=true;
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hideReason()});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.evalHelp'))hideReason()});
-window.addEventListener('resize',()=>{
- const tip=root.querySelector('.evalTip:not([hidden])');
- if(tip)positionReason(tip);
-});
-document.addEventListener('click',async e=>{
- const tr=e.target.closest('tr[data-url]'),a=e.target.closest('a'),b=e.target.closest('button');
- if(e.target.closest('.evalHelp')){
-  if(b){
-   if(!b.nextElementSibling.hidden&&e.pointerType!=='mouse')hideReason();
-   else showReason(b.parentElement);
-  }
+ hideTip();
+ const page=location.hash.slice(1);
+ if(viewer.open)viewer.close();
+ current=R.find(r=>page==='resource-'+r.id);
+ const side=page==='compare'&&selected.size>=2;
+ if(!current&&!side&&page!=='guide'){
+  if(dialog.open){dialog.close();document.body.classList.remove('locked');lastFocus?.focus({preventScroll:true})}
+  if(page==='references')$('refs').open=true;
   return;
  }
- if(b&&(b.dataset.view||b.dataset.axis!==undefined)){
-  const s=study(location.hash.split('/')[1]);
-  if(b.dataset.view)capView=b.dataset.view;
-  else chosenAxis=Number(b.dataset.axis);
-  const selector=b.dataset.view?'[data-view="'+capView+'"]':'[data-axis="'+chosenAxis+'"]';
-  document.getElementById('measured').outerHTML=capability(s);
-  document.querySelector(selector).focus({preventScroll:true});
-  return;
+ if(!dialog.open)lastFocus=document.activeElement;
+ const idx=matches.indexOf(current);
+ $('prev').hidden=$('next').hidden=idx<0||matches.length<2;
+ $('crumb').textContent=current?(idx>=0?'Resource '+(idx+1)+' / '+matches.length:'Resource'):'GeoKG Resource Atlas';
+ dialog.classList.toggle('wide',side);dialog.classList.toggle('profile',Boolean(current));
+ $('content').innerHTML=current?details(current):side?comparison():guide();
+ document.body.classList.add('locked');
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ $('close').focus({preventScroll:true});
+}
+function leave(){
+ history.replaceState(null,'',location.href.split('#')[0]+'#catalogue');route();
+}
+function step(n){
+ const r=matches[(matches.indexOf(current)+n+matches.length)%matches.length];
+ history.replaceState(null,'','#resource-'+r.id);route();
+}
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('close').onclick=leave;
+dialog.oncancel=e=>{e.preventDefault();leave()};
+dialog.onclick=e=>{if(e.target===dialog){const p=dialog.getBoundingClientRect();if(e.clientX<p.left||e.clientX>p.right||e.clientY<p.top||e.clientY>p.bottom)leave()}};
+
+const pane=$('large');
+let factor=1,fitMode=true,drag=null;
+function scaleImage(n,anchor){
+ const img=pane.querySelector('img');
+ if(!img?.naturalWidth)return;
+ const x=anchor?.x??pane.clientWidth/2,y=anchor?.y??pane.clientHeight/2;
+ const ox=(pane.scrollLeft+x-Math.max(0,(pane.clientWidth-img.width)/2))/(img.width||1);
+ const oy=(pane.scrollTop+y-Math.max(0,(pane.clientHeight-img.height)/2))/(img.height||1);
+ const auto=Math.min(pane.clientWidth/img.naturalWidth,pane.clientHeight/img.naturalHeight);
+ fitMode=n==='fit';
+ factor=fitMode?auto:Math.min(Math.max(6,auto*2),Math.max(Math.min(.1,auto),n));
+ img.style.width=Math.max(1,Math.floor(img.naturalWidth*factor))+'px';
+ $('ratio').textContent=Math.round(100*factor)+'%';
+ pane.scrollLeft=fitMode?0:ox*img.width-x;
+ pane.scrollTop=fitMode?0:oy*img.height-y;
+ img.style.cursor=img.width>pane.clientWidth||img.height>pane.clientHeight?'grab':'zoom-in';
+}
+function showPicture(f){
+ const img=document.createElement('img');
+ img.alt=f.title;img.draggable=false;img.translate=false;
+ pane.replaceChildren(img);
+ $('viewerTitle').textContent=current.name+' · '+graphicLabels[f.role];
+ $('saveFig').href=imgSrc(f.file);
+ $('saveFig').download=f.file.split('/').pop();
+ if(!viewer.open)viewer.showModal();
+ img.onload=()=>{if(viewer.open&&pane.contains(img))scaleImage('fit')};
+ img.onerror=()=>{pane.innerHTML='<p class="loadError">Image unavailable. '+link(f.source,'Open source')+'</p>'};
+ img.src=imgSrc(f.file);
+}
+$('dismiss').onclick=()=>viewer.close();
+viewer.onclose=()=>{if(!viewer.open){pane.replaceChildren();drag=null}};
+$('fit').onclick=()=>scaleImage('fit');
+$('pixel').onclick=()=>scaleImage(1);
+$('smaller').onclick=()=>scaleImage(factor/1.4);
+$('bigger').onclick=()=>scaleImage(factor*1.4);
+viewer.onkeydown=e=>{
+ if(['+','=','-','0'].includes(e.key)){
+  e.preventDefault();scaleImage(e.key==='0'?'fit':factor*(e.key==='-'?1/1.4:1.4));
  }
- if(tr&&(!a||a.classList.contains('studyName')))lastList=window.scrollY;
- if(tr&&!a&&!window.getSelection().toString()){location.hash=tr.dataset.url;return}
- if(b&&(b.hasAttribute('data-copy')||b.dataset.cite)){
-  const s=study(b.dataset.cite),text=s?`${s.authors} (${s.year}). ${s.title}. ${s.venue}. ${s.url}`:location.protocol==='file:'?study(location.hash.split('/')[1]).url:location.href;
-  const label=b.textContent;
-  try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{window.prompt('Copy this value',text)}
-  setTimeout(()=>{b.textContent=label},1600);
+};
+pane.onwheel=e=>{
+ if(e.ctrlKey)return;
+ e.preventDefault();const b=pane.getBoundingClientRect();
+ scaleImage(factor*(e.deltaY<0?1.16:1/1.16),{x:e.clientX-b.left,y:e.clientY-b.top});
+};
+pane.onpointerdown=e=>{
+ if(e.pointerType==='touch'||e.button!==0||e.target.tagName!=='IMG')return;
+ drag={x:e.clientX,y:e.clientY,sx:pane.scrollLeft,sy:pane.scrollTop};
+ pane.setPointerCapture(e.pointerId);
+};
+pane.onpointermove=e=>{
+ if(!drag)return;
+ pane.scrollLeft=drag.sx+drag.x-e.clientX;pane.scrollTop=drag.sy+drag.y-e.clientY;
+};
+pane.onpointerup=e=>{
+ if(!drag)return;
+ if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<4){
+  const b=pane.getBoundingClientRect();
+  scaleImage(fitMode?Math.max(1,2*factor):'fit',{x:e.clientX-b.left,y:e.clientY-b.top});
+ }
+ drag=null;
+};
+pane.onpointercancel=()=>drag=null;
+window.addEventListener('resize',()=>{if(viewer.open&&fitMode)scaleImage('fit')});
+document.addEventListener('error',e=>{
+ const img=e.target;
+ if(img.tagName!=='IMG'||!img.closest('.visual'))return;
+ const box=img.closest('figure');
+ if(!box||!$('content').contains(box))return;
+ const f=current?.figures[Number(box.dataset.art)];
+ if(!f)return;
+ if(!img.dataset.retry&&window.IMAGES?.[f.file]?.startsWith('data:image/')){
+  img.dataset.retry='1';
+  const [meta,encoded]=window.IMAGES[f.file].split(',');
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:meta.slice(5,-7)}));
+  window.IMAGES[f.file]=url;img.src=url;return;
+ }
+ if(img.dataset.retry!=='2'&&window.IMAGES&&!window.FILES){
+  img.dataset.retry='2';img.src=f.file;return;
+ }
+ const alt=current.figures.findIndex((v,i)=>i!==Number(box.dataset.art)&&!$('content').querySelector('[data-art="'+i+'"] .loadError'));
+ box.querySelector('.zoom').outerHTML='<p class="loadError">Image unavailable. '+link(f.source,'See original source')+'</p>';
+ if(!box.hidden&&alt>=0)$('content').querySelector('[data-graphic="'+alt+'"]')?.click();
+},true);
+$('guide').onclick=()=>location.hash='#guide';
+$('compare').onclick=()=>location.hash='#compare';
+$('unselect').onclick=()=>{selected.clear();selection()};
+$('filterBtn').onclick=()=>{
+ $('filters').hidden=!$('filters').hidden;
+ $('filterBtn').setAttribute('aria-expanded',String(!$('filters').hidden));
+};
+$('types').onclick=e=>{const btn=e.target.closest('[data-type]');if(btn){active=btn.dataset.type;render()}};
+$('query').oninput=render;
+$('filters').onchange=e=>{
+ const f=e.target, values=filters[f.name]??=new Set();
+ if(f.checked)values.add(f.value);else values.delete(f.value);
+ render();
+};
+$('results').onchange=e=>{
+ const el=e.target,k=el.dataset.pick;if(!k)return;
+ if(el.checked&&selected.size<4)selected.add(k);else selected.delete(k);
+ selection();
+};
+$('reset').onclick=()=>{
+ active='All';$('query').value='';
+ for(const v of Object.values(filters))v.clear();
+ document.querySelectorAll('#filters input').forEach(x=>x.checked=false);render();
+};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-tip]');
+ if(el){tip(el);return}hideTip();
+ const row=e.target.closest('[data-id]');
+ if(row&&!e.target.closest('a,button,input')&&!window.getSelection().toString())location.hash='#resource-'+row.dataset.id;
+ const tab=e.target.closest('[data-graphic]');
+ if(tab){
+  const panel=tab.closest('.visual');
+  panel.querySelector('h3').textContent=graphicHeading(current.figures[tab.dataset.graphic]);
+  panel.querySelectorAll('[data-graphic]').forEach(x=>x.setAttribute('aria-pressed',String(x===tab)));
+  panel.querySelectorAll('[data-art]').forEach(x=>x.hidden=x.dataset.art!==tab.dataset.graphic);
+ }
+ const zoom=e.target.closest('[data-zoom]');
+ if(zoom&&current){
+  const f=current.figures[zoom.dataset.zoom];
+  showPicture(f);
  }
 });
-window.onhashchange=route;route();
+for(const event of ['mouseover','focusin'])document.addEventListener(event,e=>{const v=e.target.closest('[data-tip]');if(v)tip(v)});
+for(const event of ['mouseout','focusout'])document.addEventListener(event,e=>{if(e.target.closest('[data-tip]'))hideTip()});
+document.addEventListener('scroll',hideTip,true);
+window.addEventListener('resize',hideTip);
+window.addEventListener('hashchange',route);
+setup();render();route();
