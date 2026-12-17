@@ -1,6 +1,9 @@
 ﻿resource,id,field,metric,qualifier,value,basis,scope,locator,source
 WorldKG,worldkg,Entities,Entities,,113444975,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
 WorldKG,worldkg,Triples,RDF triples,,828550751,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
+GeoNames,geonames-linked-data,Triples,Triples,≈,182000000,Graph snapshot,GeoNames RDF · 2024 estimate,Open Geospatial Engine · Table 2,https://www.mdpi.com/2220-9964/13/5/143
+StraKG,strakg,Triples,Triples,,4944,Instance file,instance.ttl · distinct RDF statements,Turtle file count,https://github.com/IGCCP/StraKG/blob/main/instance.ttl
+StraKG,strakg,Entities,Distinct subjects,,1641,Instance file,instance.ttl · distinct subject IRIs,Turtle file count,https://github.com/IGCCP/StraKG/blob/main/instance.ttl
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Triples,Graph triples,,1114345,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Entity Types,Entity types,,23,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Relation Types,Relation types,,37,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
@@ -12,13 +15,40 @@ UUKG,uukg,Entity Types,Entity types,,8,Shared schema,UrbanKG schema,§2.2 · Tab
 UUKG,uukg,Relation Types,Relation types,,13,Shared schema,UrbanKG schema,§2.2 · Tables 2–3,https://arxiv.org/abs/2306.11443
 KnowWhereGraph,knowwheregraph,Triples,RDF triples,>,28000000000,Graph snapshot,Ontology paper snapshot,Abstract,https://doi.org/10.1016/j.websem.2024.100842
 Geographic Evolutionary KG,geographic-evolutionary-knowledge-graph,Entities,Entities,>,140000,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
-DDE Geoscience KG,dde-geoscience-knowledge-graph,Triples,RDF triples,,150000000,Component,"Geoscience Academic KG, 2025",§4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+Geographic Evolutionary KG,geographic-evolutionary-knowledge-graph,Relation Types,Relation Types,,6,Shared schema,Process model · six defined relations,PDF 5 · model definition,https://doi.org/10.1080/13658816.2021.1962527
+DDE Geoscience KG,dde-geoscience-knowledge-graph,Triples,RDF triples,,150000000,Component,GAKG literature component · 2025,PDF 16 · §4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience KG,dde-geoscience-knowledge-graph,Entities,Entities,>,2000000,Component,GAKG literature component · 2025,PDF 16 · §4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
+DDE Geoscience KG,dde-geoscience-knowledge-graph,Nodes,Nodes,≈,62000,Component,Discipline ontologies · concepts and properties,PDF 16 · GPKGs,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
 Km4City / Snap4City,km4city-snap4city,Triples,RDF triples,>,81000000,Graph snapshot,"Initial repository, 2015",Repository size,https://arxiv.org/abs/1508.01086
+LinkedGeoData,linkedgeodata,Triples,Triples,≈,20000000000,Graph snapshot,"Project estimate · also cited in 2024, Table 2",LinkedGeoData overview,https://linkedgeodata.org/
 LinkedGeoData,linkedgeodata,Triples,Node triples,≈,65000000,Component,Node triples · 2011,§8,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf
 LinkedGeoData,linkedgeodata,Triples,Way triples,≈,66000000,Component,Way triples · 2011,§8,https://www.semantic-web-journal.net/sites/default/files/swj173_0.pdf
-Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,21374,Study sample,"Tianjin Port AIS, 2022-01 to 2022-05","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
-Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,12885,Study sample,"Shanghai Port and surrounding berth areas, 2021","§3.2, Dataset",https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
+Wikidata · Geography,wikidata-geographic-knowledge,Entities,Geographic entities,,8621058,Geographic subset,Geographic entities · 2021 comparison,WorldKG v1 · Table 5,https://arxiv.org/pdf/2109.10036v1#page=7
+DBpedia · Geography,dbpedia-geographic-knowledge,Entities,Geographic entities,,1224403,Geographic subset,Geographic entities · 2021 comparison,WorldKG v1 · Table 5,https://arxiv.org/pdf/2109.10036v1#page=7
+Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,21374,Study sample,"Tianjin Port AIS, 2022-01 to 2022-05",PDF 9 · §3.2,https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
+Maritime element KG,maritime-element-knowledge-graph,Triples,Constructed triplets,,12885,Study sample,"Shanghai Port and surrounding berth areas, 2021",PDF 9 · §3.2,https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2024.1390931/full
 Ship collision KG,ship-collision-accident-knowledge-graph,Nodes,Nodes,,910,Graph snapshot,Published study graph,Abstract,https://doi.org/10.1016/j.ocecoaman.2023.106660
+SceneKG,scenekg,Relation Types,Relation groups,,3,Shared schema,"Functional groups · hierarchy, interrelationships and evolution",PDF 7 · §3.2,https://doi.org/10.1111/tgis.13270
+Disaster chain OELG,disaster-chain-observation-event-logic-graph,Entity Types,Entity Types,,5,Shared schema,Experiment 1 · node categories in the legends,Figs. 8–9,https://doi.org/10.1016/j.jag.2024.104220
+Disaster chain OELG,disaster-chain-observation-event-logic-graph,Relation Types,Relation Types,,3,Shared schema,"Experiment 1 · cause, trigger and participation",Figs. 8–9,https://doi.org/10.1016/j.jag.2024.104220
+Disaster chain OELG,disaster-chain-observation-event-logic-graph,Nodes,Nodes by legend sum,,277,Calculated snapshot,Fangshan · 2023-07-30 00:00 · 30 + 125 + 65 + 27 + 30,Fig. 8 · sum of five legend counts,https://doi.org/10.1016/j.jag.2024.104220
+Disaster chain OELG,disaster-chain-observation-event-logic-graph,Nodes,Nodes by legend sum,,318,Calculated snapshot,Fangshan · 2023-07-30 02:00 · 34 + 137 + 78 + 35 + 34,Fig. 9b · sum of five legend counts,https://doi.org/10.1016/j.jag.2024.104220
+Disaster chain OELG,disaster-chain-observation-event-logic-graph,Nodes,Nodes by legend sum,,377,Calculated snapshot,Fangshan · 2023-07-30 05:00 · 37 + 152 + 107 + 44 + 37,Fig. 9d · sum of five legend counts,https://doi.org/10.1016/j.jag.2024.104220
+GLEAN,glean-dynamic-event-knowledge-graphs,Entities,Entities,,6298,Study sample,ICEWS · India,"PDF 6 · Table 2, |E|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Relation Types,Event relation types,,234,Study sample,ICEWS · India · event types,"PDF 6 · Table 2, |R|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Entities,Entities,,7798,Study sample,ICEWS · Russia,"PDF 6 · Table 2, |E|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Relation Types,Event relation types,,237,Study sample,ICEWS · Russia · event types,"PDF 6 · Table 2, |R|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Entities,Entities,,3896,Study sample,ICEWS · Nigeria,"PDF 6 · Table 2, |E|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Relation Types,Event relation types,,221,Study sample,ICEWS · Nigeria · event types,"PDF 6 · Table 2, |R|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Entities,Entities,,3756,Study sample,ICEWS · Afghanistan,"PDF 6 · Table 2, |E|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Relation Types,Event relation types,,218,Study sample,ICEWS · Afghanistan · event types,"PDF 6 · Table 2, |R|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Entities,Entities,,7347,Study sample,ICEWS · Iran,"PDF 6 · Table 2, |E|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+GLEAN,glean-dynamic-event-knowledge-graphs,Relation Types,Event relation types,,229,Study sample,ICEWS · Iran · event types,"PDF 6 · Table 2, |R|",https://yue-ning.github.io/docs/KDD20-glean.pdf
+Formal GeoKG model,formal-geographic-knowledge-graph-model,Relation Types,Relation Types,,3,Shared schema,"Model · location, time and attribute",PDF 12–13 · (6) Relation,https://doi.org/10.3390/ijgi8040184
+EventKG,eventkg,Triples,Triples,,200000000,Graph snapshot,LOD Cloud listing · release unspecified,LOD Cloud · Data Facts,https://www.lod-cloud.net/dataset/eventkg/
 GeoLink,geolink,Triples,RDF triples,≈,48000000,Graph snapshot,2017 snapshot described in the article,Article text,https://doi.org/10.1080/20964471.2018.1469291
 GDKG,geospatial-data-retrieval-knowledge-graph,Nodes,Nodes,,14830,Graph snapshot,"GDKG, published experiment",GDKG construction,https://doi.org/10.1080/17538947.2025.2510566
+Pleiades,pleiades,Triples,Triples,,2600000,Graph snapshot,LOD Cloud listing · release unspecified,LOD Cloud · Data Facts,https://www.lod-cloud.net/dataset/pleiades/
+IGN GEOFLA,ign-geofla,Entity Types,Local OWL classes,,7,Shared schema,GEOFLA namespace · excludes one imported topo class,2014 · Classes,https://data.ign.fr/def/geofla/20140822.en.htm
+IGN GEOFLA,ign-geofla,Relation Types,Local object properties,,7,Shared schema,GEOFLA namespace · object properties only,2014 · Object Properties,https://data.ign.fr/def/geofla/20140822.en.htm
 Flood assessment agent graph,world-avatar-flood-assessment,Triples,RDF triples,≈,10500000,Graph snapshot,"Flood-assessment demonstration, 2024",Combined instantiated dataset,https://doi.org/10.1017/dce.2024.11
