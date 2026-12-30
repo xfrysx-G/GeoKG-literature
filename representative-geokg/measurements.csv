@@ -1,19 +1,62 @@
 ﻿resource,id,field,metric,qualifier,value,basis,scope,locator,source
-WorldKG,worldkg,Entities,Entities,,113444975,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
-WorldKG,worldkg,Triples,RDF triples,,828550751,Graph snapshot,"V1.0, June 2021",Table 3,https://arxiv.org/pdf/2109.10036#page=6
-GeoNames,geonames-linked-data,Triples,Triples,≈,182000000,Graph snapshot,GeoNames RDF · 2024 estimate,Open Geospatial Engine · Table 2,https://www.mdpi.com/2220-9964/13/5/143
+WorldKG,worldkg,Triples,RDF triples,,828550751,Graph,v1.0,"Dsouza et al. (2021), Table 3",https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,worldkg,Entities,Entities,,113444975,Graph,v1.0,Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,worldkg,Classes,Classes,,33,Schema,Top-level,Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,worldkg,Classes,Classes,,1143,Schema,Subclasses,Table 3,https://arxiv.org/pdf/2109.10036#page=6
+WorldKG,worldkg,Unique properties,Unique properties,,1820,Schema,Ontology,Table 3,https://arxiv.org/pdf/2109.10036#page=6
+GeoNames RDF,geonames-linked-data,Triples,RDF triples,≈,182000000,Graph,2020-02-14,"GeoNames documentation, RDF dump",https://www.geonames.org/ontology/documentation.html
+GeoNames RDF,geonames-linked-data,Features,Features,,11985741,Graph,2020-02-14,RDF dump,https://www.geonames.org/ontology/documentation.html
+GeoNames RDF,geonames-linked-data,Feature classes,Feature classes,,9,Schema,Gazetteer taxonomy,About GeoNames,https://www.geonames.org/ontology/documentation.html
+ToposKG,toposkg,Entities,Entities,,45036295,Subset,OSM POIs,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,43029412,Subset,OSM water bodies,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,21239112,Subset,OSM forests,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,1583535,Subset,OSM administrative units,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,48316,Subset,GAUL administrative units,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,5629,Subset,GMBA mountains,README table,https://zenodo.org/records/20071499
+ToposKG,toposkg,Entities,Entities,,101,Subset,Marine Regions seas,README table,https://zenodo.org/records/20071499
+UUKG,uukg,Triples,Triples,,930240,Partition,New York City,"Ning et al. (2023), Table 3",https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+UUKG,uukg,Triples,Triples,,564400,Partition,Chicago,"Ning et al. (2023), Table 3",https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+UUKG,uukg,Entity Types,Entity types,,8,Schema,Shared,§2.2.1,https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+UUKG,uukg,Relation Types,Relation types,,13,Schema,Shared,"§2.2.2, Table 2",https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+UUKG,uukg,Entities,Entities,,236287,Partition,New York City,Table 3,https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+UUKG,uukg,Entities,Entities,,140602,Partition,Chicago,Table 3,https://proceedings.neurips.cc/paper_files/paper/2023/file/c4a30a4dd840cfeff30ba4d2661ff097-Paper-Datasets_and_Benchmarks.pdf#page=5
+KnowWhereGraph,knowwheregraph,Triples,RDF triples,>,28000000000,Graph,Varies by layer,"Shimizu et al. (2025), Introduction",https://www.sciencedirect.com/science/article/pii/S1570826824000283
+KnowWhereGraph,knowwheregraph,Classes,Classes,,150,Schema,Ontology paper (2025),§4.4,https://www.sciencedirect.com/science/article/pii/S1570826824000283
+KnowWhereGraph,knowwheregraph,Object properties,Object properties,,70,Schema,Ontology paper (2025),§4.4,https://www.sciencedirect.com/science/article/pii/S1570826824000283
+KnowWhereGraph,knowwheregraph,Data properties,Data properties,,75,Schema,Ontology paper (2025),§4.4,https://www.sciencedirect.com/science/article/pii/S1570826824000283
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,239000,Subset,schema:Event,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,118000,Subset,odta:PointOfInterest,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,70000,Subset,schema:LocalBusiness,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,25000,Subset,schema:LodgingBusiness,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,23000,Subset,odta:Trail,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+German Tourism Knowledge Graph,german-tourism-knowledge-graph,Entities,Entities,≈,20000,Subset,schema:FoodEstablishment,§2.1,https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770305.pdf#page=2
+China administrative division evolution KG,china-administrative-division-evolution-kg,Triples,Triples,,406744,Graph,China,"Wang et al. (2026), §4.3",https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Nodes,Nodes,,26269,Graph,China 1949–2023,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Admin. levels,Admin. levels,,3,Schema,Administrative hierarchy,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Events,Events,,33507,Graph,Administrative changes,Table 3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Triples,Triples,,57402,Subset,Node–node,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Nodes,Nodes,,222,Subset,Province,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Nodes,Nodes,,3678,Subset,City,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Nodes,Nodes,,22369,Subset,County,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Triples,Triples,,216771,Subset,Node–attribute,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+China administrative division evolution KG,china-administrative-division-evolution-kg,Triples,Triples,,132571,Subset,Relation–attribute,§4.3,https://www.dqxxkx.cn/CN/abstract/article/1560-8999/74810
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,2714516,Derived,Sum of 9 node rows,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Entity Types,Entity types,,9,Schema,Conceptual model,"§2.2.3, Fig. 2",https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Edges,Edges,,2218088,Subset,NEXT,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,2457965,Subset,BehaviorEvent,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,16400,Subset,Ship,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,239877,Subset,Voyage,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,245,Subset,Scene,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,4,Subset,SpeedState,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,4,Subset,TurningState,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,3,Subset,AccelerationState,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,13,Subset,ShipTypeClass,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
+Xiamen vessel behavior graph,xiamen-vessel-behavior-graph,Nodes,Nodes,,5,Subset,SizeClass,Table 3,https://www.mdpi.com/2077-1312/14/18/1688
 StraKG,strakg,Triples,Triples,,4944,Instance file,instance.ttl · distinct RDF statements,Turtle file count,https://github.com/IGCCP/StraKG/blob/main/instance.ttl
 StraKG,strakg,Entities,Distinct subjects,,1641,Instance file,instance.ttl · distinct subject IRIs,Turtle file count,https://github.com/IGCCP/StraKG/blob/main/instance.ttl
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Triples,Graph triples,,1114345,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Entity Types,Entity types,,23,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
 Tourism-KG,tourism-kg-for-interpretable-recommendation,Relation Types,Relation types,,37,Graph snapshot,"Tourism-KG, 2023",Table 6,https://doi.org/10.1016/j.ipm.2023.103369
-UUKG,uukg,Nodes,Nodes,,236287,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
-UUKG,uukg,Triples,Graph triples,,930240,Graph snapshot,"NYC UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
-UUKG,uukg,Nodes,Nodes,,140602,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
-UUKG,uukg,Triples,Graph triples,,564400,Graph snapshot,"Chicago UrbanKG, 2023",Table 3,https://arxiv.org/abs/2306.11443
-UUKG,uukg,Entity Types,Entity types,,8,Shared schema,UrbanKG schema,§2.2 · Tables 2–3,https://arxiv.org/abs/2306.11443
-UUKG,uukg,Relation Types,Relation types,,13,Shared schema,UrbanKG schema,§2.2 · Tables 2–3,https://arxiv.org/abs/2306.11443
-KnowWhereGraph,knowwheregraph,Triples,RDF triples,>,28000000000,Graph snapshot,Ontology paper snapshot,Abstract,https://doi.org/10.1016/j.websem.2024.100842
 Geographic Evolutionary KG,geographic-evolutionary-knowledge-graph,Entities,Entities,>,140000,Graph snapshot,Published evolutionary database,Reported graph scale,https://doi.org/10.1080/13658816.2021.1962527
 Geographic Evolutionary KG,geographic-evolutionary-knowledge-graph,Relation Types,Relation Types,,6,Shared schema,Process model · six defined relations,PDF 5 · model definition,https://doi.org/10.1080/13658816.2021.1962527
 DDE Geoscience KG,dde-geoscience-knowledge-graph,Triples,RDF triples,,150000000,Component,GAKG literature component · 2025,PDF 16 · §4.2,https://www.geogsci.com/EN/abstract/article/1009-637X/73547
@@ -52,3 +95,16 @@ Pleiades,pleiades,Triples,Triples,,2600000,Graph snapshot,LOD Cloud listing · r
 IGN GEOFLA,ign-geofla,Entity Types,Local OWL classes,,7,Shared schema,GEOFLA namespace · excludes one imported topo class,2014 · Classes,https://data.ign.fr/def/geofla/20140822.en.htm
 IGN GEOFLA,ign-geofla,Relation Types,Local object properties,,7,Shared schema,GEOFLA namespace · object properties only,2014 · Object Properties,https://data.ign.fr/def/geofla/20140822.en.htm
 Flood assessment agent graph,world-avatar-flood-assessment,Triples,RDF triples,≈,10500000,Graph snapshot,"Flood-assessment demonstration, 2024",Combined instantiated dataset,https://doi.org/10.1017/dce.2024.11
+DisasterLex expert graph,disasterlex-expert-graph,Nodes,Concept nodes,,107,Graph,DisasterLex expert graph,§2 · Expert graph,https://aclanthology.org/2026.findings-emnlp.1961/
+DisasterLex expert graph,disasterlex-expert-graph,Edges,Edges,,117,Graph,DisasterLex expert graph,§2 · Expert graph,https://aclanthology.org/2026.findings-emnlp.1961/
+DisasterLex expert graph,disasterlex-expert-graph,Concept-to-schema links,Concept-to-schema links,,56,Bridge,DisasterLex expert graph,§2 · Expert graph,https://aclanthology.org/2026.findings-emnlp.1961/
+GNLM road address graph,gnlm-road-address-graph,Nodes,Nodes,,58882,Graph,GNLM road address graph,Abstract and Table 2,https://doi.org/10.1109/ACCESS.2026.3695549
+GNLM road address graph,gnlm-road-address-graph,Edges,Edges,,80088,Graph,GNLM road address graph,Abstract and Table 2,https://doi.org/10.1109/ACCESS.2026.3695549
+Parametric 3D scene graph,parametric-3d-scene-graph,Entities,Entities,,687,Initial schema,Parametric 3D scene graph,§3.1.1–3.1.2,https://doi.org/10.1016/j.envsoft.2025.106399
+Parametric 3D scene graph,parametric-3d-scene-graph,Relationships,Relationships,,769,Initial schema,Parametric 3D scene graph,§3.1.1–3.1.2,https://doi.org/10.1016/j.envsoft.2025.106399
+IGDD-G&A discovery graph,igdd-g-a-discovery-graph,Entities,Entities,,2796946,Graph,IGDD-G&A discovery graph,PDF 12–13,https://doi.org/10.1080/13658816.2026.2724505
+IGDD-G&A discovery graph,igdd-g-a-discovery-graph,Relationships,Relationships,,12229077,Graph,IGDD-G&A discovery graph,PDF 12–13,https://doi.org/10.1080/13658816.2026.2724505
+OKG,okg,Triples,Triples,,4602,Graph,OKG,§III,https://doi.org/10.1109/TKDE.2026.3674110
+Chemical leakage emergency KG,chemical-leakage-emergency-kg,Triples,Triples,,2264,Graph,Chemical leakage emergency KG,Emergency KG construction,https://doi.org/10.1016/j.ijdrr.2024.104804
+Earthquake emergency KG,earthquake-emergency-kg,Nodes,Nodes,>,268000,Graph,Earthquake emergency KG,Abstract and Fig. 10,https://doi.org/10.1080/10095020.2025.2514813
+Earthquake emergency KG,earthquake-emergency-kg,Relationships,Relationships,>,833000,Graph,Earthquake emergency KG,Abstract and Fig. 10,https://doi.org/10.1080/10095020.2025.2514813

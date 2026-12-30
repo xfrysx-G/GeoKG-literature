@@ -286,3 +286,10 @@ h2{font-weight:650}
 @media(max-width:720px){.atlasGrid{grid-template-columns:minmax(0,1fr)}.heroText{max-width:none;padding:26px 0}.terrain{opacity:.34;width:75%}.heroText h1{font-size:clamp(26px,7.5vw,38px)}.atlasCard{padding:18px 18px 0}.emblem{width:42px;height:42px;padding:8px}.cardLabel{margin-top:16px}nav{gap:10px}}
 @media(max-width:420px){.brand{font-size:17px}.brand svg{width:23px}nav{font-size:12px;gap:8px}#types button{padding:0 3px}.cardHead{gap:9px}}
 @media(max-width:360px){.brand svg{display:none}nav .export{padding:3px}.atlasCard{padding-inline:14px}}
+#types button[aria-pressed=true],#types button[aria-pressed=true] small{background:#133d68;color:#fff;font-weight:700}
+.wide{overflow-x:auto}.wide table{width:100%;border-collapse:collapse;line-height:1.44;font-size:14px}
+.wide th,.wide td{text-align:left;border-bottom:1px solid #dbe4ed;padding:15px 10px;vertical-align:top;overflow-wrap:anywhere}
+.wide thead th,.wide tfoot th,.wide tfoot td{background:#e9f1fb;color:#14385b;font-weight:700}
+.listing{min-width:1030px;table-layout:fixed}.listing th:first-child{width:16%}.listing th:nth-child(2){width:10%}.listing th:nth-child(4){width:23%}.listing th:nth-child(6){width:11%}
+.listing small,.measure+small,.repr small,dd small{display:block;margin-top:6px;color:#52647b;font-size:13px}.listing tbody tr{cursor:pointer}.listing tr:hover,.listing .chosen{background:#f2f7ff}
+.cross{margin:12px 0 18px}.cross summary{color:#174c84;font-weight:650;cursor:pointer}.cross table{max-width:800px;min-width:480px;margin-top:10px}.cross td,.cross th{padding:6px 10px}.cross td,.cross th:not(:first-child){text-align:right}.measure{padding:5px 0}

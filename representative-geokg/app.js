@@ -6,12 +6,12 @@ const link=(url,t)=>`<a target="_blank" rel="noopener noreferrer" href="${E(url)
 const dash=t=>`<button class="dash" data-tip="${E(t)}" aria-label="${E(t)}">—</button>`;
 const pills=v=>`<div class="pills">${v.map(t=>`<span>${E(t)}</span>`).join('')}</div>`;
 const type=t=>`<span class="type ${t}">${t}</span>`;
-const labels=['Resource','GeoKG Type','Domain','Core Entities','Graph Size','Access'];
+const labels=['Resource','GeoKG Type','Primary Domain','Knowledge Content','Coverage','Graph Size','Access Evidence'];
 const distinct=a=>[...new Set(a)];
 const groups=[
- ['domain','Domain',Object.keys(domains)],['access','Access',['Download','API','Query','Code','Paper']],
+ ['domain','Primary Domain',Object.keys(domains)],['accessEvidence','Access Evidence',["Graph files listed","Data record","Service documented","Study description"]],
  ['spatial','Spatial Representation',spatial],['temporal','Temporal Representation',temporal],
- ['extent','Spatial Extent',extent],['kind','Resource Type',distinct(R.map(r=>r.kind))],
+
  ['size','Graph Size · all scopes',['Entities / Nodes','Triples','Entity Types','Relation Types']]
 ];
 const selected=new Set(), filters={};
@@ -19,41 +19,12 @@ let active='All', matches=R, current=null, lastFocus=null;
 const dialog=$('dialog'), viewer=$('viewer');
 const imgSrc=file=>window.IMAGES?.[file]||file;
 const exact=v=>v.toLocaleString('en-US');
-function compact(n){
- const power=n>=1e9?1e9:n>=1e6?1e6:n>=1e3?1e3:1;
- const v=n/power;
- return (power===1?exact(n):Number(v.toFixed(v<10?2:1))+({1000:'K',1000000:'M',1000000000:'B'}[power]));
-}
-function scale(r){
- const total=r.size.filter(m=>['Nodes','Entities','Triples'].includes(m.field));
- const scoped=!total.length&&r.scopedCounts.length>0;
- const schemaOnly=!total.length&&!scoped&&r.size.length>0;
- const items=total.length?total:scoped?r.scopedCounts:r.size;
- if(!items.length)return dash(r.sizeNote);
- const title=r.sizeLabel||(schemaOnly?'Schema only':'');
- const tag=title?'<span class="scopeTag '+(scoped||schemaOnly?'part':'')+'">'+E(title)+'</span>':'';
- const display=(txt,note)=>'<span class="amount" data-tip="'+E(note)+'" tabindex="0">'+txt+'</span>';
- if(r.id==='glean-dynamic-event-knowledge-graphs'||r.id==='disaster-chain-observation-event-logic-graph'){
-  const k=r.id.startsWith('glean')?'Entities':'Nodes';
-  const values=items.filter(m=>m.field===k).map(m=>m.value);
-  return tag+display('<b translate="no">'+exact(Math.min(...values))+'–'+exact(Math.max(...values))+'</b> '+k.toLowerCase()+(k==='Entities'?' / country':' / snapshot'),r.sizeNote);
- }
- return tag+items.filter(m=>r.id!=='uukg'||m.field==='Triples').filter(m=>!r.id.startsWith('dde-')||m.field==='Triples').map(m=>{
-  const region=r.id==='uukg'||r.id.startsWith('maritime-element')?' · '+m.scope.split(' ')[0]:'';
-  const label=m.metric==='Relation groups'?'relation groups':m.metric==='Distinct subjects'?'subjects':m.field.toLowerCase();
-  const value=m.value<100000?exact(m.value):compact(m.value);
-  return display('<b translate="no">'+E((m.qualifier||'')+value)+'</b> '+label+E(region),(m.qualifier||'')+exact(m.value)+' '+m.metric+' · '+m.scope+' · '+m.locator);
- }).join('');
-}
-function access(r){
- return r.access.map(k=>link(r.links.find(v=>v.mode===k).url,k)).join(' ');
-}
 function fields(r,k){
  if(k==='extent')return [r.coverage.extent];
  if(k==='size')return r.size.concat(r.scopedCounts).map(m=>['Nodes','Entities'].includes(m.field)?'Entities / Nodes':m.field);
  return [].concat(r[k]);
 }
-function setup(){
+function setup(){ $("matrix").innerHTML=matrix();
  document.querySelectorAll('[download]').forEach(a=>{if(window.FILES)a.href=window.FILES[a.download]});
  $('stats').textContent=R.length+' resources  ·  '+Object.keys(domains).length+' domains';
  $('types').innerHTML=['All','Fact','Scene','Process'].map(k=>`<button data-type="${k}" aria-pressed="${k===active}">${k} <small>${k==='All'?R.length:R.filter(r=>r.type===k).length}</small></button>`).join('');
@@ -68,7 +39,7 @@ function filterRows(q){
   for(const [k,values] of Object.entries(filters)){
    if(values.size&&!fields(r,k).some(t=>values.has(t)))return false;
   }
-  const s=[r.name,r.full,r.id,r.type,r.kind,r.summary,r.team,...r.domain,...r.domain.map(d=>domains[d]),...r.entities,...r.relations.flat(),...r.spatial,...r.temporal,r.coverage.extent,...r.coverage.area,...r.coverage.time.map(dateSpan),...r.access,r.license].join(' ').toLowerCase();
+  const s=[r.name,r.full,r.id,r.type,r.accessEvidence,r.region,...r.predicates,...r.examples,r.summary,r.team,...r.domain,...r.domain.map(d=>domains[d]),...r.entities,...r.relations.flat(),...r.spatial,...r.temporal,r.coverage.extent,...r.coverage.area,...r.coverage.time.map(dateSpan),...r.access,r.license].join(' ').toLowerCase();
   return tokens.every(t=>s.includes(t));
  });
 }
@@ -76,34 +47,19 @@ function selection(){
  $('compare').disabled=selected.size<2;
  $('compare').textContent='Compare'+(selected.size?' ('+selected.size+')':'');
  $('unselect').hidden=!selected.size;
- $('hint').textContent=selected.size?selected.size+' / 4 selected':'Select 2–4 cards to compare';
+ $('hint').textContent=selected.size?selected.size+' / 4 selected':'Select 2–4 resources to compare';
  document.querySelectorAll('[data-pick]').forEach(el=>{
   el.checked=selected.has(el.dataset.pick);
   el.disabled=!el.checked&&selected.size>=4;
   el.closest('[data-id]').classList.toggle('chosen',el.checked);
  });
 }
-const domainArt={
- 'General Geography':['#205fbb','#e5efff','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0"/>'],
- Geoscience:['#ad5726','#fff0de','<path d="M1 19 9 4l5 9 3-5 6 11ZM6 10l3 1 2-2M12 19l2-6"/>'],
- Tourism:['#a34172','#fbe6f1','<path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'],
- Urban:['#6846bb','#efeaff','<path d="M2 21h20M4 21V5l10-3v19m0-13h6v13M8 9h2m-2 4h2m-2 4h2m7-5v1m0 3v1"/>'],
- Environment:['#127765','#dbf5ec','<path d="M3 22 16 9M6 19C-1 4 16 7 21 2c0 13-4 21-15 17Z"/>'],
- Hydrology:['#08759e','#dcf4ff','<path d="M12 2s-7 9-7 13a7 7 0 0 0 14 0c0-4-7-13-7-13ZM8 15q0 3 3 3"/>'],
- Disaster:['#bb4135','#ffebe7','<path d="M2 20 12 3l10 17ZM12 10v4m0 3v.1"/>'],
- Geopolitics:['#5142ab','#ebe9ff','<path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/>'],
- Maritime:['#146993','#e0f3fe','<path d="M12 8v13M3 13q1 8 9 8t9-8M1 15l2-2 2 2m14 0 2-2 2 2M7 10h10"/><circle cx="12" cy="5" r="3"/>']
-};
-function card(r){
- const [color,tint,art]=domainArt[r.domain[0]]||domainArt.Environment;
- const anchor='#resource-'+r.id;
- return '<article class="atlasCard" data-id="'+E(r.id)+'">'+
- '<div class="cardHead"><svg class="emblem" aria-hidden="true" viewBox="0 0 24 24" style="color:'+color+';background:'+tint+'" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+art+'</svg>'+
- '<div class="cardIdentity"><h3><a href="'+anchor+'" translate="no" title="'+E(r.full)+'">'+E(r.name)+'</a></h3><div class="cardMeta">'+type(r.type)+'<span>'+r.domain.map(E).join(' · ')+'</span></div></div>'+
- '<input type="checkbox" title="Compare '+E(r.name)+'" aria-label="Compare '+E(r.name)+'" data-pick="'+r.id+'"></div>'+
- '<div class="cardLabel">Core entities</div>'+pills(r.entities)+
- '<div class="cardSize"><div class="cardLabel">Graph size</div><div class="cardNumbers">'+scale(r)+'</div></div>'+
- '<div class="cardBottom"><div class="access">'+access(r)+'</div><a class="openCard" href="'+anchor+'" aria-label="Open '+E(r.name)+'">Details <span aria-hidden="true">→</span></a></div></article>';
+function matrix(){
+ const row=(label,rows)=>'<tr><th>'+E(label)+'</th>'+['Fact','Scene','Process'].map(t=>'<td>'+rows.filter(r=>r.type===t).length+'</td>').join('')+'<td>'+rows.length+'</td></tr>';
+ return '<details class="cross"><summary>Primary Domain × GeoKG Type · '+R.length+' resources</summary><div class="wide"><table><thead><tr><th>Primary Domain</th><th>Fact</th><th>Scene</th><th>Process</th><th>Total</th></tr></thead><tbody>'+Object.keys(domains).map(k=>row(k,R.filter(r=>r.domain[0]===k))).join('')+'</tbody><tfoot>'+row('Total',R)+'</tfoot></table></div></details>'
+}
+function listing(){
+ return '<div class="wide"><table class="listing"><thead><tr>'+labels.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+matches.map(r=>'<tr data-id="'+r.id+'"><th scope="row"><input type="checkbox" data-pick="'+r.id+'" aria-label="Compare '+E(r.name)+'"> <a href="#resource-'+r.id+'">'+E(r.name)+'</a></th><td>'+type(r.type)+'</td><td>'+E(r.domain[0])+'</td><td>'+E(r.entities.join(', '))+(r.examples.length?'<small>['+E(r.relationKind.split(' ')[0])+'] '+r.examples.map(E).join('<br>')+'</small>':'')+'</td><td>'+E(r.region)+'</td><td translate="no">'+E(r.headline)+'</td><td>'+link(r.links[0].url,r.accessEvidence)+'</td></tr>').join('')+'</tbody></table></div>'
 }
 function render(){
  matches=filterRows($('query').value);
@@ -112,77 +68,51 @@ function render(){
  $('reset').hidden=!(n||active!=='All'||$('query').value);
  $('status').textContent=matches.length+' of '+R.length+' resources';
  document.querySelectorAll('[data-type]').forEach(el=>el.setAttribute('aria-pressed',String(active===el.dataset.type)));
- $('results').innerHTML=matches.length?'<div class="atlasGrid">'+matches.map(card).join('')+'</div>':'<p class="empty">No resources match these filters. Try a broader search or clear the filters.</p>';
+ $('results').innerHTML=matches.length?listing():'<p class="empty">No resources match these filters.</p>';
  selection();
-}
-
-function sizes(r,side){
- const columns=['Entities / Nodes','Triples','Entity Types','Relation Types'];
- const cards=columns.map(col=>{
-  const rows=r.size.filter(x=>col==='Entities / Nodes'?['Entities','Nodes'].includes(x.field):x.field===col);
-  const label=col===columns[0]&&rows.length?rows[0].field:col;
-  const partial=r.scopedCounts.some(x=>col==='Entities / Nodes'?['Entities','Nodes'].includes(x.field):x.field===col);
-  const missing=partial?'Only scoped counts are available for this field. See the breakdown below.':col==='Triples'&&['ship-collision-accident-knowledge-graph','geospatial-data-retrieval-knowledge-graph'].includes(r.id)?'The source counts edges. A graph-wide triple count is unavailable.':r.sizeNote||('The reviewed source does not give a comparable '+col.toLowerCase()+' count for this graph.');
-  const counts=rows.map(m=>`<div class="statValue"><b translate="no">${E(m.qualifier)}${exact(m.value)}</b><small>${E(m.scope)} · ${link(m.url,m.locator)}</small></div>`).join('');
-  return `<div class="stat ${col==='Triples'?'tripleCount':''}"><span>${label}</span>${counts||dash(missing)}</div>`;
- }).join('');
- const extra=r.scopedCounts.length?'<div class="subset"><strong>Scoped counts · separate from totals</strong>'+r.scopedCounts.map(m=>'<div><b translate="no">'+E(m.qualifier)+exact(m.value)+'</b> '+E(m.metric)+' · '+E(m.scope)+' · '+link(m.url,m.locator)+'</div>').join('')+'</div>':'';
- const note=r.sizeNote?'<p class="sizeReason">'+E(r.sizeNote)+'</p>':'';
- return '<div class="statsGrid">'+cards+'</div>'+extra+note;
 }
 function dateSpan(t){
  if(t.period)return t.period;
  const dates=!t.start?'Through '+t.end:!t.end?'From '+t.start:t.start===t.end?t.start:t.start+' – '+t.end;
  return (t.area?t.area+' · ':'')+dates;
 }
-function coverage(r){
- const c=r.coverage;
- return `<div class="coverage"><div><small>Spatial Extent</small>${c.extent||dash('The source does not establish one spatial extent across collections.')}</div><div><small>Geographic Area</small>${c.area.map(E).join(', ')||dash(r.id==='llm4geopolitics'?'The GPI input spans 163 countries. The individual country names have not been verified.':'Area varies by dataset or collection.')}</div><div><small>Temporal Extent</small>${c.time.map(x=>E(dateSpan(x))).join('<br>')||dash(r.id==='strakg'?'Geologic codes label individual formations. The full time range remains unverified.':'The reviewed source gives no common date range or named period. A publication date alone cannot establish coverage.')}</div></div><p class="note">${E(c.note)}</p>`;
-}
 function relations(r,side){
- if(!r.relations.length)return dash('The publisher preview does not expose verifiable subject–predicate–object triples.');
+ if(!r.relations.length)return dash('No verified relation example.');
  const rows=r.relations.map(tr=>tr.map(s=>E(s.replace(/^@/,''))));
  if(side)return rows.map(tr=>`<div class="triple">${tr[0]} <em>→ ${tr[1]} →</em> ${tr[2]}</div>`).join('');
- return `<table class="relations"><thead><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead><tbody>${rows.map(tr=>'<tr>'+tr.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>${r.relationKind} · ${link(r.sources[1].url,r.sources[1].title)}</small>`;
+ return `<table class="relations"><thead><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead><tbody>${rows.map(tr=>'<tr>'+tr.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>${r.relationKind} · ${link(r.sources[0].url,r.sources[1].title)}</small>`;
 }
 
 function representation(r,dim){
  const {count,observations,note}=r.representation[dim];
- const msg=dim==='spatial'?({'ecolink':'The reviewed ecological associations do not specify a location or geometry field.','glean-dynamic-event-knowledge-graphs':'Country partitions identify the datasets. The event graph has no verified spatial encoding in the reviewed schema.','landslide-susceptibility-knowledge-graph':'Yunnan is the validation area. The available preview does not specify the geometry used in the graph.'}[r.id]||'No spatial type verified in the reviewed model.'):'No time representation verified in the reviewed model. Data collection dates appear under Coverage.';
+ const msg=dim==='spatial'?({'ecolink':'The reviewed ecological associations do not specify a location or geometry field.','glean-dynamic-event-knowledge-graphs':'Country partitions identify the datasets. The event graph has no verified spatial encoding in the reviewed schema.','landslide-susceptibility-knowledge-graph':'Yunnan is the validation area. The available preview does not specify the geometry used in the graph.'}[r.id]||'No spatial type verified in the reviewed model.'):'No time representation verified in the reviewed model. ';
  const badge=count?`<strong class="typeNum">${count} ${count===1?'type':'types'}</strong>`:dash(note||msg);
  const values=observations.map(m=>`<div class="evidenceItem"><span>${E(m.label)}</span><a href="${E(m.url)}" target="_blank" rel="noopener" title="${E(m.source)}"><b translate="no">${E(m.value)}</b> ↗</a></div>`).join('');
- return `<div class="repr"><div class="reprTop">${badge}${count?pills(r[dim]):''}</div>${values}</div>`;
+ return `<div class="repr"><div class="reprTop">${badge}${count?pills(r[dim]):''}</div>${values}<small>${E([r.representation[dim].level,note].filter(Boolean).join(" · "))}</small></div>`;
+}
+function sizes(r){
+ return [...r.size,...r.scopedCounts].map(m=>'<div class="measure"><b>'+E(m.qualifier)+exact(m.value)+' '+E(m.metric)+'</b> · '+E(m.basis)+' · '+E(m.scope)+' · '+link(m.url,m.locator)+'</div>').join('')+(r.sizeNote?'<small>'+E(r.sizeNote)+'</small>':r.size.length||r.scopedCounts.length?'':dash('No verified graph total.'))
 }
 const sections=[
- ['Basic Information',[
-  ['Resource Name',r=>`<strong translate="no">${E(r.full)}</strong>`],
-  ['Resource Type',r=>r.kind==='Research works'?'Research work':'Data product / platform'],
-  ['GeoKG Type',r=>type(r.type)],['Domain',r=>pills(r.domain)],
-  ['Spatial Representation',r=>representation(r,'spatial')],
-  ['Temporal Representation',r=>representation(r,'temporal')]]],
- ['Scale & Coverage',[['Graph Size',sizes],['Coverage',coverage]]],
- ['Knowledge Representation',[
-  ['Core Entities',r=>pills(r.entities)],
-  ['Core Relations',(r,side)=>r.relations.length?'<details class="examples"><summary>Relation examples</summary>'+relations(r,side)+'</details>':relations(r,side)]]],
- ['Access & Reference',[
-  ['Availability',(r,side)=>side?access(r):r.links.map(v=>`<div class="source"><b>${v.mode}</b> ${link(v.url,v.title)}</div>`).join('')],
-  ['Source & License',(r,side)=>`<div class="license">${r.license?E(r.license):dash('The reviewed sources do not establish a license for this resource. Check the provider before reuse.')}${!side&&r.licenseNote?'<small>'+E(r.licenseNote)+'</small>':''}</div>${(side?r.sources.slice(0,1):r.sources).map(s=>'<div class="citation">'+link(s.url,s.title)+'</div>').join('')}`]]]
+ ['Overview', [['GeoKG Type',r=>type(r.type)],['Primary Domain',r=>E(r.domain[0])],['Graph Model',r=>E(r.model)],['Access Evidence',r=>link(r.links[0].url,r.accessEvidence)]]],
+ ['Knowledge Structure',[['Core Entities',r=>pills(r.entities)],['Core Relations',r=>pills(r.predicates)+(r.examples.length?'<details><summary>'+E(r.relationKind)+'</summary>'+relations(r,true)+'</details>':r.predicates.length?'':relations(r,true))],['Spatial Representation',r=>representation(r,'spatial')],['Temporal Representation',r=>representation(r,'temporal')]]],
+ ['Coverage & Graph Size',[['Spatial Coverage',r=>E(r.coverage.area.join(', ')||r.region)],['Temporal Coverage',r=>E(r.coverage.time.map(dateSpan).join(' / ')||(r.coverage.note?'':'Not verified'))+'<small>'+E(r.coverage.note)+'</small>'],['Graph Size',sizes]]],
+ ['Data & Sources',[['Input Data',r=>E(r.more['Data sources']||'Unverified')],['Version / Snapshot',r=>E(r.release||'Not verified')],['Access & License',r=>r.links.map(v=>link(v.url,v.mode)).join(' · ')+'<br>'+E(r.license||'License unverified')+' '+E(r.licenseNote)],['Primary Source',r=>r.sources.map(s=>link(s.url,s.title)).join('<br>')],['Figure Source',r=>r.figures.map(f=>link(f.source,f.title)).join('<br>')||'Not verified']]]
 ];
-
 const graphicLabels={schema:'Original schema',overview:'Atlas overview','schema-table':'Schema table',conceptual:'Conceptual model',instance:'Instance graph',example:'Instance overview'};
 const graphicHeading=f=>({overview:'Schema overview · Atlas diagram',conceptual:'Conceptual model',instance:'Instance graph',example:'Instance graph','schema-table':'Schema table'}[f.role]||'Schema');
 function graphics(r){
- if(!r.figures.length)return `<section class="visual"><h3>Schema</h3><div class="missingFig">The publisher preview does not show a verifiable schema diagram. ${link(r.sources[1].url,'View source')}</div></section>`;
+ if(!r.figures.length)return `<section class="visual"><h3>Illustration</h3><div class="missingFig">No verified illustration in this profile. ${link(r.sources[0].url,'View source')}</div></section>`;
  const main=r.figures[0];
- const titles=r.figures.map(f=>graphicLabels[f.role]);
- const heading=graphicHeading(main);
+ const titles=r.figures.map(f=>graphicLabels[f.role]||E(f.role));
+ const heading='Illustration';
  const switches=r.figures.length>1?`<div class="figTabs" role="group" aria-label="Available figures">${r.figures.map((f,i)=>`<button type="button" data-graphic="${i}" aria-pressed="${i===0}">${titles[i]}</button>`).join('')}</div>`:'';
  const drawings=r.figures.map((f,i)=>`<figure data-art="${i}" ${i?'hidden':''}><button type="button" class="zoom" translate="no" data-zoom="${i}" aria-label="Enlarge ${E(f.title)}"><img src="${imgSrc(f.file)}" alt="${E(f.title)}"><span>Enlarge ↗</span></button><figcaption><strong>${titles[i]}</strong> · ${link(f.source,f.title)}<small>${E(f.credit)} ${f.license?link(f.licenseUrl||'https://creativecommons.org/licenses/by/4.0/',f.license):E(f.rights)}</small></figcaption></figure>`).join('');
  return `<section class="visual"><h3>${heading}</h3>${switches}${drawings}</section>`;
 }
 function details(r){
  const blocks=sections.map(([title,items])=>`<section><h3>${E(title)}</h3><dl>${items.map(([name,f])=>`<div class="${name==='Graph Size'?'sizeField':''}"><dt>${name}</dt><dd>${f(r,false)}</dd></div>`).join('')}</dl></section>`);
- return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p><div class="profileTop">${blocks[0]}${graphics(r)}</div>${blocks.slice(1).join('')}<details><summary>Research notes</summary><dl><div><dt>Team</dt><dd>${E(r.team)}</dd></div><div><dt>Version</dt><dd>${E(r.release)}</dd></div>${Object.entries(r.more).map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
+ return `<h2 id="dialogTitle" translate="no">${E(r.name)}</h2><p class="summary">${E(r.summary)}</p><div class="profileTop">${blocks[0]}${graphics(r)}</div>${blocks.slice(1).join('')}<details ${Object.keys(r.more).length<2?"hidden":""}><summary>Research notes</summary><dl>${Object.entries(r.more).filter(([k])=>k!=="Data sources").map(([k,v])=>`<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></details>`;
 }
 function comparison(){
  const rows=[...selected].map(k=>R.find(r=>r.id===k));
@@ -190,17 +120,13 @@ function comparison(){
 }
 function guide(){
  return `<h2 id="dialogTitle">Field guide</h2>
- <p>Open a resource to inspect its sources. Select two to four cards to compare all twelve fields. Hover over a dash or tap it to see why a value is missing.</p>
  <h3>GeoKG Type</h3><p>${type('Fact')} Places, entities and attributes. &nbsp; ${type('Scene')} Objects in a shared context. &nbsp; ${type('Process')} Events, changes and causal sequences.</p>
- <h3>Graph Size</h3><p>Graph totals, subsets and schema counts use separate labels. Amber labels identify partial counts or schema information. Size filters include all scopes. Ranges across samples show the minimum and maximum. Undated LOD Cloud counts describe catalogue entries and may differ from the paper or current release. The catalogue rounds large numbers. Open a record for exact values and qualifiers. K, M and B mean thousand, million and billion. The symbol ≈ indicates an estimate and &gt; a lower bound. Hover over a dash for the reason. A missing value does not imply zero.</p>
- <p>The Triples field counts statements in the reported graph. Component and sample counts appear separately and do not contribute to graph totals. The catalogue preserves the authors’ use of entities or nodes. Edge counts are never converted into triples.</p>
- <h3>Coverage</h3><p>Spatial Extent gives the scale, Geographic Area identifies places and Temporal Extent gives a time range or named period. Notes distinguish study samples from graph-wide coverage.</p>
- <h3>Knowledge Representation</h3><p>Type counts show how many of the eight spatial or seven temporal categories the reviewed evidence supports. Counts refer to the schema. Measurements, case examples and release-specific values have separate labels. Select a linked value to see its source. An Atlas overview is a diagram prepared for this catalogue. Original schema identifies a figure from the cited publication. A dash means the type could not be verified. Dates of input collection appear in Coverage. Core relations include original predicates and short descriptions of published links. Expand Relation examples to see individual triples. </p>
- <dl>${[...spatial,...temporal].map((v,i)=>`<div><dt>${v}</dt><dd>${['Names, addresses and administrative codes','Point coordinates','Linear geometry','Area geometry','Index cells and regular grids','Containment, intersection or adjacency','Relative position, bearing or distance','Connectivity and paths','Dates and instants','Start and end times or validity','Order, duration or overlap','Measurements or observations over time','Historical versions or states','Changes between states','Named historical or geological periods'][i]}</dd></div>`).join('')}</dl>
- <h3>Domain</h3><p>Short names map to the subject fields used in the empirical evidence catalogue. Search accepts either label.</p><dl>${Object.entries(domains).map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
- <h3>Access</h3><p>Download links include documented access instructions. API and Query cover services and query endpoints. Code links to project repositories. Paper indicates that the catalogue only identifies a publication. Check the terms for the specific dataset and version. Diagram licenses are separate.</p>`;
+ <h3>Graph Size</h3><p>Triples take priority over entities or nodes. K, M and B indicate thousands, millions and billions. ≈ marks estimates and &gt; lower bounds. Blank cells indicate no verified total. UUKG reports separate city graphs in coverage order. See each profile for exact counts and scopes.</p>
+ <h3>Access Evidence</h3><p>Graph files listed indicates named graph files. Data record identifies a repository or dataset record. Service documented identifies a query interface, browser or API. Study description points to a paper.</p>
+ <h3>Representation</h3><p>Instance indicates observed data. Schema indicates model support. NR means not reported and UV means unverified.</p>
+ <dl>${[...spatial,...temporal].map((v,i)=>`<div><dt>${v}</dt><dd>${['Names, addresses and administrative codes','Point coordinates','Linear geometry','Area geometry','Index cells and regular grids','Containment, intersection or adjacency','Relative position, bearing or distance','Connectivity and paths','Geometric representation','Dates and instants','Start and end times or validity','Order, duration or overlap','Measurements or observations over time','Historical versions or states','Changes between states','Named historical or geological periods'][i]}</dd></div>`).join('')}</dl>
+ <h3>Primary Domain</h3><p>Each resource counts once in the matrix.</p>`;
 }
-
 function hideTip(){ $('tip').hidden=true; }
 function tip(el){
  const node=$('tip');(dialog.open?dialog:document.body).append(node);
@@ -265,7 +191,7 @@ function showPicture(f){
  const img=document.createElement('img');
  img.alt=f.title;img.draggable=false;img.translate=false;
  pane.replaceChildren(img);
- $('viewerTitle').textContent=current.name+' · '+graphicLabels[f.role];
+ $('viewerTitle').textContent=current.name+' · '+(graphicLabels[f.role]||f.role);
  $('saveFig').href=imgSrc(f.file);
  $('saveFig').download=f.file.split('/').pop();
  if(!viewer.open)viewer.showModal();
