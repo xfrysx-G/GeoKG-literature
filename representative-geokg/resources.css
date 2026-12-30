@@ -290,6 +290,6 @@ h2{font-weight:650}
 .wide{overflow-x:auto}.wide table{width:100%;border-collapse:collapse;line-height:1.44;font-size:14px}
 .wide th,.wide td{text-align:left;border-bottom:1px solid #dbe4ed;padding:15px 10px;vertical-align:top;overflow-wrap:anywhere}
 .wide thead th,.wide tfoot th,.wide tfoot td{background:#e9f1fb;color:#14385b;font-weight:700}
-.listing{min-width:1030px;table-layout:fixed}.listing th:first-child{width:16%}.listing th:nth-child(2){width:10%}.listing th:nth-child(4){width:23%}.listing th:nth-child(6){width:11%}
+.listing{min-width:1030px;table-layout:fixed}.listing th:first-child{width:16%}.listing th:nth-child(2){width:10%}.listing th:nth-child(4){width:23%}.listing th:nth-child(5){width:20%}.listing th:nth-child(6){width:14%}
 .listing small,.measure+small,.repr small,dd small{display:block;margin-top:6px;color:#52647b;font-size:13px}.listing tbody tr{cursor:pointer}.listing tr:hover,.listing .chosen{background:#f2f7ff}
 .cross{margin:12px 0 18px}.cross summary{color:#174c84;font-weight:650;cursor:pointer}.cross table{max-width:800px;min-width:480px;margin-top:10px}.cross td,.cross th{padding:6px 10px}.cross td,.cross th:not(:first-child){text-align:right}.measure{padding:5px 0}
